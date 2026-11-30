@@ -365,6 +365,11 @@ h1{font-family:"Hahmlet",serif;font-weight:700;letter-spacing:-.015em}
 @media(hover:hover){.list .item:hover{background:rgba(233,238,230,.04)}}
 .list .item:active,.list .item.glass{background:linear-gradient(180deg,rgba(233,238,230,.15) 0%,rgba(233,238,230,.06) 55%,rgba(233,238,230,.03) 100%);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(233,238,230,.18),0 10px 28px rgba(3,10,14,.45);transform:scale(1.012)}
 .list li:has(.item.glass)+li,.list li:has(.item:active)+li{border-top-color:transparent}
+.chip{transition:background .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s cubic-bezier(.2,.8,.2,1),transform .18s cubic-bezier(.2,.8,.2,1),color .18s}
+/* 칩도 누르는 순간만 젖빛 유리판으로 (선택된 종이색 칩은 위쪽 빛만 더한다) */
+.chip:active:not(.on),.chip.glass:not(.on){background:linear-gradient(180deg,rgba(233,238,230,.2) 0%,rgba(233,238,230,.07) 60%,rgba(233,238,230,.04) 100%);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(233,238,230,.24),0 4px 12px rgba(3,10,14,.4);transform:scale(1.04)}
+.chip.on.glass,.chip.on:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 4px 12px rgba(3,10,14,.4);transform:scale(1.04)}
+@media(prefers-reduced-motion:reduce){.chip{transition:none}.chip:active,.chip.glass{transform:none}}
 @media(prefers-reduced-motion:reduce){.list .item{transition:none}.list .item:active,.list .item.glass{transform:none}}
 </style></head>
 <body><div id="app" aria-live="polite"></div><nav class="tabbar" id="nav" aria-label="주요 메뉴"></nav><div class="drawer" id="drawer" hidden><button class="drawer-bg" type="button" data-act="drawer-close" aria-label="닫기" tabindex="-1"></button><section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabindex="-1"><div class="sheet-grip" aria-hidden="true"></div><div class="sheet-head"><h2 id="drawer-title"></h2><button class="sheet-x" type="button" data-act="drawer-close" aria-label="닫기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="sheet-body" id="drawer-body"></div></section></div>
@@ -486,6 +491,13 @@ function moneyFmt(el){const raw=el.value,pos=el.selectionStart==null?raw.length:
 document.addEventListener('click',e=>{const b=e.target&&e.target.closest?e.target.closest('.list .item[data-go]'):null;if(!b||b.dataset.glassed)return;
  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  e.preventDefault();e.stopImmediatePropagation();b.classList.add('glass');setTimeout(()=>{if(!b.isConnected)return;b.dataset.glassed='1';b.click();delete b.dataset.glassed;b.classList.remove('glass')},170)},true);
+
+/* 칩: 화면을 다시 그리는 찾기 칩은 유리판을 잠깐 보여 준 뒤 바꾸고, 제자리에서 바뀌는 칩은 누른 뒤 잠깐 유리판을 남긴다 */
+document.addEventListener('click',e=>{const b=e.target&&e.target.closest?e.target.closest('.chip'):null;if(!b||b.dataset.glassed)return;
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ b.classList.add('glass');
+ if(b.dataset.group!=null){e.preventDefault();e.stopImmediatePropagation();setTimeout(()=>{if(!b.isConnected)return;b.dataset.glassed='1';b.click();delete b.dataset.glassed;b.classList.remove('glass')},140);return}
+ setTimeout(()=>b.classList.remove('glass'),220)},true);
 const isMoney=el=>!!(el&&el.classList&&el.classList.contains('money'));
 document.addEventListener('input',e=>{if(isMoney(e.target)&&!e.isComposing)moneyFmt(e.target)});
 document.addEventListener('compositionend',e=>{if(isMoney(e.target))moneyFmt(e.target)});
