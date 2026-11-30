@@ -38,7 +38,7 @@
 |---|---|
 | 데이터 | 금융위원회_지수시세정보 (공공데이터포털, 한국거래소 전일 종가) https://www.data.go.kr/data/15094807/openapi.do |
 | 요청 주소 | https://apis.data.go.kr/1160100/GetMarketIndexInfoService_V2 |
-| 실행 | GitHub Actions `.github/workflows/update-market.yml`, 평일 18:00(KST) + 수동 실행 |
+| 실행 | GitHub Actions `.github/workflows/update-market.yml`, 평일 14:00·19:00(KST) + 수동 실행. 공공데이터포털은 전 영업일 종가를 다음 영업일 오후에 올리므로, 화면의 날짜는 보통 하루~이틀 전 종가 |
 | 스크립트 | `scripts/update-market.mjs` → `public/data/market.json` (어제 종가, 37개월 월말 종가) |
 | 인증키 | GitHub Secrets `DATA_GO_KR_KEY`에만 저장. 코드·파일·앱에 없음 |
 | 앱 | `src/lib/liveMarket.js`가 저장소의 파일을 읽음. 못 읽으면 기존 10개 시장으로 동작 |
@@ -47,3 +47,17 @@
 - API 응답 모양은 활용자가이드 확인 전이라, 기능 이름 두 가지를 차례로 시도하고 첫 실행 때 응답 모양을 기록(Actions 로그)하게 했다
 - 받기에 실패하면 기존 파일을 그대로 둔다 (시험: 오류 응답일 때 파일 유지 확인)
 - 최근 3년 시장의 선택 순간은 `autoMoments()`가 실제 숫자로 판정한다 (검토한 10개 시장에 같은 규칙을 돌려 9개 같은 결과, 나머지 1개도 숫자상 맞는 판정)
+
+## 3. 예적금 금리 (v5.3)
+
+| 항목 | 내용 |
+|---|---|
+| 데이터 | 금융감독원 금융상품 한눈에 오픈 API (적금 savingProductsSearch, 정기예금 depositProductsSearch), 은행(020000)·저축은행(030300) |
+| 스크립트 | `scripts/update-rates.mjs` → `public/data/rates.json` |
+| 인증키 | GitHub Secrets `FSS_API_KEY`. 없으면 이 단계만 건너뛰고, 실패해도 코스피 저장은 계속 (`continue-on-error`) |
+| 원칙 | 상품명·회사명을 파일에 남기지 않는다. 12개월 기본금리 평균·중간값, 우대 포함 평균·상위 10%, 우대조건 유형 비율만 |
+| 앱 | `src/lib/rates.js`가 불러와 1억 기간·자금 계획의 적금 금리를 "연 3% 가정" 대신 이번 달 은행 평균 기본금리로. 못 불러오면 3% 가정 그대로 |
+| 화면 | 배우기 탭 "적금·예금 금리, 지금 어느 정도?" — 통계, 우대조건 비율, 적금 만기 계산(정액적립식 단리, 세금 15.4%), 금융상품 한눈에 연결 |
+
+- 응답 모양은 공개된 명세 기준으로 만들고, 첫 실행 때 옵션 항목 모양을 Actions 로그에 남기게 했다
+- 예금자보호 한도: 2025년 9월 1일부터 1억원 (금융위원회). 금리 화면과 용어 사전에 반영

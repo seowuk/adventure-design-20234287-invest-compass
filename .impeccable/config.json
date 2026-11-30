@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-radius",
+        "value": "2px",
+        "createdAt": "2026-11-25T13:33:44.234Z",
+        "reason": "Claude polish pass 2026-11-25: index.html .coach::before speech-bubble tail (rotated 8px square) micro-rounding, not a component corner radius"
+      }
+    ]
+  }
+}

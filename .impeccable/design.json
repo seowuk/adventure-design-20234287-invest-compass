@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T06:23:11+00:00",
+  "title": "Design System: 투자 나침반",
+  "extensions": {
+    "colorMeta": {
+      "deep-sounding-navy": {
+        "role": "neutral",
+        "displayName": "수심층 남청",
+        "canonical": "oklch(21.5% 0.025 241.7)",
+        "tonalRamp": [
+          "#070C10",
+          "#1F262C",
+          "#39434B",
+          "#56636D",
+          "#77848F",
+          "#9BA7B0",
+          "#C1CBD2",
+          "#E8F0F6"
+        ]
+      },
+      "chart-surface": {
+        "role": "neutral",
+        "displayName": "해도 판",
+        "canonical": "oklch(26.7% 0.031 237.9)",
+        "tonalRamp": [
+          "#060C11",
+          "#1C272D",
+          "#36444D",
+          "#536470",
+          "#738592",
+          "#98A8B2",
+          "#BECBD4",
+          "#E6F0F7"
+        ]
+      },
+      "chart-surface-raised": {
+        "role": "neutral",
+        "displayName": "떠오른 해도 판",
+        "canonical": "oklch(31.4% 0.037 238.7)",
+        "tonalRamp": [
+          "#050C12",
+          "#1B272F",
+          "#344450",
+          "#506473",
+          "#708695",
+          "#95A8B5",
+          "#BCCCD7",
+          "#E4F0F9"
+        ]
+      },
+      "chart-surface-hover": {
+        "role": "neutral",
+        "displayName": "판 위에 손이 닿을 때",
+        "canonical": "oklch(35.7% 0.041 234.9)",
+        "tonalRamp": [
+          "#040C12",
+          "#192730",
+          "#314551",
+          "#4C6574",
+          "#6D8696",
+          "#93A9B6",
+          "#BACCD8",
+          "#E3F1FA"
+        ]
+      },
+      "chart-paper": {
+        "role": "neutral",
+        "displayName": "해도 종이",
+        "canonical": "oklch(94.3% 0.012 133.4)",
+        "tonalRamp": [
+          "#0A0C09",
+          "#242622",
+          "#40433E",
+          "#5F635C",
+          "#80847D",
+          "#A3A6A1",
+          "#C7CAC5",
+          "#EDEFEB"
+        ]
+      },
+      "chart-paper-muted": {
+        "role": "neutral",
+        "displayName": "흐린 종이"
+      },
+      "pencil-hairline": {
+        "role": "neutral",
+        "displayName": "연필선"
+      },
+      "control-fill": {
+        "role": "neutral",
+        "displayName": "조작 판"
+      },
+      "field-well": {
+        "role": "neutral",
+        "displayName": "입력 우물"
+      },
+      "compass-brass": {
+        "role": "primary",
+        "displayName": "나침반 황동",
+        "canonical": "oklch(75.1% 0.130 79.8)",
+        "tonalRamp": [
+          "#180600",
+          "#391E00",
+          "#5D3A00",
+          "#845700",
+          "#A87916",
+          "#C69E59",
+          "#E5C48D",
+          "#FFEBC1"
+        ]
+      },
+      "fair-water-green": {
+        "role": "status",
+        "displayName": "순한 물 초록",
+        "canonical": "oklch(79.4% 0.114 163.8)",
+        "tonalRamp": [
+          "#001105",
+          "#002F1B",
+          "#005035",
+          "#017351",
+          "#399671",
+          "#6EB796",
+          "#9FD8BD",
+          "#CFFAE5"
+        ]
+      },
+      "caution-amber": {
+        "role": "status",
+        "displayName": "주의 호박",
+        "canonical": "oklch(84.7% 0.119 83.5)",
+        "tonalRamp": [
+          "#160800",
+          "#362000",
+          "#593C00",
+          "#7F5A00",
+          "#A27C27",
+          "#C1A060",
+          "#E0C692",
+          "#FFECC5"
+        ]
+      },
+      "reef-coral": {
+        "role": "status",
+        "displayName": "암초 산호",
+        "canonical": "oklch(75.8% 0.145 29.0)",
+        "tonalRamp": [
+          "#200000",
+          "#470C08",
+          "#72241C",
+          "#9F3C32",
+          "#C65F52",
+          "#E2897C",
+          "#FEB3A8",
+          "#FFDED5"
+        ]
+      },
+      "reef-coral-light": {
+        "role": "status",
+        "displayName": "옅은 산호",
+        "canonical": "oklch(79.0% 0.121 20.1)",
+        "tonalRamp": [
+          "#1E0103",
+          "#431215",
+          "#6B2A2D",
+          "#964346",
+          "#BC6566",
+          "#DA8D8D",
+          "#F6B6B5",
+          "#FFE0DF"
+        ]
+      },
+      "reef-coral-ink": {
+        "role": "status",
+        "displayName": "산호 잉크",
+        "canonical": "oklch(20.7% 0.049 22.3)",
+        "tonalRamp": [
+          "#140707",
+          "#321F1E",
+          "#543A39",
+          "#795756",
+          "#9C7876",
+          "#BC9C9A",
+          "#DCC2C0",
+          "#FEE9E8"
+        ]
+      },
+      "equity-blue": {
+        "role": "data",
+        "displayName": "주식 파랑",
+        "canonical": "oklch(76.9% 0.117 261.6)",
+        "tonalRamp": [
+          "#010922",
+          "#102348",
+          "#264072",
+          "#3D609E",
+          "#5D82C3",
+          "#85A6DE",
+          "#AFCAF9",
+          "#DAF0FF"
+        ]
+      },
+      "bond-lilac": {
+        "role": "data",
+        "displayName": "채권 라일락",
+        "canonical": "oklch(79.4% 0.130 304.8)",
+        "tonalRamp": [
+          "#11031F",
+          "#2E1844",
+          "#4E326C",
+          "#714D97",
+          "#936EBC",
+          "#B395D8",
+          "#D5BDF4",
+          "#F8E5FF"
+        ]
+      },
+      "gold-sand": {
+        "role": "data",
+        "displayName": "금 모래",
+        "canonical": "oklch(79.1% 0.070 70.9)",
+        "tonalRamp": [
+          "#140800",
+          "#32210B",
+          "#543D20",
+          "#795B37",
+          "#9B7C57",
+          "#BBA081",
+          "#DCC5AB",
+          "#FDEBD7"
+        ]
+      },
+      "market-up-red": {
+        "role": "data",
+        "displayName": "오름 빨강",
+        "canonical": "oklch(71.2% 0.181 22.8)",
+        "tonalRamp": [
+          "#250000",
+          "#4E0007",
+          "#7C101B",
+          "#AC2831",
+          "#D44F51",
+          "#F07F7B",
+          "#FFACA7",
+          "#FFD9D4"
+        ]
+      },
+      "market-down-blue": {
+        "role": "data",
+        "displayName": "내림 파랑",
+        "canonical": "oklch(70.3% 0.157 256.6)",
+        "tonalRamp": [
+          "#000829",
+          "#002353",
+          "#0B4080",
+          "#205FB1",
+          "#4382D7",
+          "#72A7F0",
+          "#A0CCFF",
+          "#CFF1FF"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "화면 제목, 성향 이름"
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "나침반 다이얼 아래 기준 숫자"
+      },
+      "figure-card": {
+        "displayName": "Figure Card",
+        "purpose": "카드 안의 단독 큰 숫자"
+      },
+      "title-large": {
+        "displayName": "Title Large",
+        "purpose": "숫자 칸 값, 다음 할 일 제목, 점검 개수, 확인 창 제목"
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "구역 제목"
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "카드 제목"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "본문"
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "보조 설명, 기준일, 출처"
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "카드 머리 이름표, 배지, 탭 이름"
+      },
+      "numeric": {
+        "displayName": "Numeric",
+        "purpose": "금액·비율 표 숫자"
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet",
+        "value": "0 -12px 40px rgba(3,10,14,.5)",
+        "purpose": "아래에서 올라오는 시트·드로어"
+      },
+      {
+        "name": "toast",
+        "value": "0 8px 30px rgba(0,0,0,.4)",
+        "purpose": "잠깐 뜨는 알림"
+      }
+    ],
+    "motion": [
+      {
+        "name": "press",
+        "value": "background .12s, transform .12s (scale .99)",
+        "purpose": "버튼 누름"
+      },
+      {
+        "name": "settle",
+        "value": "cubic-bezier(.2,.9,.25,1)",
+        "purpose": "화면·내용 교체, 세그먼트 선택 칸, 막대 선택. 넘쳤다 돌아오지 않는다"
+      },
+      {
+        "name": "needle-swing",
+        "value": "1.1s cubic-bezier(.2,.9,.25,1.12) .15s",
+        "purpose": "나침반 바늘, 앱을 연 뒤 처음 한 번. 동작 줄이기면 없음"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone-column",
+        "value": "560px (every width uses this one column; no wide layout)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "화면마다 한두 개의 주 행동. 해도 종이색 바탕.",
+      "html": "<button class=\"ds-btn-primary\">진단 시작</button>",
+      "css": ".ds-btn-primary{font:inherit;font-weight:800;min-height:44px;padding:12px 16px;border:1px solid transparent;border-radius:var(--r-ctl,10px);background:var(--accent,#E9EEE6);color:var(--on-accent,#0F1B24);cursor:pointer;transition:background .12s,transform .12s}.ds-btn-primary:hover{background:#fff}.ds-btn-primary:active{transform:scale(.99)}.ds-btn-primary:focus-visible{outline:2px solid var(--accent,#E9EEE6);outline-offset:2px}"
+    },
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "일반 버튼. 아주 옅은 판에 연필선 테두리.",
+      "html": "<button class=\"ds-btn\">직접 찾기</button>",
+      "css": ".ds-btn{font:inherit;min-height:44px;padding:12px 16px;border:1px solid var(--line,rgba(233,238,230,.14));border-radius:var(--r-ctl,10px);background:rgba(255,255,255,.07);color:var(--text,#E9EEE6);cursor:pointer;transition:background .12s,transform .12s}.ds-btn:hover{background:rgba(255,255,255,.11)}.ds-btn:active{transform:scale(.99)}.ds-btn:focus-visible{outline:2px solid var(--accent,#E9EEE6);outline-offset:2px}.ds-btn:disabled{opacity:.45;cursor:not-allowed}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "필터와 선택지. 선택되면 종이색.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"false\">3개월치</button><button class=\"ds-chip on\" aria-pressed=\"true\">4개월치</button></div>",
+      "css": ".ds-chips{display:flex;flex-wrap:wrap;gap:8px}.ds-chip{font:inherit;font-size:13.5px;min-height:36px;padding:8px 16px;border:1px solid var(--line,rgba(233,238,230,.14));border-radius:999px;background:rgba(255,255,255,.07);color:var(--text,#E9EEE6);cursor:pointer}.ds-chip:hover{background:rgba(255,255,255,.11)}.ds-chip.on{background:var(--accent,#E9EEE6);color:var(--on-accent,#0F1B24);border-color:transparent;font-weight:700}.ds-chip:focus-visible{outline:2px solid var(--accent,#E9EEE6);outline-offset:2px}"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "금액 입력. 이름표는 항상 위에.",
+      "html": "<label class=\"ds-field\"><span>한 달 생활비(원)</span><input class=\"ds-input\" inputmode=\"numeric\" value=\"2,000,000\"></label>",
+      "css": ".ds-field{display:block}.ds-field span{display:block;margin-bottom:4px;font-size:13.5px;color:var(--muted,rgba(233,238,230,.72))}.ds-input{font:inherit;font-size:16px;width:100%;min-height:48px;padding:12px 16px;border:1px solid var(--line,rgba(233,238,230,.14));border-radius:var(--r-ctl,10px);background:rgba(0,0,0,.25);color:var(--text,#E9EEE6)}.ds-input:focus-visible{outline:2px solid var(--accent,#E9EEE6);outline-offset:2px}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "그림자 없는 해도 판. 머리 이름표와 단독 숫자.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card-head\"><span>비상금</span><span class=\"ds-badge\">19%</span></div><div class=\"ds-figure\">150만원 <small>/ 800만원</small></div><p>매달 50만원씩이면 약 13개월 남았어요</p></div>",
+      "css": ".ds-card{background:var(--surface,#172833);border:1px solid var(--line,rgba(233,238,230,.14));border-radius:var(--r-card,14px);padding:16px;color:var(--text,#E9EEE6)}.ds-card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:12.5px;font-weight:700;color:var(--muted,rgba(233,238,230,.72))}.ds-figure{font-family:Hahmlet,serif;font-size:26px;font-weight:700;line-height:1.25}.ds-figure small{font-size:14px;color:var(--muted,rgba(233,238,230,.72))}.ds-card p{margin:8px 0 0;font-size:13.5px;color:var(--muted,rgba(233,238,230,.72))}.ds-badge{display:inline-flex;padding:4px 8px;border:1px solid var(--line,rgba(233,238,230,.14));border-radius:999px;font-size:12.5px;font-weight:600;color:var(--text,#E9EEE6)}"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "상태는 색과 글자를 함께.",
+      "html": "<span class=\"ds-st ok\">맞음</span> <span class=\"ds-st care\">주의</span> <span class=\"ds-st far\">경고</span>",
+      "css": ".ds-st{display:inline-flex;gap:4px;padding:4px 8px;border:1px solid;border-radius:999px;font-size:12.5px;font-weight:600}.ds-st.ok{color:var(--ok,#6FD3A8);border-color:rgba(111,211,168,.5)}.ds-st.care{color:var(--care,#F2C66D);border-color:rgba(242,198,109,.5)}.ds-st.far{color:var(--far,#FF8A7A);border-color:rgba(255,138,122,.5)}"
+    },
+    {
+      "name": "Next Step",
+      "kind": "custom",
+      "refersTo": "next-step",
+      "description": "홈 맨 위, 다음 할 일 하나.",
+      "html": "<button class=\"ds-next\"><span><small>다음 할 일</small><strong>점검한 날짜 기록하기</strong><em>1년에 한 번 다시 보려고 남겨 둬요</em></span><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"m9 6 6 6-6 6\"/></svg></button>",
+      "css": ".ds-next{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;padding:20px 16px;border:1px solid rgba(233,238,230,.45);border-radius:var(--r-card,14px);background:var(--surface-2,#1F3442);color:var(--text,#E9EEE6);cursor:pointer}.ds-next:hover{background:#26404f}.ds-next span{flex:1;display:flex;flex-direction:column;gap:2px}.ds-next small{font-size:12.5px;font-weight:700;color:var(--muted,rgba(233,238,230,.72))}.ds-next strong{font-size:20px}.ds-next em{font-style:normal;font-size:13.5px;color:var(--muted,rgba(233,238,230,.72))}.ds-next svg{color:var(--muted,rgba(233,238,230,.72))}.ds-next:focus-visible{outline:2px solid var(--accent,#E9EEE6);outline-offset:2px}"
+    },
+    {
+      "name": "Tab Bar",
+      "kind": "nav",
+      "refersTo": "tabbar",
+      "description": "아래 탭 세 개. 지금 탭 위에 짧은 표시줄.",
+      "html": "<nav class=\"ds-tabs\"><button class=\"on\" aria-current=\"page\">홈</button><button>찾기</button><button>내 구성</button></nav>",
+      "css": ".ds-tabs{display:flex;height:64px;background:rgba(15,27,36,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line,rgba(233,238,230,.14))}.ds-tabs button{position:relative;flex:1;border:0;background:none;font:inherit;font-size:12.5px;color:var(--muted,rgba(233,238,230,.72));cursor:pointer}.ds-tabs button.on{color:var(--text,#E9EEE6);font-weight:700}.ds-tabs button.on::before{content:'';position:absolute;top:0;left:50%;width:32px;margin-left:-16px;height:2px;border-radius:3px;background:var(--accent,#E9EEE6)}.ds-tabs button:focus-visible{outline:2px solid var(--accent,#E9EEE6);outline-offset:-2px}"
+    },
+    {
+      "name": "Compass Dial",
+      "kind": "custom",
+      "refersTo": "compass-brass",
+      "description": "성향 기준(황동 바늘)과 내 구성(빈 원)을 0~100% 반원에.",
+      "html": "<div class=\"ds-dial\"><svg viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"균형형 주식 비중 기준 50%, 내 구성 58%\"><path class=\"band\" d=\"M113.8 38.7 A117 117 0 0 1 186.2 38.7\"/><path class=\"arc\" d=\"M42 150 A108 108 0 0 1 258 150\"/><circle class=\"me\" cx=\"176.9\" cy=\"45.4\" r=\"6.5\"/><polygon class=\"needle\" points=\"144,150 150,60 156,150\"/><circle class=\"hub\" cx=\"150\" cy=\"150\" r=\"8\"/><text x=\"150\" y=\"18\" text-anchor=\"middle\">균형 50</text></svg><div class=\"ds-dial-read\"><span><b>50%</b>균형형 주식 기준</span><span>내 구성 주식 58%</span></div></div>",
+      "css": ".ds-dial{max-width:380px}.ds-dial svg{display:block;width:100%;max-width:290px;margin:0 auto;overflow:visible}.ds-dial .arc{fill:none;stroke:rgba(233,238,230,.28);stroke-width:1.5}.ds-dial .band{fill:none;stroke:var(--brass,#D9A441);stroke-opacity:.32;stroke-width:7;stroke-linecap:round}.ds-dial .needle{fill:var(--brass,#D9A441)}.ds-dial .hub{fill:var(--bg,#0F1B24);stroke:var(--brass,#D9A441);stroke-width:2.5}.ds-dial .me{fill:var(--bg,#0F1B24);stroke:var(--text,#E9EEE6);stroke-width:2.5}.ds-dial text{fill:var(--brass,#D9A441);font-size:11.5px;font-weight:700}.ds-dial-read{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13.5px;color:var(--muted,rgba(233,238,230,.72))}.ds-dial-read b{font-family:Hahmlet,serif;font-size:30px;color:var(--text,#E9EEE6);margin-right:6px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "해도 위의 연필선",
+    "overview": "투자 나침반은 밤에 펼친 해도(바다 지도)다. 바탕은 깊은 물을 칠한 짙은 남청이고, 그 위에 해도 종이색 글자와 가는 연필선(테두리, 눈금, 기준선)으로 길을 그린다. 화면의 주인공은 꾸밈이 아니라 정확한 숫자와 기준선이다. 내 성향의 주식 비중 기준, 내 구성과의 차이, 매달 넣을 금액이 숨김없이 적혀 있고, 사용자는 그 선을 따라 다음 할 일 하나를 한다.\n\n빛나는 것은 나침반 바늘 하나뿐이다. 황동색 바늘이 홈과 진단 결과에서 성향 기준을 가리키고, 나머지 화면은 차분하고 정확하게 물러서 있다. 판은 그림자 없이 바탕보다 조금 밝은 톤과 얇은 테두리로만 구분한다. 밀도는 휴대폰 한 손 사용에 맞춰 한 열, 한 화면에 한 가지 일이다.\n\n이 디자인은 예전 \"v4 밤하늘\"(보라 그라디언트, 반투명 유리 카드, 노란 햇살 강조)을 대체한다. 보라색 밤하늘, 유리 질감, 장식용 빛번짐은 다시 쓰지 않는다.",
+    "keyCharacteristics": [
+      "짙은 남청 바탕 위 해도 종이색 글자, 그림자 없는 톤 차이로 나눈 판",
+      "황동은 나침반 다이얼에만. 주 버튼은 종이색",
+      "제목과 단독 숫자는 한글 세리프 Hahmlet, 나머지는 IBM Plex Sans KR",
+      "숫자는 표 숫자(tabular)로 줄을 맞추고, 출처와 기준일을 붙인다",
+      "상태(맞음·주의·경고, 오름·내림)는 색과 함께 아이콘이나 글자로 말한다"
+    ],
+    "rules": [
+      {
+        "name": "바늘 하나 규칙 (The One Needle Rule)",
+        "body": "황동은 화면마다 나침반 다이얼 안에만 있다. 다른 요소를 강조하려고 황동을 꺼내지 않는다. 드물어야 바늘이 보인다.",
+        "section": "colors"
+      },
+      {
+        "name": "색만으로 말하지 않기 규칙",
+        "body": "맞음·주의·경고와 오름·내림은 반드시 아이콘이나 글자(배지 문구, 부호, 화면 낭독용 글자)를 함께 단다. 초록과 산호만으로 뜻을 전하지 않는다.",
+        "section": "colors"
+      },
+      {
+        "name": "시세와 상태를 섞지 않기 규칙",
+        "body": "오름·내림 색(빨강·파랑)은 시세 변동에만, 맞음·주의·경고 색(초록·호박·산호)은 기준과 비교한 판단에만 쓴다. 기준과 비교하는 숫자(예: \"과거로 보면\"의 가장 나빴던 해)는 부호가 아니라 그 판단의 색을 따른다.",
+        "section": "colors"
+      },
+      {
+        "name": "연필선 숫자 규칙",
+        "body": "금액과 비율은 Plex의 표 숫자(`tabular-nums`)로 써서 자릿수가 줄을 맞춘다. 세리프 Hahmlet은 제목과 혼자 서 있는 큰 숫자에만 쓴다.",
+        "section": "typography"
+      },
+      {
+        "name": "종이 위에 대문자 없음",
+        "body": "작은 이름표에 글자 간격을 벌리지 않는다. 한글은 간격 0으로 둔다.",
+        "section": "typography"
+      },
+      {
+        "name": "평평한 해도 규칙",
+        "body": "판은 그림자 없이 톤으로만 나눈다. 반투명 유리 카드, 배경 흐림을 장식으로 쓰지 않는다. 아래 탭의 흐림(12px)은 내용이 그 밑으로 지나갈 때 글자를 읽히게 하려는 기능이다.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** 새 화면도 수심층 남청 바탕, 해도 판 카드(14px), 연필선 테두리로 시작한다.",
+      "**Do** 황동은 나침반 다이얼 안에서만 쓴다 (바늘 하나 규칙).",
+      "**Do** 금액·비율은 표 숫자로 쓰고, 수치마다 출처와 기준일을 흐린 작은 글자로 붙인다.",
+      "**Do** 상태 색에는 항상 아이콘이나 글자를 함께 단다.",
+      "**Do** 동작은 사용자의 행동에 답할 때(열기, 선택, 기록) 쓰고, 저절로 움직이는 것은 다이얼 바늘 하나로 둔다. 동작 줄이기 설정을 따른다."
+    ],
+    "donts": [
+      "**Don't** 보라색 밤하늘, 그라디언트 강조, 장식용 빛번짐을 되살리지 않는다 (v4에서 폐기).",
+      "**Don't** 반투명 유리 카드나 장식용 배경 흐림을 쓰지 않는다.",
+      "**Don't** 황동을 주 버튼이나 배지에 쓰지 않는다. 주의 호박색과 헷갈린다.",
+      "**Don't** 상자 한쪽 면에만 색 막대를 붙이지 않는다. 전체 테두리나 옅은 바탕, 앞쪽 아이콘으로 대신한다.",
+      "**Don't** 새 화면 제목 위에 작은 이름표(아이브로)를 새로 얹지 않는다. 제목이 스스로 말하게 한다."
+    ]
+  }
+}

@@ -1,10 +1,13 @@
 # 코스피 데이터 자동 갱신
-# 평일 오후 6시(한국 시간)에 실행. Actions 탭에서 "Run workflow"로 바로 실행할 수도 있다.
-name: 시장 데이터 갱신
+# 평일 오후 2시·7시(한국 시간)에 실행. Actions 탭에서 "Run workflow"로 바로 실행할 수도 있다.
+name: 시장 데이터 갱신 (코스피 · 예적금 금리)
 
 on:
   schedule:
-    - cron: '0 9 * * 1-5' # 매주 월~금 09:00 UTC = 18:00 KST
+    # 공공데이터포털은 전 영업일 종가를 다음 영업일 오후에 올린다.
+    # 올라온 직후(14시)에 한 번, GitHub 실행이 밀리거나 실패할 때를 대비해 19시에 한 번 더 (바뀐 게 없으면 저장하지 않음)
+    - cron: '0 5 * * 1-5' # 월~금 05:00 UTC = 14:00 KST
+    - cron: '0 10 * * 1-5' # 월~금 10:00 UTC = 19:00 KST
   workflow_dispatch: {}
 
 permissions:
@@ -22,14 +25,20 @@ jobs:
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
         run: node scripts/update-market.mjs
+      - name: 금융감독원에서 예적금 금리 받기 (키가 없으면 건너뜀)
+        # 금리 받기가 실패해도 코스피 저장은 계속한다
+        continue-on-error: true
+        env:
+          FSS_API_KEY: ${{ secrets.FSS_API_KEY }}
+        run: node scripts/update-rates.mjs
       - name: 바뀌었으면 저장 (Netlify 배포는 건너뜀)
         run: |
-          if git diff --quiet -- public/data/market.json && git ls-files --error-unmatch public/data/market.json >/dev/null 2>&1; then
+          git add public/data/*.json
+          if git diff --cached --quiet; then
             echo "바뀐 데이터 없음"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/market.json
           git commit -m "[skip netlify] 시장 데이터 갱신 $(date -u +%Y-%m-%d)"
           git push
