@@ -372,13 +372,27 @@ h1{font-family:"Hahmlet",serif;font-weight:700;letter-spacing:-.015em}
 @media(prefers-reduced-motion:reduce){.chip{transition:none}.chip:active,.chip.glass{transform:none}}
 /* 옮겨 다니는 유리판: 홈 묶음·내 구성 입력 방식·상장 시장 세그먼트, 찾기 자산군 칩.
    고른 칸 뒤의 판이 종이색 덩어리 대신 젖빛 유리로 떠 있고, 다른 칸을 누르면 그 판이 미끄러져 옮겨 간다 */
-:root{--glass-fill:linear-gradient(180deg,rgba(233,238,230,.24) 0%,rgba(233,238,230,.10) 55%,rgba(233,238,230,.06) 100%);--glass-edge:inset 0 1px 0 rgba(255,255,255,.38),inset 0 0 0 1px rgba(233,238,230,.30),0 6px 16px rgba(3,10,14,.42)}
+:root{--glass-fill:linear-gradient(180deg,rgba(233,238,230,.36) 0%,rgba(233,238,230,.20) 55%,rgba(233,238,230,.14) 100%);--glass-edge:inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 1.5px rgba(233,238,230,.55),0 6px 16px rgba(3,10,14,.45)}
 .segctl::before{background:var(--glass-fill);box-shadow:var(--glass-edge);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4)}
 .segctl button.on,.segctl button.on:hover{color:var(--text)}
 .chips.glide-on{position:relative;isolation:isolate}
 .chips.glide-on .chip{position:relative;z-index:1}
 .chips.glide-on .chip.on{background:transparent;color:var(--text);border-color:transparent}
 .chips .glide{position:absolute;left:0;top:0;z-index:0;border-radius:var(--r-pill);pointer-events:none;background:var(--glass-fill);box-shadow:var(--glass-edge);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);transition:transform .3s cubic-bezier(.3,.8,.3,1),width .3s cubic-bezier(.3,.8,.3,1)}
+/* 금액 칩: 실제로 투자되는 금액을 둘째 줄에 */
+.chips.mset{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.chips.mset .chip{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25;padding:6px 4px;min-height:44px;min-width:0}
+.chip .chip-sub{font-size:12.5px;font-weight:500;opacity:.85}.chip .chip-sub.zero{color:var(--care)}.chip.on .chip-sub.zero{color:inherit}
+/* 구성 막대: 홈 비교 카드와 같은 자산 색 */
+.total .seg.g-equity,.total .seg.g-equity:hover{background:linear-gradient(180deg,rgba(138,180,255,.95),rgba(138,180,255,.55))}
+.total .seg.g-bond,.total .seg.g-bond:hover{background:linear-gradient(180deg,rgba(207,166,255,.9),rgba(207,166,255,.5))}
+.total .seg.g-cash,.total .seg.g-cash:hover{background:linear-gradient(180deg,rgba(233,238,230,.62),rgba(233,238,230,.32))}
+.total .seg.g-gold,.total .seg.g-gold:hover{background:linear-gradient(180deg,rgba(216,180,138,.92),rgba(216,180,138,.5))}
+.total .seg.g-etc,.total .seg.g-etc:hover{background:rgba(233,238,230,.28)}
+.dial-note{margin:6px 0 0;text-align:center}
+/* 작은 접기(details.sib)도 큰 접기와 같은 화살표 */
+details.sib:not(.cats)>summary{list-style:none;display:inline-flex;align-items:center;gap:8px}details.sib:not(.cats)>summary::-webkit-details-marker{display:none}
+details.sib:not(.cats)>summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) scaleY(1) rotate(45deg);transition:transform .2s}
+details.sib:not(.cats)[open]>summary::after{transform:translateY(1px) scaleY(-1) rotate(45deg)}
 @media(prefers-reduced-motion:reduce){.chips .glide{transition:none}}
 @media(prefers-reduced-motion:reduce){.list .item{transition:none}.list .item:active,.list .item.glass{transform:none}}
 </style></head>
@@ -469,7 +483,7 @@ const goOf=c=>c.custom?'kr/'+c.kr.code:'etf/'+c.id;
 const profile=()=>state.profile?PROFILES[state.profile.type]:null;
 // '성향에 맞아요'는 지수 하나가 아니라 전체 구성 안에서의 역할로 말한다 (신중형에게 최악 -37% 지수를 그냥 '맞아요'라고 하지 않도록)
 const FIT_ROLE=(c,p)=>c.group==='equity'?`주식 몫으로 · 전체 ${p.equity}% 안에서`:c.group==='bond'?'채권 몫으로 담기 좋아요':c.group==='cash'?'안전한 몫으로 담기 좋아요':c.group==='gold'?`금은 ${p.max.gold}% 안에서`:'성향에 맞아요';
-function fit(c){const p=profile();if(!p)return null;if(c.custom){const k=krFit(c.kr);return k?{lv:k.lv,text:k.text,tier:4}:null}const t=TIER[c.id];let [lv,text]=p.fit[t];if(text==='성향에 맞아요')text=FIT_ROLE(c,p);return{lv,text,tier:t}}
+function fit(c){const p=profile();if(!p)return null;if(c.custom){const k=krFit(c.kr);return k?{lv:k.lv,text:k.text,tier:4}:null}const t=TIER[c.id];let [lv,text]=p.fit[t];if(text==='성향에 맞아요')text=FIT_ROLE(c,p);else if(lv==='care')text='조건부 · '+text;return{lv,text,tier:t}}
 function seriesStats(key){const s=PF_SERIES[key];if(!s)return null;let g=1;s.forEach(r=>g*=1+r/100);const cagr=(g**(1/s.length)-1)*100;const worstI=s.indexOf(Math.min(...s));
  let peak=1,v=1,mdd=0;s.forEach(r=>{v*=1+r/100;peak=Math.max(peak,v);mdd=Math.min(mdd,(v/peak-1)*100)});
  return{cagr,worst:s[worstI],worstYear:SERIES_YEARS[worstI],neg:s.filter(r=>r<0).length,mdd,n:s.length}}
@@ -506,18 +520,18 @@ document.addEventListener('click',e=>{const b=e.target&&e.target.closest?e.targe
 document.addEventListener('click',e=>{const b=e.target&&e.target.closest?e.target.closest('.chip'):null;if(!b||b.dataset.glassed)return;
  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  b.classList.add('glass');
- if(b.dataset.group!=null){b.classList.remove('glass');return}
+ if(b.dataset.group!=null||(b.parentElement&&b.parentElement.classList.contains('glide-on'))){b.classList.remove('glass');return}
  setTimeout(()=>b.classList.remove('glass'),220)},true);
 
 /* 찾기 자산군 칩의 유리판: 누르기 전 자리(from)에서 고른 칩 자리로 미끄러진다. 화면을 다시 그려도 이어진다 */
-let glideFrom=null;
-function glideSync(){document.querySelectorAll('.chips[aria-label="자산군"]').forEach(box=>{const on=box.querySelector('.chip.on');if(!on)return;
+let glideFrom=null;const GLIDE_BOX='.chips[aria-label="자산군"],.chips[aria-label="한 달에 모을 돈"],.chips[aria-label="몇 달치"]';
+function glideSync(){document.querySelectorAll(GLIDE_BOX).forEach(box=>{const on=box.querySelector('.chip.on');let g0=box.querySelector('.glide');if(!on){if(g0)g0.style.opacity='0';return}if(g0)g0.style.opacity='';
  box.classList.add('glide-on');let g=box.querySelector('.glide');if(!g){g=document.createElement('i');g.className='glide';g.setAttribute('aria-hidden','true');box.prepend(g)}
  const to={x:on.offsetLeft,y:on.offsetTop,w:on.offsetWidth,h:on.offsetHeight},f=glideFrom;glideFrom=null;
  if(f&&f.scroll!=null)box.scrollLeft=f.scroll;
  const put=r=>{g.style.transform=`translate(${r.x}px,${r.y}px)`;g.style.width=r.w+'px';g.style.height=r.h+'px'};
  if(f&&(f.x!==to.x||f.w!==to.w)){g.style.transition='none';put(f);void g.offsetWidth;g.style.transition='';requestAnimationFrame(()=>put(to))}else put(to)})}
-document.addEventListener('click',e=>{const b=e.target&&e.target.closest?e.target.closest('.chips[aria-label="자산군"] .chip'):null;if(!b)return;
+document.addEventListener('click',e=>{const b=e.target&&e.target.closest?e.target.closest('.chip'):null;if(!b||!b.parentElement.matches(GLIDE_BOX))return;
  const box=b.parentElement,on=box.querySelector('.chip.on');glideFrom=on?{x:on.offsetLeft,y:on.offsetTop,w:on.offsetWidth,h:on.offsetHeight,scroll:box.scrollLeft}:null;setTimeout(glideSync,0)},true);
 const isMoney=el=>!!(el&&el.classList&&el.classList.contains('money'));
 document.addEventListener('input',e=>{if(isMoney(e.target)&&!e.isComposing)moneyFmt(e.target)});
@@ -551,7 +565,7 @@ function amtToPlan(){const t=amtTotal();if(!t)return false;const raw=state.holdi
  raw.map((v,i)=>[v-fl[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,rest).forEach(([,i])=>fl[i]++);state.holdings.forEach((h,i)=>{h.weight=fl[i]});return true}
 // 범례·막대 폭은 합계로 나눈 비중을 쓴다 (합계가 115%여도 점검·다이얼과 같은 숫자)
 function mixBar(wOf,p){const H=state.holdings,bar=[...H].sort((a,b)=>isEqH(b)-isEqH(a)),raw=H.reduce((a,h)=>a+wOf(h),0),sum=raw||1,nw=h=>wOf(h)/sum*100,eqW=H.filter(isEqH).reduce((a,h)=>a+nw(h),0);
- return `<div class="totalwrap"><div class="total" role="group" aria-label="주식형 ${r1(eqW)}%. 막대를 누르면 지수별 비중이 보여요">${bar.map((h,k)=>{const w=r1(nw(h)),n=esc(cls(h.cls).name);return `<button class="seg ${isEqH(h)?'eq':'etc'}" data-seg="${k}" data-label="${n} · ${w}% · ${isEqH(h)?'주식형':'그 외'}" aria-pressed="false" aria-label="${n} ${w}%" style="width:${w}%;--i:${k}"></button>`}).join('')}</div>${p?`<span class="ref" style="left:${p.equity}%"></span>`:''}</div><div class="keys num"><span><i class="eq"></i>주식형 ${Math.round(eqW)}%</span><span><i class="etc"></i>그 외 ${100-Math.round(eqW)}%</span>${p?`<span><i class="rf"></i>${p.name} 기준 ${p.equity}%</span>`:''}</div>${raw&&Math.round(raw)!==100?`<p class="small muted" style="margin:4px 0 0">합계가 100%가 아니라서 막대와 비율은 100%로 맞춰 나타냈어요.</p>`:''}<p class="segbox num" id="segbox" aria-live="polite">막대를 누르면 지수 이름과 비중이 보여요.</p>`}
+ return `<div class="totalwrap"><div class="total" role="group" aria-label="주식형 ${r1(eqW)}%. 막대를 누르면 지수별 비중이 보여요">${bar.map((h,k)=>{const w=r1(nw(h)),n=esc(cls(h.cls).name);return `<button class="seg ${isEqH(h)?'eq':'etc'} g-${dgOf(h.cls)}" data-seg="${k}" data-label="${n} · ${w}% · ${isEqH(h)?'주식형':'그 외'}" aria-pressed="false" aria-label="${n} ${w}%" style="width:${w}%;--i:${k}"></button>`}).join('')}</div>${p?`<span class="ref" style="left:${p.equity}%"></span>`:''}</div><div class="keys num">${(gs=>DG.filter(([k])=>gs[k]>0).map(([k,n])=>`<span><i class="g-${k}"></i>${n} ${Math.round(gs[k])}%</span>`).join(''))(H.reduce((o,h)=>{const k=dgOf(h.cls);o[k]=(o[k]||0)+nw(h);return o},{}))}${p?`<span><i class="rf"></i>${p.name} 기준 ${p.equity}%</span>`:''}</div>${raw&&Math.round(raw)!==100?`<p class="small muted" style="margin:4px 0 0">합계가 100%가 아니라서 막대와 비율은 100%로 맞춰 나타냈어요.</p>`:''}<p class="segbox num" id="segbox" aria-live="polite">막대를 누르면 지수 이름과 비중이 보여요.</p>`}
 /* ===== v7.8 추가: 보유 금액 → 비중 자동 계산 · 내 구성과 성향 기준 구성 비교 ===== */
 const amtCount=()=>state.holdings.filter(h=>amtOf(h)>0).length;
 const allAmt=()=>state.holdings.length>0&&amtCount()===state.holdings.length;
@@ -752,7 +766,7 @@ function dash(p,ck,tot){
  const legend=sets=>`<div class="dlegend">${DG.filter(([k])=>sets.some(s=>s&&s[k]>0)).map(([k,n])=>`<span><i class="g-${k}"></i>${n}</span>`).join('')}</div>`;
  let verdict='';
  if(has){const d=Math.round((mine.equity||0)-p.equity),ad=Math.abs(d),lv=ad<5?'ok':ad<=10?'note':d>25?'far':'care';
-  const msg=ad<5?(d===0?`주식 비중이 ${p.name} 기준과 같아요.`:`주식 비중이 ${p.name} 기준과 거의 같아요(${ad}%p 차이).`):ad<=10?`주식 비중이 ${p.name} 기준보다 ${ad}%p ${d>0?'높지만':'낮지만'}, 성향 기준 ±10%p 안이라 괜찮아요.`:d>0?`주식이 ${p.name} 기준보다 ${d}%p 많아 성향 기준 ±10%p를 넘었어요. 큰 하락 때 그대로 둘 수 있는지 먼저 보세요.`:`주식이 ${p.name} 기준보다 ${-d}%p 적어 성향 기준 ±10%p를 넘었어요. 틀린 건 아니지만 진단보다 보수적이에요.`;
+  const pl=actEq()!=null?'계획 ':'',msg=ad<5?(d===0?`${pl}주식 비중이 ${p.name} 기준과 같아요.`:`${pl}주식 비중이 ${p.name} 기준과 거의 같아요(${ad}%p 차이).`):ad<=10?`${pl}주식 비중이 ${p.name} 기준보다 ${ad}%p ${d>0?'높지만':'낮지만'}, 성향 기준 ±10%p 안이라 괜찮아요.`:d>0?`주식이 ${p.name} 기준보다 ${d}%p 많아 성향 기준 ±10%p를 넘었어요. 큰 하락 때 그대로 둘 수 있는지 먼저 보세요.`:`주식이 ${p.name} 기준보다 ${-d}%p 적어 성향 기준 ±10%p를 넘었어요. 틀린 건 아니지만 진단보다 보수적이에요.`;
   verdict=`<div class="dverdict"><span class="dic ${lv}" aria-hidden="true">${LV_ICON[lv]}</span><span><span class="sr">${LV_WORD[lv]}: </span>${msg}</span></div>`}
  const mixCard=has?`<div class="card span2"><div class="dhead"><h3 class="dh">내 구성 · ${p.name} 기준과 비교</h3><button class="link small" data-go="portfolio">수정</button></div>
    <div class="dcmp"><span>${actEq()!=null?'내 계획':'내 구성'}</span>${dStack(mine,false,'내 구성')}<b class="num">주식 ${Math.round(mine.equity||0)}%</b></div>
@@ -865,7 +879,8 @@ const krGroup=e=>{if(e.cid){const g=cls(e.cid).group;return g==='theme'||g==='in
 const krRow=e=>{const f=krFit(e);return `<li><button class="item" data-go="kr/${e.code}"><span class="t"><strong>${esc(e.name)} <span class="muted small num" style="font-weight:500">· ${e.code}</span></strong><span class="s">${e.cid?`${esc(cls(e.cid).name)} 범주`:`${KRX_TAB[e.tab]||'기타'} · 이 앱에 없는 범주`}</span>${f?`<span class="s" style="margin-top:4px"><span class="badge ${f.lv}">${esc(f.text)}</span></span>`:''}</span>${ARROW}</button></li>`};
 function krResults(q){const n=KRX_ETF.length.toLocaleString('ko-KR');
  if(!q)return `<p class="small muted" style="margin-top:16px">국내 상장 ETF ${n}개도 이름이나 종목코드로 찾을 수 있어요. 예: KODEX 200, 2차전지, 360750</p>`;
- const all=krSearch(q).filter(e=>searchGroup==='all'||krGroup(e)===searchGroup),show=all.slice(0,30);
+ const hit=krSearch(q),all=hit.filter(e=>searchGroup==='all'||krGroup(e)===searchGroup),show=all.slice(0,30),gName=(SEARCH_GROUPS.find(g=>g[0]===searchGroup)||[,''])[1];
+ if(!all.length&&searchGroup!=='all'&&hit.length)return `<h2>국내 상장 ETF <span class="muted small" style="font-weight:500">0개</span></h2><div class="card"><p class="muted" style="margin:0">'${gName}'에는 이 이름·코드의 국내 상장 ETF가 없어요. 전체에서는 ${hit.length}개 있어요.</p><p style="margin:12px 0 0"><button class="sm" data-group="all">전체에서 보기</button></p></div>`;
  return `<h2>국내 상장 ETF <span class="muted small" style="font-weight:500">${all.length}개</span></h2>${all.length?`<ul class="list card">${show.map(krRow).join('')}</ul>${all.length>show.length?'<p class="small muted">시가총액이 큰 순으로 30개만 보여요. 검색어를 더 구체적으로 넣어 보세요.</p>':''}`:'<div class="card"><p class="muted">이 이름·코드의 국내 상장 ETF가 없어요. 개별 주식은 다루지 않고, 미국 상장 ETF는 지수 범주 안의 대표 상품만 있어요.</p></div>'}`}
 function krSiblings(id){const L=krIndex().filter(e=>e.cid===id);if(!L.length)return'';const show=L.slice(0,40);
  return `<h2>국내 상장 ETF 전체 목록에서</h2><details class="card sib"><summary>이 범주로 연결된 상품 ${L.length}개 보기</summary><ul class="list">${show.map(e=>`<li><button class="item" data-go="kr/${e.code}"><span class="t"><strong>${esc(e.name)}</strong><span class="s num">${e.code}</span></span>${ARROW}</button></li>`).join('')}</ul>${L.length>show.length?'<p class="small muted">시가총액이 큰 순으로 40개만 보여요. 나머지는 찾기에서 이름으로 검색하세요.</p>':''}<p class="small muted">이름으로 연결했고 보수는 넣지 않았어요. ${KRX_SRC} ${KRX_ASOF} 기준.</p></details>`}
@@ -880,10 +895,11 @@ function product(code){const e=krIndex().find(x=>x.code===code);if(!e)return sea
  ${traits.length?`<h2>이름에서 읽을 수 있는 것</h2><ul class="list card">${traits.map(([t,s])=>`<li style="padding:12px 4px"><strong>${t}</strong><br><span class="small muted">${s}</span></li>`).join('')}</ul>`:''}
  <h2>담기 전에 직접 확인할 것</h2><div class="card"><ol class="plain"><li>어떤 지수를 따라가는지 (기초지수)</li><li>총보수가 같은 지수의 다른 상품보다 높지 않은지</li><li>상위 구성 종목과 한 회사 비중</li><li>순자산이 너무 작지 않은지</li></ol><p class="small muted">증권사 앱의 종목 정보나 운용사 페이지에서 볼 수 있어요. 이 목록에는 이름과 종목코드만 있어요 (${KRX_SRC} ${KRX_ASOF} 기준).</p></div>${disclaimer}`}
 
-function searchBody(){const p=profile();const q=searchQ.trim().toLowerCase();const list=PF_CLASSES.filter(c=>(searchGroup==='all'||c.group===searchGroup||(searchGroup==='equity'&&(c.group==='theme'||c.group==='income')))&&(!q||(c.name+' '+c.alias+' '+c.etfs.map(e=>e[0]).join(' ')).toLowerCase().includes(q)));return `<ul class="list card">${list.length?list.map(c=>{const st=seriesStats(c.series);return `<li><button class="item" data-go="etf/${c.id}"><span class="t"><strong>${esc(c.name)} <span class="muted small" style="font-weight:500">· ${GROUP_LABEL[c.group]}</span></strong><span class="s">${esc(c.desc)}</span><span class="s" style="margin-top:4px">${badge(c)} ${st?`<span class="badge neutral num">최악 ${pct(st.worst,0)} · ${st.n}년 중 마이너스 ${st.neg}번</span>`:''}</span></span>${spark(c.series)}${ARROW}</button></li>`}).join(''):'<li><p class="muted" style="padding:16px 4px">이 검색어에 맞는 지수 범주는 없어요. 연도별 수익률과 담긴 회사는 13개 범주만 다뤄요.</p></li>'}</ul>
+const SEARCH_GROUPS=[['all','전체'],['equity','주식'],['bond','채권'],['cash','현금성'],['gold','금'],['lev','레버리지']];
+function searchBody(){const p=profile();const q=searchQ.trim().toLowerCase();const gName=(SEARCH_GROUPS.find(g=>g[0]===searchGroup)||[,''])[1],qHit=c=>!q||(c.name+' '+c.alias+' '+c.etfs.map(e=>e[0]).join(' ')).toLowerCase().includes(q);const list=PF_CLASSES.filter(c=>(searchGroup==='all'||c.group===searchGroup||(searchGroup==='equity'&&(c.group==='theme'||c.group==='income')))&&(!q||(c.name+' '+c.alias+' '+c.etfs.map(e=>e[0]).join(' ')).toLowerCase().includes(q)));return `<ul class="list card">${list.length?list.map(c=>{const st=seriesStats(c.series);return `<li><button class="item" data-go="etf/${c.id}"><span class="t"><strong>${esc(c.name)} <span class="muted small" style="font-weight:500">· ${GROUP_LABEL[c.group]}</span></strong><span class="s">${esc(c.desc)}</span><span class="s" style="margin-top:4px">${badge(c)} ${st?`<span class="badge neutral num">최악 ${pct(st.worst,0)} · ${st.n}년 중 마이너스 ${st.neg}번</span>`:''}</span></span>${spark(c.series)}${ARROW}</button></li>`}).join(''):(n=>searchGroup!=='all'&&n?`<li><p class="muted" style="padding:16px 4px 8px">'${gName}'에는 이 검색어에 맞는 지수가 없어요. 전체에서는 ${n}개 있어요.</p><p style="padding:0 4px 16px"><button class="sm" data-group="all">전체에서 보기</button></p></li>`:'<li><p class="muted" style="padding:16px 4px">이 검색어에 맞는 지수 범주는 없어요. 연도별 수익률과 담긴 회사는 13개 범주만 다뤄요.</p></li>')(PF_CLASSES.filter(qHit).length)}</ul>
  ${krResults(q)}`}
 function search(){const p=profile();
- const groups=[['all','전체'],['equity','주식'],['bond','채권'],['cash','현금성'],['gold','금'],['lev','레버리지']];
+ const groups=SEARCH_GROUPS;
  return `<h1 class="sr">지수·ETF 찾기</h1><div class="searchbar"><input id="q" type="search" placeholder="S&P 500, 반도체, KODEX 200, 종목코드…" value="${esc(searchQ)}" aria-label="지수·ETF 검색" autocomplete="off"></div>
  <div class="chips" role="group" aria-label="자산군">${groups.map(([k,l])=>`<button class="chip ${searchGroup===k?'on':''}" data-group="${k}" aria-pressed="${searchGroup===k}">${l}</button>`).join('')}</div>
  <div id="results">${searchBody()}</div>
@@ -930,17 +946,20 @@ const splitOf=total=>{const em=Math.min(total,emMonthlyNow());return{em,inv:Math
 function syncMonthly(){const t=Number(state.saveTotal);if(!(t>0))return;const v=splitOf(Math.round(t)).inv;if(state.monthly!==v){state.monthly=v;save()}}
 function splitLine(total){if(!(total>0))return '';const {em,inv}=splitOf(total);
  if(!em)return `<p class="small" style="margin:8px 0 0">모두 투자해요 · 매달 <strong class="num">${amtFmt(inv)}</strong></p>`;
- if(!inv)return `<p class="small care-text" style="margin:8px 0 0">한 달 ${amtFmt(total)}은 비상금 몫(${amtFmt(emMonthlyNow())})보다 적어서, 비상금을 다 채울 때까지는 모두 비상금으로 모아요.</p>`;
+ if(!inv)return `<p class="small care-text" style="margin:8px 0 0">한 달 ${amtFmt(total)}은 비상금 몫(${amtFmt(emMonthlyNow())})${total<emMonthlyNow()?'보다 적어서':'만큼이라서'}, 비상금을 다 채울 때까지는 모두 비상금으로 모아요.</p>`;
  return `<p class="small" style="margin:8px 0 0">비상금 <strong class="num">${amtFmt(em)}</strong> + 투자 <strong class="num">${amtFmt(inv)}</strong>으로 나눠요. 비상금을 다 채우면 투자금이 ${amtFmt(total)}으로 늘어나요.</p>`}
 function monthlyAsk(){const cur=Math.round(Number(state.saveTotal)||0),em=emMonthlyNow();
  return `<div class="card"><h2 style="margin-top:0">한 달에 얼마를 모을 수 있나요?</h2><p class="small muted" style="margin:0">비상금과 투자를 합친 금액이에요.${em?` 비상금으로 매달 ${amtFmt(em)}을 먼저 떼고 나머지를 투자해요.`:' 이번 달 살 목록이 이 금액으로 계산돼요.'}</p>
- <div class="chips mset" role="group" aria-label="한 달에 모을 돈">${[200000,300000,500000,700000].map(v=>`<button class="chip${cur===v?' on':''}" data-mset="${v}" aria-pressed="${cur===v}">${amtFmt(v)}</button>`).join('')}</div>
+ <div class="chips mset" role="group" aria-label="한 달에 모을 돈">${[200000,300000,500000,700000].map(v=>{const inv=splitOf(v).inv;return `<button class="chip${cur===v?' on':''}" data-mset="${v}" aria-pressed="${cur===v}"><span>${amtFmt(v)}</span>${em?`<span class="chip-sub${inv?'':' zero'}">${inv?`투자 ${amtFmt(inv)}`:'모두 비상금'}</span>`:''}</button>`}).join('')}</div>
+ ${(n=>n?`<p class="small muted num" style="margin:0 0 8px">${state.holdings.length?'지금 구성':'기본 구성'}의 지수를 매달 1주 이상씩 사려면 투자할 돈이 약 ${amtFmt(n)} 필요해요${em?` (비상금 몫 ${amtFmt(em)}을 더하면 한 달 약 ${amtFmt(n+em)})`:''}.</p>`:'')(needNow())}
  <label><span class="small muted">직접 적기(원)</span><input id="mset-in" class="money" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 500,000" value="${cur?commas(cur):''}"></label>
  <div id="mset-split" aria-live="polite">${splitLine(cur)}</div>
  <div class="row" style="margin-top:12px;gap:8px"><button class="primary grow" data-act="mset-save">이 금액으로 정하기</button>${state.monthlySet?'<button data-act="mset-cancel">그대로 두기</button>':''}</div></div>`}
+// 지금 구성(없으면 기본 구성)의 지수를 매달 1주 이상씩 사는 데 필요한 투자금
+const needNow=()=>{const H=state.holdings.filter(h=>Number(h.weight)>0),t=H.reduce((a,h)=>a+Number(h.weight),0);if(H.length&&t)return needMonthly(H.map(h=>[Number(h.weight)/t*100,priceOf(h)||0]));const p=profile();return p?baseNeed(p):0};
 const msetSplit=v=>{const d=document.getElementById('mset-split');if(d)d.innerHTML=splitLine(v)};
 document.addEventListener('input',e=>{const el=e.target;if(!el||el.id!=='mset-in'||e.isComposing)return;const v=Number(digits(el.value));fieldOk(el);
- document.querySelectorAll('[data-mset]').forEach(x=>{const on=+x.dataset.mset===v;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))});msetSplit(v>=10000?v:0)});
+ document.querySelectorAll('[data-mset]').forEach(x=>{const on=+x.dataset.mset===v;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))});msetSplit(v>=10000?v:0);glideSync()});
 document.addEventListener('click',e=>{const b=e.target&&e.target.closest?e.target.closest('button'):null;if(!b)return;
  if(b.dataset.mset){const v=+b.dataset.mset,i=document.getElementById('mset-in');if(i){i.value=commas(v);fieldOk(i)}b.parentElement.querySelectorAll('.chip').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))});msetSplit(v);return}
  if(b.dataset.act==='mset-edit'){monthlyEditing=true;if(route().name==='portfolio'){render();window.scrollTo({top:0})}else go('portfolio');return}
@@ -1111,7 +1130,7 @@ function compass(p){const H=state.holdings.filter(h=>Number(h.weight)>0),act=H.l
   <path class="band" d="M${bx1} ${by1} A${R+9} ${R+9} 0 0 1 ${bx2} ${by2}"/><path class="arc" d="M${ax1} ${ay1} A${R} ${R} 0 0 1 ${ax2} ${ay2}"/>${tk}${marks}
   <text x="${ax1}" y="${cy+18}" text-anchor="middle">0%</text><text x="${ax2}" y="${cy+18}" text-anchor="middle">100%</text>
   ${me}<g class="dial-needle" style="--deg:${((eq-50)*1.8).toFixed(1)}deg"><polygon points="${cx-6},${cy} ${cx},${cy-R+18} ${cx+6},${cy}"/></g><circle class="hub" cx="${cx}" cy="${cy}" r="8"/></svg>
-  <div class="dial-read"><span><b>${eq}%</b>${esc(p.name)} 주식 기준</span>${mine!=null?`<span><i aria-hidden="true"></i>${mineL} ${mine}%</span>`:'<span>지수를 담으면 내 구성이 함께 표시돼요</span>'}</div></div>`}
+  <div class="dial-read"><span><b>${eq}%</b>${esc(p.name)} 주식 기준</span>${mine!=null?`<span><i aria-hidden="true"></i>${mineL} ${mine}%</span>`:'<span>지수를 담으면 내 구성이 함께 표시돼요</span>'}</div>${act!=null&&curMonthly()>0&&amtTotal()<curMonthly()*DRIFT_GRACE?`<p class="small muted dial-note">첫 몇 달은 1주 단위로 사서 실제 보유가 계획과 덜 맞아요. 보유가 쌓이면 가까워져요.</p>`:''}</div>`}
 
 function render(){tipClose();(state.holdings||[]).forEach(h=>{if(RENAMED[h.etf])h.etf=RENAMED[h.etf]});state.holdings=(state.holdings||[]).filter(h=>h&&cls(h.cls));autoSync();firstCheck();syncMonthly();const {name,arg}=route();const app=document.getElementById('app');
  const html=name==='quiz'?quiz():name==='result'?result():name==='search'?search():name==='etf'?detail(arg):name==='kr'?product(arg):name==='portfolio'?portfolio():name==='more'?more():name==='emergency'?emergency():home();
@@ -1133,7 +1152,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.dataset.group){searchGroup=b.dataset.group;render();return}
  if(b.dataset.year){const y=+b.dataset.year;detailYear=detailYear===y?null:y;const box=document.getElementById('yearbox'),wrap=b.closest('.bars');if(box&&wrap&&yearBoxFn){wrap.classList.toggle('has-on',detailYear!=null);wrap.querySelectorAll('.bar').forEach(x=>{const on=+x.dataset.year===detailYear;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))});box.innerHTML=yearBoxFn()}else render();return}
  if(b.dataset.seg!=null){const box=document.getElementById('segbox'),was=b.classList.contains('on'),wrap=b.parentElement;wrap.querySelectorAll('.seg').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});if(!was){b.classList.add('on');b.setAttribute('aria-pressed','true')}wrap.classList.toggle('has-on',!was);if(box){box.textContent=was?'막대를 누르면 지수 이름과 비중이 보여요.':b.dataset.label;box.classList.toggle('on',!was)}return}
- if(b.dataset.act==='add'){const id=b.dataset.cls,w=Number(document.getElementById('w').value),etf=document.getElementById('etf-pick').value;if(!Number.isFinite(w)||w<1||w>100){const wEl=document.getElementById('w');if(wEl){wEl.classList.add('bad');wEl.setAttribute('aria-invalid','true');wEl.focus();uxWHint()}return}const i=state.holdings.findIndex(h=>h.cls===id);if(i>=0){if(Number(state.holdings[i].weight)!==Math.round(w))state.auto=false;state.holdings[i]={cls:id,etf,weight:Math.round(w)}}else state.holdings.push({cls:id,etf,weight:Math.round(w)});save();toast('내 구성에 담았어요');go('portfolio');return}
+ if(b.dataset.act==='add'){const id=b.dataset.cls,w=Number(document.getElementById('w').value),etf=document.getElementById('etf-pick').value;if(!Number.isFinite(w)||w<1||w>100){const wEl=document.getElementById('w');if(wEl){wEl.classList.add('bad');wEl.setAttribute('aria-invalid','true');wEl.focus();uxWHint()}return}const undoA=pfSnap(),i=state.holdings.findIndex(h=>h.cls===id);if(i>=0){if(Number(state.holdings[i].weight)!==Math.round(w))state.auto=false;state.holdings[i]={cls:id,etf,weight:Math.round(w)}}else state.holdings.push({cls:id,etf,weight:Math.round(w)});
+  // 합계가 100%를 넘으면 다른 지수를 같은 비율로 줄여 100%로 맞춘다 (되돌리기 가능)
+  const others=state.holdings.filter(h=>h.cls!==id&&Number(h.weight)>0),ot=others.reduce((a,h)=>a+Number(h.weight),0),room=100-Math.round(w);let fitted=false;
+  if(ot>0&&ot>room){const raw=others.map(h=>Number(h.weight)*room/ot),fl=raw.map(Math.floor);let rest=room-fl.reduce((a,b)=>a+b,0);raw.map((v,k)=>[v-fl[k],k]).sort((a,b)=>b[0]-a[0]).forEach(([,k])=>{if(rest>0){fl[k]++;rest--}});others.forEach((h,k)=>{h.weight=fl[k]});state.auto=false;fitted=true}
+  save();if(fitted)snack(`담았어요. 합계를 100%로 맞추려고 다른 지수를 같은 비율로 줄였어요`,undoA);else toast('내 구성에 담았어요');go('portfolio');return}
  if(b.dataset.act==='add-kr'){const k=krIndex().find(x=>x.code===b.dataset.code);if(!k)return;const id=k.cid||'kr:'+k.code;if(state.holdings.some(h=>h.cls===id)){go('portfolio');return}const el=document.getElementById('kr-amt'),raw=el?digits(el.value):'',v=Number(raw);if(raw!==''&&!(Number.isFinite(v)&&v>=0&&v<=AMT_MAX)){fieldErr(el,'1,000억원 이하로 넣어 주세요',true);return}const fo=planFollows();state.holdings.push({cls:id,etf:k.name,weight:0});if(raw!==''&&v>0){state.amts={...amtMap(),[id]:Math.round(v)};state.amtAt=today();state.mode='amt'}if(fo)amtToPlan();save();toast('내 구성에 담았어요');go('portfolio');return}
  if(b.dataset.rm!=null){const gone=state.holdings[+b.dataset.rm];if(!gone)return;const fo=planFollows(),undo=pfSnap(),gc=cls(gone.cls);state.holdings.splice(+b.dataset.rm,1);if(fo)amtToPlan();save();render();snack((gc?gc.name:'상품')+' 뺐어요',undo);return}
  if(b.dataset.act==='load-defaults'){const p=profile();if(!p)return;const undoD=state.holdings.length?pfSnap():null;state.holdings=baseHoldings(p,curMonthly());state.auto=false;save();if(route().name==='portfolio')render();else go('portfolio');if(undoD)snack('기본 구성으로 바꿨어요',undoD);else snack(`${p.name} 기본 구성 ${state.holdings.length}개를 담았어요`,()=>{state.holdings=[];save();render()});return}
@@ -1175,21 +1198,21 @@ function uxChecksSheet(){const p=profile(),ck=checks();if(!ck.length)return null
 function uxKospiSheet(){return{title:'코스피 숫자는 어디서 오나요',html:UX_KOSPI_HOW}}
 function uxAddSheet(id){const c=cls(id);if(!c||c.custom)return null;const p=profile(),f=fit(c),held=state.holdings.find(h=>h.cls===id),defW=held&&Number(held.weight)>0?Number(held.weight):(p&&p.defaults[id]!=null?p.defaults[id]:10);
  const L=[...c.etfs.filter(e=>e[1]==='kr').sort((a,b)=>a[2]-b[2]),...c.etfs.filter(e=>e[1]==='us').sort((a,b)=>a[2]-b[2])],others=holdingsTotal()-(held?Number(held.weight)||0:0);
- const cap=f&&f.lv==='care'&&p.max[f.tier]!=null?p.max[f.tier]:null;
+ const cap=f&&f.lv==='care'&&p.max[f.tier]!=null?p.max[f.tier]:null,lim=cap!=null&&cap>0?cap:100,wDef=Math.min(defW,lim);
  return{title:held?`${c.name} 바꾸기`:`${c.name} 담기`,html:`${f?`<div class="banner ${f.lv}" style="margin:0 0 4px"><strong>${p.name}: ${esc(f.text)}</strong>${f.lv==='far'?' · 담으면 점검에 경고로 떠요.':cap!=null?` · 담더라도 ${cap}% 이내로.`:''}</div>`:''}
  <label class="fld"><span class="small muted">상품 · 보수 낮은 순이고 추천 순서가 아니에요</span><select id="etf-pick" aria-label="상품 선택">${L.map(e=>`<option value="${esc(e[0])}"${held&&held.etf===e[0]?' selected':''}>${esc(e[0])} · ${e[1]==='us'?'미국':'국내'} · ${e[2]}%</option>`).join('')}</select></label>
- <label class="fld"><span class="small muted">계획 비중</span><span class="row nowrap"><input id="w" type="number" inputmode="numeric" min="1" max="100" value="${defW}" aria-label="비중 퍼센트"><span class="muted">%</span></span></label>
- <div class="chips" role="group" aria-label="비중 빠르게 넣기" style="margin:8px 0 0">${[5,10,20,30].map(v=>`<button type="button" class="chip" data-wset="${v}">${v}%</button>`).join('')}</div>
+ <label class="fld"><span class="small muted">계획 비중</span><span class="row nowrap"><input id="w" type="number" inputmode="numeric" min="1" max="100" value="${wDef}" aria-label="비중 퍼센트"><span class="muted">%</span></span></label>
+ <div class="chips" role="group" aria-label="비중 빠르게 넣기" style="margin:8px 0 0">${[5,10,20,30].filter(v=>v<=lim).map(v=>`<button type="button" class="chip" data-wset="${v}">${v}%</button>`).join('')}${cap!=null?`<span class="small muted" style="align-self:center">${p.name} 상한 ${cap}%</span>`:''}</div>
  <p class="small num muted" id="w-hint" data-others="${others}" aria-live="polite" style="margin:8px 0 12px"></p>
- <button class="primary" data-act="add" data-cls="${id}" style="width:100%">${held?'이 비중으로 바꾸기':'내 구성에 담기'}</button>
+ <button class="primary" data-act="add" data-cls="${id}" data-label="${held?'이 비중으로 바꾸기':'내 구성에 담기'}" style="width:100%">${held?'이 비중으로 바꾸기':'내 구성에 담기'}</button>
  <p class="small muted" style="margin:8px 0 0">보유 금액은 담은 뒤 내 구성의 '보유 금액(원)'에서 넣어요.</p>`}}
 const UX_SHEETS={checks:uxChecksSheet,kospi:uxKospiSheet,add:uxAddSheet,buy:uxBuySheet};
 function uxBuild(key){const i=key.indexOf(':'),k=i<0?key:key.slice(0,i),fn=UX_SHEETS[k];return fn?fn(i<0?undefined:key.slice(i+1)):null}
 function uxFill(s){document.getElementById('drawer-title').textContent=s.title;document.getElementById('drawer-body').innerHTML=s.html;uxWHint()}
 function uxWHint(){const w=document.getElementById('w'),o=document.getElementById('w-hint');if(!w||!o)return;const v=Number(w.value),ot=Number(o.dataset.others)||0;
  if(!(Number.isFinite(v)&&v>=1&&v<=100)){o.textContent='비중은 1~100 사이로 넣어요.';o.className='small num care-text';return}
- const sum=ot+Math.round(v);o.className='small num '+(sum>100?'care-text':'muted');
- o.textContent=`매달 ${amtFmt(state.monthly)} 중 ${amtFmt(state.monthly*Math.round(v)/100)} · 전체 합계 ${sum}%${sum>100?` (${sum-100}% 넘어요. 담은 뒤 내 구성에서 줄여요)`:sum<100?` (100%까지 ${100-sum}% 남음)`:' (딱 맞아요)'}`}
+ const sum=ot+Math.round(v);o.className='small num '+(sum>100?'care-text':'muted');const ab=document.querySelector('[data-act="add"]');if(ab)ab.textContent=sum>100&&ot>0?'다른 지수를 줄이고 담기':ab.dataset.label;
+ o.textContent=`매달 ${amtFmt(state.monthly)} 중 ${amtFmt(state.monthly*Math.round(v)/100)} · 전체 합계 ${sum}%${sum>100?` (${sum-100}%p 넘어요. 담으면 다른 지수를 같은 비율로 줄여 100%로 맞춰요)`:sum<100?` (100%까지 ${100-sum}%p 남음)`:' (딱 맞아요)'}`}
 function uxOpen(key,opener){const s=uxBuild(key);if(!s)return;const d=document.getElementById('drawer'),sh=document.getElementById('sheet');clearTimeout(uxCloseT);d.classList.remove('closing');uxFill(s);d.hidden=false;document.documentElement.classList.add('drawer-open');uxDrawer={key,opener:opener||null};document.getElementById('drawer-body').scrollTop=0;try{sh.focus({preventScroll:true})}catch{}}
 function uxClose(now){const d=document.getElementById('drawer');if(!d||d.hidden)return;const op=uxDrawer&&uxDrawer.opener;uxDrawer=null;document.documentElement.classList.remove('drawer-open');clearTimeout(uxCloseT);
  const done=()=>{d.hidden=true;d.classList.remove('closing');document.getElementById('drawer-body').innerHTML=''};
