@@ -370,6 +370,16 @@ h1{font-family:"Hahmlet",serif;font-weight:700;letter-spacing:-.015em}
 .chip:active:not(.on),.chip.glass:not(.on){background:linear-gradient(180deg,rgba(233,238,230,.2) 0%,rgba(233,238,230,.07) 60%,rgba(233,238,230,.04) 100%);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(233,238,230,.24),0 4px 12px rgba(3,10,14,.4);transform:scale(1.04)}
 .chip.on.glass,.chip.on:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 4px 12px rgba(3,10,14,.4);transform:scale(1.04)}
 @media(prefers-reduced-motion:reduce){.chip{transition:none}.chip:active,.chip.glass{transform:none}}
+/* 옮겨 다니는 유리판: 홈 묶음·내 구성 입력 방식·상장 시장 세그먼트, 찾기 자산군 칩.
+   고른 칸 뒤의 판이 종이색 덩어리 대신 젖빛 유리로 떠 있고, 다른 칸을 누르면 그 판이 미끄러져 옮겨 간다 */
+:root{--glass-fill:linear-gradient(180deg,rgba(233,238,230,.24) 0%,rgba(233,238,230,.10) 55%,rgba(233,238,230,.06) 100%);--glass-edge:inset 0 1px 0 rgba(255,255,255,.38),inset 0 0 0 1px rgba(233,238,230,.30),0 6px 16px rgba(3,10,14,.42)}
+.segctl::before{background:var(--glass-fill);box-shadow:var(--glass-edge);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4)}
+.segctl button.on,.segctl button.on:hover{color:var(--text)}
+.chips.glide-on{position:relative;isolation:isolate}
+.chips.glide-on .chip{position:relative;z-index:1}
+.chips.glide-on .chip.on{background:transparent;color:var(--text);border-color:transparent}
+.chips .glide{position:absolute;left:0;top:0;z-index:0;border-radius:var(--r-pill);pointer-events:none;background:var(--glass-fill);box-shadow:var(--glass-edge);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);transition:transform .3s cubic-bezier(.3,.8,.3,1),width .3s cubic-bezier(.3,.8,.3,1)}
+@media(prefers-reduced-motion:reduce){.chips .glide{transition:none}}
 @media(prefers-reduced-motion:reduce){.list .item{transition:none}.list .item:active,.list .item.glass{transform:none}}
 </style></head>
 <body><div id="app" aria-live="polite"></div><nav class="tabbar" id="nav" aria-label="주요 메뉴"></nav><div class="drawer" id="drawer" hidden><button class="drawer-bg" type="button" data-act="drawer-close" aria-label="닫기" tabindex="-1"></button><section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabindex="-1"><div class="sheet-grip" aria-hidden="true"></div><div class="sheet-head"><h2 id="drawer-title"></h2><button class="sheet-x" type="button" data-act="drawer-close" aria-label="닫기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="sheet-body" id="drawer-body"></div></section></div>
@@ -496,8 +506,19 @@ document.addEventListener('click',e=>{const b=e.target&&e.target.closest?e.targe
 document.addEventListener('click',e=>{const b=e.target&&e.target.closest?e.target.closest('.chip'):null;if(!b||b.dataset.glassed)return;
  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  b.classList.add('glass');
- if(b.dataset.group!=null){e.preventDefault();e.stopImmediatePropagation();setTimeout(()=>{if(!b.isConnected)return;b.dataset.glassed='1';b.click();delete b.dataset.glassed;b.classList.remove('glass')},140);return}
+ if(b.dataset.group!=null){b.classList.remove('glass');return}
  setTimeout(()=>b.classList.remove('glass'),220)},true);
+
+/* 찾기 자산군 칩의 유리판: 누르기 전 자리(from)에서 고른 칩 자리로 미끄러진다. 화면을 다시 그려도 이어진다 */
+let glideFrom=null;
+function glideSync(){document.querySelectorAll('.chips[aria-label="자산군"]').forEach(box=>{const on=box.querySelector('.chip.on');if(!on)return;
+ box.classList.add('glide-on');let g=box.querySelector('.glide');if(!g){g=document.createElement('i');g.className='glide';g.setAttribute('aria-hidden','true');box.prepend(g)}
+ const to={x:on.offsetLeft,y:on.offsetTop,w:on.offsetWidth,h:on.offsetHeight},f=glideFrom;glideFrom=null;
+ if(f&&f.scroll!=null)box.scrollLeft=f.scroll;
+ const put=r=>{g.style.transform=`translate(${r.x}px,${r.y}px)`;g.style.width=r.w+'px';g.style.height=r.h+'px'};
+ if(f&&(f.x!==to.x||f.w!==to.w)){g.style.transition='none';put(f);void g.offsetWidth;g.style.transition='';requestAnimationFrame(()=>put(to))}else put(to)})}
+document.addEventListener('click',e=>{const b=e.target&&e.target.closest?e.target.closest('.chips[aria-label="자산군"] .chip'):null;if(!b)return;
+ const box=b.parentElement,on=box.querySelector('.chip.on');glideFrom=on?{x:on.offsetLeft,y:on.offsetTop,w:on.offsetWidth,h:on.offsetHeight,scroll:box.scrollLeft}:null;setTimeout(glideSync,0)},true);
 const isMoney=el=>!!(el&&el.classList&&el.classList.contains('money'));
 document.addEventListener('input',e=>{if(isMoney(e.target)&&!e.isComposing)moneyFmt(e.target)});
 document.addEventListener('compositionend',e=>{if(isMoney(e.target))moneyFmt(e.target)});
@@ -1098,7 +1119,7 @@ function render(){tipClose();(state.holdings||[]).forEach(h=>{if(RENAMED[h.etf])
  const tab=name==='etf'||name==='kr'||name==='search'?'search':name==='portfolio'?'portfolio':name==='home'?'home':null;
  const ic={home:'M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z',search:'M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14z M20 20l-3.5-3.5',portfolio:'M4 19h16 M7 16V9 M12 16V5 M17 16v-6'};
  document.getElementById('nav').hidden=name==='quiz';document.getElementById('nav').innerHTML=[['home','홈'],['search','찾기'],['portfolio','내 구성']].map(([k,l])=>`<button data-go="${k}" class="${tab===k?'on':''}" ${tab===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ic[k]}"/></svg><span>${l}</span>${k==='portfolio'?navBadge():''}</button>`).join('');
- if(name!=='etf')detailYear=null;if(name!=='emergency'){emDraft=null;emOpen=false}if(name!=='portfolio'){monthlyEditing=false;pfEditing=false}window.scrollTo({top:0});uxAfter(name,navd,trk);
+ if(name!=='etf')detailYear=null;if(name!=='emergency'){emDraft=null;emOpen=false}if(name!=='portfolio'){monthlyEditing=false;pfEditing=false}window.scrollTo({top:0});uxAfter(name,navd,trk);requestAnimationFrame(glideSync);
  const q=document.getElementById('q');if(q){q.addEventListener('input',e=>{searchQ=e.target.value;const r=document.getElementById('results');if(r)r.innerHTML=searchBody()})}
  document.getElementById('monthly')?.addEventListener('change',e=>{const raw=digits(e.target.value),v=Number(raw);if(raw!==''&&v>=10000&&v<=1e9){state.monthly=Math.round(v);state.monthlySet=true;save();render()}else fieldErr(e.target,'1만원에서 10억원 사이로 넣어 주세요. 계산은 '+amtFmt(state.monthly)+' 그대로예요.')});
  document.getElementById('simStart')?.addEventListener('change',e=>{state.simStart=Number(e.target.value);save();render()});
