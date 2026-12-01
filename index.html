@@ -598,7 +598,8 @@ document.addEventListener('keydown',e=>{const svg=e.target&&e.target.matches&&e.
 document.addEventListener('focusout',e=>{if(!(e.target&&e.target.matches&&e.target.matches('.dial svg')))return;const dial=e.target.closest('.dial'),eq=+dial.dataset.eq;delete dial.dataset.view;dial.querySelector('.dial-needle').style.setProperty('--deg',((eq-50)*1.8).toFixed(1)+'deg');dialSay(eq,true);e.target.setAttribute('aria-valuenow',eq)});
 document.addEventListener('pointerup',dialHome);document.addEventListener('pointercancel',dialHome);
 // 시장 카드 줄을 넘기면 아래 점이 따라온다
-document.addEventListener('scroll',e=>{const r=e.target;if(!r||!r.classList||!r.classList.contains('mkt-rail'))return;const c=r.querySelector('.mkt');if(!c)return;const i=Math.round(r.scrollLeft/(c.offsetWidth+10));r.parentElement.querySelectorAll('.mkt-dots i').forEach((d,k)=>d.classList.toggle('on',k===i));
+let mktHold=0;
+document.addEventListener('scroll',e=>{const r=e.target;if(!r||!r.classList||!r.classList.contains('mkt-rail'))return;const c=r.querySelector('.mkt');if(!c)return;if(Date.now()<mktHold){clearTimeout(mktScrollT);return}const i=r.scrollLeft>=r.scrollWidth-r.clientWidth-2?r.querySelectorAll('.mkt').length-1:Math.round(r.scrollLeft/(c.offsetWidth+10));r.parentElement.querySelectorAll('.mkt-dots i').forEach((d,k)=>d.classList.toggle('on',k===i));
  clearTimeout(mktScrollT);mktScrollT=setTimeout(()=>{const card=r.querySelectorAll('.mkt')[i],k=card&&card.dataset.mkt;if(!k||k===mktSel)return;mktSel=k;const el=document.getElementById('kospi-card');if(!el)return;const sl=r.scrollLeft;el.outerHTML=kospiCard();const nr=document.querySelector('#kospi-card .mkt-rail');if(nr)nr.scrollLeft=sl},160)},true);
 let mktScrollT=0;
 const isMoney=el=>!!(el&&el.classList&&el.classList.contains('money'));
@@ -1288,7 +1289,7 @@ function render(){tipClose();(state.holdings||[]).forEach(h=>{if(RENAMED[h.etf])
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.go!=null){go(b.dataset.go);return}
  if(b.dataset.ans!=null){if(quizLock)return;quizLock=true;b.classList.add('on');b.setAttribute('aria-pressed','true');{const bar=document.querySelector('.progress i');if(bar)bar.style.width=(quizAns.length+1)/QUIZ.length*100+'%'}setTimeout(()=>{quizLock=false;quizAns.push(+b.dataset.ans);render()},200);return}
- if(b.dataset.mkt){mktSel=b.dataset.mkt;const el=document.getElementById('kospi-card');if(el){const sl=(el.querySelector('.mkt-rail')||{}).scrollLeft||0;el.outerHTML=kospiCard();const r=document.querySelector('#kospi-card .mkt-rail');if(r)r.scrollLeft=sl;const nb=document.querySelector(`[data-mkt="${mktSel}"]`);if(nb)nb.focus({preventScroll:true})}return}
+ if(b.dataset.mkt){mktSel=b.dataset.mkt;const el=document.getElementById('kospi-card');if(el){const sl=(el.querySelector('.mkt-rail')||{}).scrollLeft||0;mktHold=Date.now()+900;el.outerHTML=kospiCard();const r=document.querySelector('#kospi-card .mkt-rail'),nb=document.querySelector(`[data-mkt="${mktSel}"]`);if(r){r.scrollLeft=sl;if(nb){const to=Math.max(0,Math.min(r.scrollWidth-r.clientWidth,nb.offsetLeft-parseFloat(getComputedStyle(r).paddingLeft||0)));r.scrollTo({left:to,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}if(nb)nb.focus({preventScroll:true})}return}
  if(b.dataset.act==='watch'){const id=b.dataset.id,W=watchList(),on=W.includes(id);state.watch=on?W.filter(x=>x!==id):[...W,id];save();b.outerHTML=starBtn(id);document.getElementById('coach-chart')?.remove();toast(on?'관심 지수에서 뺐어요':'관심 지수에 담았어요');return}
  if(b.dataset.act==='quiz-back'){quizAns.pop();render();return}
  if(b.dataset.group){searchGroup=b.dataset.group;render();return}
