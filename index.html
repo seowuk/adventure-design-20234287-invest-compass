@@ -421,6 +421,19 @@ html.drawer-open .coach{visibility:hidden}
 @media(prefers-reduced-motion:reduce){.dial.spring .dial-needle{transition:none}}
 /* 관심종목 별 */
 .star{flex:none;width:44px;height:44px;min-height:0;padding:0;border-radius:var(--r-pill);display:grid;place-items:center}.star svg{width:22px;height:22px;fill:none;stroke:var(--muted);stroke-width:1.6;stroke-linejoin:round}.star.on svg{fill:var(--brass);stroke:var(--brass)}
+/* 시장 차트 */
+.kc{margin:8px 0 0}.kc-read{min-height:1.5em;margin:0 0 4px;color:var(--muted)}.kc-read b{color:var(--text)}
+.card.kospi .kc .kospi-chart,.kc .kospi-chart{width:100%;height:auto;aspect-ratio:320/150;margin:0;color:inherit;touch-action:pan-y;overflow:visible}
+.kc-a.up{fill:rgba(255,107,107,.16)}.kc-a.dn{fill:rgba(90,160,255,.18)}
+.kc-l{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}.kc-l.up{stroke:var(--up)}.kc-l.dn{stroke:var(--down)}
+.kc-base{stroke:rgba(233,238,230,.55);stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}
+.kc-g{stroke:rgba(233,238,230,.12);stroke-width:1;vector-effect:non-scaling-stroke}.kc-yr{stroke:rgba(233,238,230,.10);stroke-width:1;vector-effect:non-scaling-stroke}
+.kc-y,.kc-x{fill:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums}.kc-y.base{fill:var(--text)}
+.kc-dd{fill:rgba(233,238,230,.05)}.kc-dd.deep{fill:rgba(242,198,109,.10)}.kc-ddt{fill:var(--muted);font-size:12.5px;font-weight:700}.kc-ddt.deep{fill:var(--care)}
+.kc-peak{fill:var(--surface);stroke:var(--text);stroke-width:1.5;vector-effect:non-scaling-stroke}.kc-now.up{fill:var(--up)}.kc-now.dn{fill:var(--down)}
+.kc-sl{stroke:rgba(233,238,230,.5);stroke-width:1;stroke-dasharray:2 2;vector-effect:non-scaling-stroke}.kc-sd{fill:var(--bg);stroke:var(--text);stroke-width:2;vector-effect:non-scaling-stroke}
+.mkt-spark.up{color:var(--up)}.mkt-spark.dn{color:var(--down)}.mkt-spark .sp-a{fill:currentColor;opacity:.12}.mkt-spark .base{stroke:rgba(233,238,230,.4)}
+.mkt-3y{font-size:12.5px;font-weight:700;margin-top:-2px}
 /* 시장: 옆으로 넘기는 지수 카드 */
 .mkt-h{margin-top:24px}
 .mkt-rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:4px -16px 0;padding:2px 16px 6px;scrollbar-width:none;overscroll-behavior-x:contain}.mkt-rail::-webkit-scrollbar{display:none}
@@ -790,9 +803,37 @@ function kospiChart(P){
   const line=pts.map(p=>f(p[0])+','+f(p[1])).join(' '),last=pts[pts.length-1],top=pts[v.indexOf(hi)];
   return `<svg class="kospi-chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="코스피 월말 종가 흐름. 속이 빈 점이 가장 높았던 달"><polygon points="${pad},${H} ${line} ${W-pad},${H}" fill="currentColor" opacity=".12"/><polyline points="${line}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><circle cx="${f(top[0])}" cy="${f(top[1])}" r="3" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" style="fill:var(--surface)"/><circle cx="${f(last[0])}" cy="${f(last[1])}" r="3.5" fill="currentColor"/></svg>`;
 }
-function mktSpark(P){const v=P.map(x=>x.c),W=120,H=32,pad=2,lo=Math.min(...v),hi=Math.max(...v),rng=hi-lo||1,f=n=>n.toFixed(1),y0=pad+(H-pad*2)*(1-(v[0]-lo)/rng);
- const line=v.map((x,i)=>f(pad+i*(W-pad*2)/(v.length-1))+','+f(pad+(H-pad*2)*(1-(x-lo)/rng))).join(' ');
- return `<svg class="mkt-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="${W}" y1="${f(y0)}" y2="${f(y0)}" class="base" vector-effect="non-scaling-stroke"/><polyline points="${line}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`}
+// 시장 상세 차트: 3년 전 값을 기준선으로, 그보다 위는 오름 빨강·아래는 내림 파랑. 오른쪽에 최고·3년 전·최저 값,
+// 아래에 연도, 가장 깊었던 하락 구간은 띠로. 손가락으로 훑으면 그 달의 값을 위에 보여 준다 (data-pts)
+function mktChart(P,name,lim){const W=320,H=150,L=4,R=50,T=10,B=20,v=P.map(x=>x.c),base=v[0],lo=Math.min(...v),hi=Math.max(...v),rng=(hi-lo)||1,f=n=>n.toFixed(1);
+ const X=i=>L+i*(W-L-R)/(v.length-1),Y=c=>T+(H-T-B)*(1-(c-lo)/rng),yb=Y(base),n0=x=>Math.round(x).toLocaleString('ko-KR');
+ const line=v.map((c,i)=>f(X(i))+','+f(Y(c))).join(' '),area=`${f(X(0))},${f(yb)} ${line} ${f(X(v.length-1))},${f(yb)}`;
+ const D=kospiDD(P),fi=P.indexOf(D.from),ti=P.indexOf(D.to),deep=D.dd<0&&lim!=null&&D.dd<lim;
+ const band=D.dd<0?`<rect class="kc-dd${deep?' deep':''}" x="${f(X(fi))}" y="${T}" width="${f(Math.max(2,X(ti)-X(fi)))}" height="${H-T-B}"/><text class="kc-ddt${deep?' deep':''}" x="${f((X(fi)+X(ti))/2)}" y="${T+10}" text-anchor="middle">${pct(D.dd,0)}</text>`:'';
+ const lab=(y,t,c)=>`<text class="kc-y${c?' '+c:''}" x="${W-R+6}" y="${f(Math.min(H-B,Math.max(T+4,y))+4)}">${t}</text>`;
+ const yrs=P.map((x,i)=>[x.m,i]).filter(([m])=>m.slice(5)==='01').map(([m,i])=>`<line class="kc-yr" x1="${f(X(i))}" x2="${f(X(i))}" y1="${T}" y2="${H-B}"/><text class="kc-x" x="${f(X(i))}" y="${H-5}" text-anchor="middle">${m.slice(0,4)}</text>`).join('');
+ const hiI=v.indexOf(hi),last=v.length-1;
+ return `<div class="kc"><p class="kc-read num small" aria-live="polite">차트를 훑으면 달마다 값이 보여요</p><svg class="kospi-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(name)} 월말 종가 3년 흐름. 3년 전 ${n0(base)}에서 지금 ${n0(v[last])}, 가장 높았던 달 ${n0(hi)}, 가장 깊었던 하락 ${pct(D.dd,0)}" data-pts='${JSON.stringify(P.map(x=>[x.m,x.c]))}' data-base="${base}">
+  <defs><clipPath id="kc-up"><rect x="0" y="0" width="${W}" height="${f(yb)}"/></clipPath><clipPath id="kc-dn"><rect x="0" y="${f(yb)}" width="${W}" height="${f(H-yb)}"/></clipPath></defs>
+  ${band}${yrs}<line class="kc-g" x1="${L}" x2="${W-R}" y1="${f(Y(hi))}" y2="${f(Y(hi))}"/><line class="kc-g" x1="${L}" x2="${W-R}" y1="${f(Y(lo))}" y2="${f(Y(lo))}"/>
+  <polygon class="kc-a up" clip-path="url(#kc-up)" points="${area}"/><polygon class="kc-a dn" clip-path="url(#kc-dn)" points="${area}"/>
+  <line class="kc-base" x1="${L}" x2="${W-R}" y1="${f(yb)}" y2="${f(yb)}"/>
+  <polyline class="kc-l up" clip-path="url(#kc-up)" points="${line}"/><polyline class="kc-l dn" clip-path="url(#kc-dn)" points="${line}"/>
+  ${lab(Y(hi),n0(hi))}${Math.abs(Y(hi)-yb)>14&&Math.abs(Y(lo)-yb)>14?lab(yb,'3년 전','base'):''}${lab(Y(lo),n0(lo))}
+  <circle class="kc-peak" cx="${f(X(hiI))}" cy="${f(Y(hi))}" r="3.5"/><circle class="kc-now ${v[last]>=base?'up':'dn'}" cx="${f(X(last))}" cy="${f(Y(v[last]))}" r="4"/>
+  <g class="kc-scrub" style="display:none"><line class="kc-sl" y1="${T}" y2="${H-B}"/><circle class="kc-sd" r="4.5"/></g>
+  <rect class="kc-hit" x="0" y="0" width="${W}" height="${H}" fill="transparent"/></svg></div>`}
+function kcRead(svg,i){const P=JSON.parse(svg.dataset.pts),base=+svg.dataset.base,wrap=svg.closest('.kc'),out=wrap&&wrap.querySelector('.kc-read');if(!out)return;
+ if(i==null){out.textContent='차트를 훑으면 달마다 값이 보여요';out.classList.remove('on');return}const [m,c]=P[i],d=(c/base-1)*100;
+ out.innerHTML=`${kMonth(m)} · <b>${Math.round(c).toLocaleString('ko-KR')}</b> · <span class="${d>=0?'up':'down'}">3년 전보다 ${d>=0?'+':''}${d.toFixed(1)}%</span>`;out.classList.add('on')}
+document.addEventListener('pointermove',e=>{const svg=e.target&&e.target.closest?e.target.closest('.kc svg'):null;document.querySelectorAll('.kc svg').forEach(o=>{if(o!==svg){const g=o.querySelector('.kc-scrub');if(g&&g.style.display!=='none'){g.style.display='none';kcRead(o,null)}}});if(!svg)return;
+ const P=JSON.parse(svg.dataset.pts),pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const m=svg.getScreenCTM();if(!m)return;const q=pt.matrixTransform(m.inverse());
+ const W=320,L=4,R=50,H=150,T=10,B=20,v=P.map(x=>x[1]),lo=Math.min(...v),hi=Math.max(...v),rng=(hi-lo)||1,i=Math.max(0,Math.min(P.length-1,Math.round((q.x-L)/((W-L-R)/(P.length-1))))),x=L+i*(W-L-R)/(P.length-1),y=T+(H-T-B)*(1-(v[i]-lo)/rng);
+ const g=svg.querySelector('.kc-scrub');g.style.display='';const ln=g.querySelector('.kc-sl'),dt=g.querySelector('.kc-sd');ln.setAttribute('x1',x);ln.setAttribute('x2',x);dt.setAttribute('cx',x);dt.setAttribute('cy',y);kcRead(svg,i)});
+document.addEventListener('pointerleave',e=>{if(e.target&&e.target.matches&&e.target.matches('.kc svg')){const g=e.target.querySelector('.kc-scrub');if(g)g.style.display='none';kcRead(e.target,null)}},true);
+function mktSpark(P){const v=P.map(x=>x.c),W=120,H=32,pad=3,lo=Math.min(...v),hi=Math.max(...v),rng=hi-lo||1,f=n=>n.toFixed(1),y0=pad+(H-pad*2)*(1-(v[0]-lo)/rng),up=v[v.length-1]>=v[0],ex=W-pad,ey=pad+(H-pad*2)*(1-(v[v.length-1]-lo)/rng);
+ const line=v.map((x,i)=>f(pad+i*(W-pad*2)/(v.length-1))+','+f(pad+(H-pad*2)*(1-(x-lo)/rng))).join(' '),chg=(v[v.length-1]/v[0]-1)*100;
+ return `<svg class="mkt-spark ${up?'up':'dn'}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="${W}" y1="${f(y0)}" y2="${f(y0)}" class="base" vector-effect="non-scaling-stroke"/><polygon class="sp-a" points="${f(pad)},${f(y0)} ${line} ${f(ex)},${f(y0)}"/><polyline points="${line}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><circle cx="${f(ex)}" cy="${f(ey)}" r="2.6" fill="currentColor"/></svg><span class="mkt-3y num ${up?'up':'down'}">3년 ${chg>=0?'+':''}${Math.round(chg)}%</span>`}
 // 홈 '시장' 탭: 지수 4개를 2×2 카드로, 고른 지수는 아래에 자세히 (3년 흐름·가장 깊었던 하락·내 구성)
 function kospiCard(){
   if(kospi.from==='loading')return `<div class="card kospi" id="kospi-card"><h3 class="dh">주요 지수</h3><p class="muted small" style="margin:0">최신 종가를 불러오는 중…</p></div>`;
@@ -811,7 +852,7 @@ function kospiCard(){
   <div class="mkt-rail" role="group" aria-label="지수 고르기 · 옆으로 넘겨 보세요">${tiles}</div><div class="mkt-dots" aria-hidden="true">${avail.map(([k])=>`<i class="${k===mktSel?'on':''}"></i>`).join('')}</div>
   <div class="mkt-detail"><h4 class="mkt-dh">${selName} · ${kDate(L.date)} 종가</h4>
   <div class="row between" style="align-items:baseline"><strong class="kospi-close num">${L.close.toLocaleString('ko-KR',{maximumFractionDigits:2})}</strong><span class="num small ${up?'up':'down'}" style="font-weight:700">${up?'▲':'▼'} ${Math.abs(L.change).toLocaleString('ko-KR',{maximumFractionDigits:2})} (${up?'+':''}${L.changePct.toFixed(2)}%)</span></div>
-  ${kospiChart(P).replace('aria-label="코스피 월말','aria-label="'+selName+' 월말')}
+  ${mktChart(P,selName,p?p.worstYear:null)}
   <div class="row between small muted num"><span>${kMonth(first.m)}</span><span>${kMonth(lastP.m)}</span></div>
   <div class="kstats"><div class="stat"><div class="l">${yrs}년 중 가장 깊었던 하락</div><div class="v num ${D.dd<0&&p&&D.dd<p.worstYear?'lv-care':''}">${D.dd<0?pct(D.dd,1):'없음'}</div><div class="s num">${D.dd<0?`${kMonth(D.from.m)} → ${kMonth(D.to.m)}`:'월말 기준'}</div></div><div class="stat"><div class="l">${yrs}년 전과 비교</div><div class="v num">${chg>0?'+':''}${pct(chg,0)}</div><div class="s num">${n0(first.c)} → ${n0(L.close)}</div></div></div>
   ${tie?`<p class="small" style="margin:12px 0 0">${tie}</p>`:''}
