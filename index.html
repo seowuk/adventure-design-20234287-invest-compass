@@ -414,8 +414,8 @@ html.drawer-open .coach{visibility:hidden}
 /* 홈 맨 위 줄의 찾기 */
 .hometop{align-items:center}.topsearch{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 4px;border:0;background:none;color:var(--text);font-size:13.5px;font-weight:600}.topsearch:hover{background:none}.topsearch svg{width:20px;height:20px}
 /* 다이얼: 한 열 폭을 다 쓰고, 바늘은 끌 수 있다 */
-.dial{max-width:none;margin:8px -8px 4px}.dial svg{max-width:none;width:100%;touch-action:pan-y;cursor:grab}.dial.drag svg{cursor:grabbing}
-.dial-read,.dial-live,.dial-note{padding:0 8px}
+.dial{max-width:none;margin:8px 0 4px}.dial svg{max-width:300px;width:100%;margin:0 auto;touch-action:pan-y;cursor:grab}.dial.drag svg{cursor:grabbing}
+
 .dial.drag .dial-needle{transition:none}.dial.spring .dial-needle{transition:transform .7s cubic-bezier(.34,1.56,.64,1)}
 .dial-live{margin:2px 0 0;text-align:center;color:var(--muted);min-height:1.5em;transition:color .2s}.dial-live.on{color:var(--brass);font-weight:700}
 @media(prefers-reduced-motion:reduce){.dial.spring .dial-needle{transition:none}}
