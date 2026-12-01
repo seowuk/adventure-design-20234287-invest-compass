@@ -795,7 +795,7 @@ function mktSpark(P){const v=P.map(x=>x.c),W=120,H=32,pad=2,lo=Math.min(...v),hi
  return `<svg class="mkt-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="${W}" y1="${f(y0)}" y2="${f(y0)}" class="base" vector-effect="non-scaling-stroke"/><polyline points="${line}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`}
 // 홈 '시장' 탭: 지수 4개를 2×2 카드로, 고른 지수는 아래에 자세히 (3년 흐름·가장 깊었던 하락·내 구성)
 function kospiCard(){
-  if(kospi.from==='loading')return `<div class="card kospi" id="kospi-card"><h3 class="dh">주요 지수 · 옆으로 넘겨 보세요</h3><p class="muted small" style="margin:0">최신 종가를 불러오는 중…</p></div>`;
+  if(kospi.from==='loading')return `<div class="card kospi" id="kospi-card"><h3 class="dh">주요 지수</h3><p class="muted small" style="margin:0">최신 종가를 불러오는 중…</p></div>`;
   if(!kospi.data&&!mktValid(US_SNAPSHOT.sp500))return '';
   const fmtN=v=>v.toLocaleString('ko-KR',{maximumFractionDigits:2}),held=c=>c?state.holdings.filter(h=>h.cls===c).reduce((a,h)=>a+(Number(h.weight)||0),0):0;
   const avail=MKT.filter(([k])=>mktData(k));if(!avail.some(([k])=>k===mktSel))mktSel=avail[0][0];
@@ -807,7 +807,7 @@ function kospiCard(){
   const kw=held(selC);
   const tie=D.dd<0?(p?`${p.name}이 한 해에 견딜 하락으로 잡은 ${p.worstYear}%${D.dd<p.worstYear?`보다 깊어요. ${selName}에만 넣었다면 기준을 넘는 하락을 겪은 셈이에요.`:' 안쪽이에요.'}${kw>0?` 내 구성에 ${cls(selC).name} ${kw}%가 들어 있어요.`:''}${selC?'':' 다우존스 30은 이 앱에서 담는 지수가 아니에요. 찾기의 \'미국 배당성장\'(배당다우존스)과는 다른 지수예요.'}`:'<button class="link" data-go="quiz">진단</button>을 하면 이 하락이 내 성향 기준 안쪽인지 알려드려요.'):'';
   return `<div class="card kospi" id="kospi-card">
-  <div class="dhead"><h3 class="dh">주요 지수 · 옆으로 넘겨 보세요</h3><span class="badge ${anyLive?'ok':'neutral'}">${anyLive?'최신 자료':'저장된 자료'}</span></div>
+  <div class="dhead"><h3 class="dh">주요 지수</h3><span class="badge ${anyLive?'ok':'neutral'}">${anyLive?'최신 자료':'저장된 자료'}</span></div>
   <div class="mkt-rail" role="group" aria-label="지수 고르기 · 옆으로 넘겨 보세요">${tiles}</div><div class="mkt-dots" aria-hidden="true">${avail.map(([k])=>`<i class="${k===mktSel?'on':''}"></i>`).join('')}</div>
   <div class="mkt-detail"><h4 class="mkt-dh">${selName} · ${kDate(L.date)} 종가</h4>
   <div class="row between" style="align-items:baseline"><strong class="kospi-close num">${L.close.toLocaleString('ko-KR',{maximumFractionDigits:2})}</strong><span class="num small ${up?'up':'down'}" style="font-weight:700">${up?'▲':'▼'} ${Math.abs(L.change).toLocaleString('ko-KR',{maximumFractionDigits:2})} (${up?'+':''}${L.changePct.toFixed(2)}%)</span></div>
