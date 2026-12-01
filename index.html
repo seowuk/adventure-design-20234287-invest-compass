@@ -397,6 +397,32 @@ html.drawer-open .coach{visibility:hidden}
 .emchk{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;padding:12px;border:1px solid var(--line);border-radius:var(--r-ctl);background:rgba(233,238,230,.04);font-size:13.5px;cursor:pointer}
 .emchk input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--text);flex:none}
 .emchk .small{display:block;margin-top:2px}
+/* 시장 탭: 지수 4개 2×2 카드. 고른 카드는 옮겨 다니는 유리판과 같은 납작한 유리 */
+.mkt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 0}
+.mkt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;padding:12px;border:1px solid var(--line);border-radius:var(--r-ctl);background:rgba(233,238,230,.03);text-align:left;color:var(--text);transition:background .18s,box-shadow .18s}
+.mkt:hover{background:rgba(233,238,230,.06)}.mkt:active{transform:none}
+.mkt.on,.mkt.on:hover{background:var(--glass-fill);box-shadow:var(--glass-edge);border-color:transparent}
+.mkt-name{font-size:13.5px;font-weight:700;color:var(--muted)}.mkt.on .mkt-name{color:var(--text)}
+.mkt-close{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.mkt-spark{display:block;width:100%;height:32px;margin:6px 0 2px;color:var(--info)}.mkt-spark .base{stroke:rgba(233,238,230,.22);stroke-width:1;stroke-dasharray:2 3}
+.mkt-mine{color:var(--muted)}
+.mkt-detail{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}.mkt-dh{margin:0 0 4px;font-size:13.5px;font-weight:700;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.mkt{transition:none}}
+/* 홈 맨 위 줄의 찾기 */
+.hometop{align-items:center}.topsearch{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 4px;border:0;background:none;color:var(--text);font-size:13.5px;font-weight:600}.topsearch:hover{background:none}.topsearch svg{width:20px;height:20px}
+/* 다이얼: 한 열 폭을 다 쓰고, 바늘은 끌 수 있다 */
+.dial{max-width:none;margin:8px -8px 4px}.dial svg{max-width:none;width:100%;touch-action:pan-y;cursor:grab}.dial.drag svg{cursor:grabbing}
+.dial-read,.dial-live,.dial-note{padding:0 8px}
+.dial.drag .dial-needle{transition:none}.dial.spring .dial-needle{transition:transform .7s cubic-bezier(.34,1.56,.64,1)}
+.dial-live{margin:2px 0 0;text-align:center;color:var(--muted);min-height:1.5em;transition:color .2s}.dial-live.on{color:var(--brass);font-weight:700}
+@media(prefers-reduced-motion:reduce){.dial.spring .dial-needle{transition:none}}
+/* 관심종목 별 */
+.star{flex:none;width:44px;height:44px;min-height:0;padding:0;border-radius:var(--r-pill);display:grid;place-items:center}.star svg{width:22px;height:22px;fill:none;stroke:var(--muted);stroke-width:1.6;stroke-linejoin:round}.star.on svg{fill:var(--brass);stroke:var(--brass)}
+/* 시장: 옆으로 넘기는 지수 카드 */
+.mkt-h{margin-top:24px}
+.mkt-rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:4px -16px 0;padding:2px 16px 6px;scrollbar-width:none;overscroll-behavior-x:contain}.mkt-rail::-webkit-scrollbar{display:none}
+.mkt-rail .mkt{flex:0 0 68%;max-width:240px;scroll-snap-align:start}
+.mkt-dots{display:flex;justify-content:center;gap:6px;margin:8px 0 0}.mkt-dots i{width:6px;height:6px;border-radius:50%;background:rgba(233,238,230,.25)}.mkt-dots i.on{background:var(--text)}
 @media(prefers-reduced-motion:reduce){.chips .glide{transition:none}}
 @media(prefers-reduced-motion:reduce){.list .item{transition:none}.list .item:active,.list .item.glass{transform:none}}
 </style></head>
@@ -537,6 +563,19 @@ function glideSync(){document.querySelectorAll(GLIDE_BOX).forEach(box=>{const on
  if(f&&(f.x!==to.x||f.w!==to.w)){g.style.transition='none';put(f);void g.offsetWidth;g.style.transition='';requestAnimationFrame(()=>put(to))}else put(to)})}
 document.addEventListener('click',e=>{const b=e.target&&e.target.closest?e.target.closest('.chip'):null;if(!b||!b.parentElement.matches(GLIDE_BOX))return;
  const box=b.parentElement,on=box.querySelector('.chip.on');glideFrom=on?{x:on.offsetLeft,y:on.offsetTop,w:on.offsetWidth,h:on.offsetHeight,scroll:box.scrollLeft}:null;setTimeout(glideSync,0)},true);
+
+/* 다이얼 바늘 끌기: 끄는 동안 바늘이 손을 따라가고 가까운 성향의 기준을 보여 준다. 놓으면 내 성향으로 튕기듯 돌아온다 */
+let dialDrag=null;
+function dialVal(svg,e){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const m=svg.getScreenCTM();if(!m)return null;const q=pt.matrixTransform(m.inverse());let a=Math.atan2(150-q.y,q.x-150);if(a<0)a=q.x<150?Math.PI:0;return Math.max(0,Math.min(100,(1-a/Math.PI)*100))}
+function dialSay(v,home){const live=document.querySelector('.dial-live');if(!live)return;const near=Object.values(PROFILES).find(q=>Math.abs(q.equity-v)<=6);
+ live.textContent=home?'바늘을 끌어 다른 성향의 기준을 볼 수 있어요':near?`${near.name}이라면 주식 ${near.equity}% · 한 해 견딜 하락 ${near.worstYear}%`:`주식 ${Math.round(v)}%`;live.classList.toggle('on',!home)}
+document.addEventListener('pointerdown',e=>{const svg=e.target&&e.target.closest?e.target.closest('.dial svg'):null;if(!svg)return;const dial=svg.closest('.dial'),nd=dial.querySelector('.dial-needle');if(!nd)return;
+ dialDrag={svg,dial,nd,eq:+dial.dataset.eq};dial.classList.remove('swing','spring');dial.classList.add('drag');try{svg.setPointerCapture(e.pointerId)}catch{}const v=dialVal(svg,e);if(v!=null){nd.style.setProperty('--deg',((v-50)*1.8).toFixed(1)+'deg');dialSay(v)}});
+document.addEventListener('pointermove',e=>{if(!dialDrag)return;const v=dialVal(dialDrag.svg,e);if(v==null)return;dialDrag.nd.style.setProperty('--deg',((v-50)*1.8).toFixed(1)+'deg');dialSay(v)});
+const dialHome=()=>{if(!dialDrag)return;const {dial,nd,eq}=dialDrag;dialDrag=null;dial.classList.remove('drag');dial.classList.add('spring');nd.style.setProperty('--deg',((eq-50)*1.8).toFixed(1)+'deg');setTimeout(()=>dialSay(eq,true),700)};
+document.addEventListener('pointerup',dialHome);document.addEventListener('pointercancel',dialHome);
+// 시장 카드 줄을 넘기면 아래 점이 따라온다
+document.addEventListener('scroll',e=>{const r=e.target;if(!r||!r.classList||!r.classList.contains('mkt-rail'))return;const c=r.querySelector('.mkt');if(!c)return;const i=Math.round(r.scrollLeft/(c.offsetWidth+10));r.parentElement.querySelectorAll('.mkt-dots i').forEach((d,k)=>d.classList.toggle('on',k===i))},true);
 const isMoney=el=>!!(el&&el.classList&&el.classList.contains('money'));
 document.addEventListener('input',e=>{if(isMoney(e.target)&&!e.isComposing)moneyFmt(e.target)});
 document.addEventListener('compositionend',e=>{if(isMoney(e.target))moneyFmt(e.target)});
@@ -718,9 +757,16 @@ const disclaimer='<p class="disclaimer">교육 목적이며 투자 자문이 아
    인증키는 GitHub Secrets에만 있고 이 파일에는 없다. 인터넷이 없으면 아래 KOSPI_SNAPSHOT(파일에 넣어 둔 마지막 자료)을 쓴다 */
 const KOSPI_URL='https://raw.githubusercontent.com/seowuk/adventure-design-20234287-invest-compass/main/public/data/market.json';
 const KOSPI_SNAPSHOT={"updatedAt":"2026-11-11T16:51:42.990Z","kospi":{"latest":{"date":"2026-11-10","close":5239.13,"change":220.28,"changePct":4.39},"monthly":[{"month":"2023-11","close":2535.29},{"month":"2023-12","close":2655.28},{"month":"2024-01","close":2497.09},{"month":"2024-02","close":2642.36},{"month":"2024-03","close":2746.63},{"month":"2024-04","close":2692.06},{"month":"2024-05","close":2636.52},{"month":"2024-06","close":2797.82},{"month":"2024-07","close":2770.69},{"month":"2024-08","close":2674.31},{"month":"2024-09","close":2593.27},{"month":"2024-10","close":2556.15},{"month":"2024-11","close":2455.91},{"month":"2024-12","close":2399.49},{"month":"2025-01","close":2517.37},{"month":"2025-02","close":2532.78},{"month":"2025-03","close":2481.12},{"month":"2025-04","close":2556.61},{"month":"2025-05","close":2697.67},{"month":"2025-06","close":3071.7},{"month":"2025-07","close":3245.44},{"month":"2025-08","close":3186.01},{"month":"2025-09","close":3424.6},{"month":"2025-10","close":4107.5},{"month":"2025-11","close":3926.59},{"month":"2025-12","close":4214.17},{"month":"2026-01","close":5224.36},{"month":"2026-02","close":6244.13},{"month":"2026-03","close":5052.46},{"month":"2026-04","close":6598.87},{"month":"2026-05","close":8476.15},{"month":"2026-06","close":8476.48},{"month":"2026-07","close":6595.45},{"month":"2026-08","close":6820.02},{"month":"2026-09","close":6838.04},{"month":"2026-10","close":5730.74},{"month":"2026-11","close":5239.13}]}};
+/* 미국 지수 3개: FRED(세인트루이스 연준) 일별 종가에서 만든 저장 자료. market.json에 us가 있으면 그걸 쓴다 */
+const US_SNAPSHOT={"sp500":{"latest":{"date":"2026-11-25","close":7182.78,"change":-18.31,"changePct":-0.25},"monthly":[{"month":"2023-11","close":4567.8},{"month":"2023-12","close":4769.83},{"month":"2024-01","close":4845.65},{"month":"2024-02","close":5096.27},{"month":"2024-03","close":5254.35},{"month":"2024-04","close":5035.69},{"month":"2024-05","close":5277.51},{"month":"2024-06","close":5460.48},{"month":"2024-07","close":5522.3},{"month":"2024-08","close":5648.4},{"month":"2024-09","close":5762.48},{"month":"2024-10","close":5705.45},{"month":"2024-11","close":6032.38},{"month":"2024-12","close":5881.63},{"month":"2025-01","close":6040.53},{"month":"2025-02","close":5954.5},{"month":"2025-03","close":5611.85},{"month":"2025-04","close":5569.06},{"month":"2025-05","close":5911.69},{"month":"2025-06","close":6204.95},{"month":"2025-07","close":6339.39},{"month":"2025-08","close":6460.26},{"month":"2025-09","close":6688.46},{"month":"2025-10","close":6840.2},{"month":"2025-11","close":6849.09},{"month":"2025-12","close":6845.5},{"month":"2026-01","close":6939.03},{"month":"2026-02","close":6878.88},{"month":"2026-03","close":6528.52},{"month":"2026-04","close":7209.01},{"month":"2026-05","close":7580.06},{"month":"2026-06","close":7499.36},{"month":"2026-07","close":7489.72},{"month":"2026-08","close":7686.14},{"month":"2026-09","close":7651.54},{"month":"2026-10","close":7580.07},{"month":"2026-11","close":7182.78}]},"ndx":{"latest":{"date":"2026-11-27","close":26726.39,"change":679.49,"changePct":2.61},"monthly":[{"month":"2023-11","close":15947.87},{"month":"2023-12","close":16825.93},{"month":"2024-01","close":17137.24},{"month":"2024-02","close":18043.85},{"month":"2024-03","close":18254.69},{"month":"2024-04","close":17440.69},{"month":"2024-05","close":18536.65},{"month":"2024-06","close":19682.87},{"month":"2024-07","close":19362.43},{"month":"2024-08","close":19574.64},{"month":"2024-09","close":20060.69},{"month":"2024-10","close":19890.42},{"month":"2024-11","close":20930.37},{"month":"2024-12","close":21012.17},{"month":"2025-01","close":21478.05},{"month":"2025-02","close":20884.41},{"month":"2025-03","close":19278.45},{"month":"2025-04","close":19571.02},{"month":"2025-05","close":21340.99},{"month":"2025-06","close":22679.01},{"month":"2025-07","close":23218.12},{"month":"2025-08","close":23415.42},{"month":"2025-09","close":24679.99},{"month":"2025-10","close":25858.13},{"month":"2025-11","close":25434.89},{"month":"2025-12","close":25249.85},{"month":"2026-01","close":25552.39},{"month":"2026-02","close":24960.04},{"month":"2026-03","close":23740.19},{"month":"2026-04","close":27452.12},{"month":"2026-05","close":30333.18},{"month":"2026-06","close":30276.35},{"month":"2026-07","close":28274.2},{"month":"2026-08","close":29456.97},{"month":"2026-09","close":30408.5},{"month":"2026-10","close":28384.85},{"month":"2026-11","close":26726.39}]},"dji":{"latest":{"date":"2026-11-27","close":50774.94,"change":591.99,"changePct":1.18},"monthly":[{"month":"2023-11","close":35950.89},{"month":"2023-12","close":37689.54},{"month":"2024-01","close":38150.3},{"month":"2024-02","close":38996.39},{"month":"2024-03","close":39807.37},{"month":"2024-04","close":37815.92},{"month":"2024-05","close":38686.32},{"month":"2024-06","close":39118.86},{"month":"2024-07","close":40842.79},{"month":"2024-08","close":41563.08},{"month":"2024-09","close":42330.15},{"month":"2024-10","close":41763.46},{"month":"2024-11","close":44910.65},{"month":"2024-12","close":42544.22},{"month":"2025-01","close":44544.66},{"month":"2025-02","close":43840.91},{"month":"2025-03","close":42001.76},{"month":"2025-04","close":40669.36},{"month":"2025-05","close":42270.07},{"month":"2025-06","close":44094.77},{"month":"2025-07","close":44130.98},{"month":"2025-08","close":45544.88},{"month":"2025-09","close":46397.89},{"month":"2025-10","close":47562.87},{"month":"2025-11","close":47716.42},{"month":"2025-12","close":48063.29},{"month":"2026-01","close":48892.47},{"month":"2026-02","close":48977.92},{"month":"2026-03","close":46341.51},{"month":"2026-04","close":49652.14},{"month":"2026-05","close":51032.46},{"month":"2026-06","close":52319.2},{"month":"2026-07","close":52485.03},{"month":"2026-08","close":53185.9},{"month":"2026-09","close":50906.05},{"month":"2026-10","close":51770.31},{"month":"2026-11","close":50774.94}]}};
+const MKT=[['kospi','코스피','kospi200'],['sp500','S&P 500','sp500'],['ndx','나스닥 100','ndx'],['dji','다우존스 30',null]];
+let mktSel='kospi';
 let kospi={data:null,from:'loading'};
 const kNum=v=>typeof v==='number'&&Number.isFinite(v);
 function kospiValid(j){const k=j&&j.kospi,L=k&&k.latest;return !!(L&&/^\d{4}-\d{2}-\d{2}$/.test(String(L.date))&&kNum(L.close)&&L.close>0&&kNum(L.change)&&kNum(L.changePct)&&Array.isArray(k.monthly)&&k.monthly.length>=2&&k.monthly.every(m=>m&&/^\d{4}-\d{2}$/.test(String(m.month))&&kNum(m.close)&&m.close>0))}
+const mktValid=k=>{const L=k&&k.latest;return !!(L&&/^\d{4}-\d{2}-\d{2}$/.test(String(L.date))&&kNum(L.close)&&L.close>0&&kNum(L.change)&&kNum(L.changePct)&&Array.isArray(k.monthly)&&k.monthly.length>=2&&k.monthly.every(m=>m&&/^\d{4}-\d{2}$/.test(String(m.month))&&kNum(m.close)&&m.close>0))};
+// 지수 하나의 자료와 출처(live/snapshot). 코스피는 받은 자료, 미국 지수는 받은 자료에 있으면 그것, 없으면 저장 자료
+function mktData(key){const d=kospi.data;if(key==='kospi')return d?{k:d.kospi,live:kospi.from==='live'}:null;const u=d&&d.us&&d.us[key];if(kospi.from==='live'&&mktValid(u))return{k:u,live:true};return mktValid(US_SNAPSHOT[key])?{k:US_SNAPSHOT[key],live:false}:null}
 function loadKospi(){
   const ctl=typeof AbortController!=='undefined'?new AbortController():null;const timer=ctl&&setTimeout(()=>ctl.abort(),6000);
   fetch(KOSPI_URL,{cache:'no-cache',signal:ctl?ctl.signal:undefined})
@@ -741,21 +787,32 @@ function kospiChart(P){
   const line=pts.map(p=>f(p[0])+','+f(p[1])).join(' '),last=pts[pts.length-1],top=pts[v.indexOf(hi)];
   return `<svg class="kospi-chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="코스피 월말 종가 흐름. 속이 빈 점이 가장 높았던 달"><polygon points="${pad},${H} ${line} ${W-pad},${H}" fill="currentColor" opacity=".12"/><polyline points="${line}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><circle cx="${f(top[0])}" cy="${f(top[1])}" r="3" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" style="fill:var(--surface)"/><circle cx="${f(last[0])}" cy="${f(last[1])}" r="3.5" fill="currentColor"/></svg>`;
 }
+function mktSpark(P){const v=P.map(x=>x.c),W=120,H=32,pad=2,lo=Math.min(...v),hi=Math.max(...v),rng=hi-lo||1,f=n=>n.toFixed(1),y0=pad+(H-pad*2)*(1-(v[0]-lo)/rng);
+ const line=v.map((x,i)=>f(pad+i*(W-pad*2)/(v.length-1))+','+f(pad+(H-pad*2)*(1-(x-lo)/rng))).join(' ');
+ return `<svg class="mkt-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="${W}" y1="${f(y0)}" y2="${f(y0)}" class="base" vector-effect="non-scaling-stroke"/><polyline points="${line}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`}
+// 홈 '시장' 탭: 지수 4개를 2×2 카드로, 고른 지수는 아래에 자세히 (3년 흐름·가장 깊었던 하락·내 구성)
 function kospiCard(){
-  if(kospi.from==='loading')return `<div class="card kospi" id="kospi-card"><h3 class="dh">코스피</h3><p class="muted small" style="margin:0">최신 종가를 불러오는 중…</p></div>`;
-  const d=kospi.data;if(!d)return '';
-  const L=d.kospi.latest,P=kPts(d.kospi.monthly,L),up=L.changePct>=0,first=P[0],lastP=P[P.length-1],chg=(L.close/first.c-1)*100,D=kospiDD(P),p=profile(),live=kospi.from==='live';
+  if(kospi.from==='loading')return `<div class="card kospi" id="kospi-card"><h3 class="dh">주요 지수 · 옆으로 넘겨 보세요</h3><p class="muted small" style="margin:0">최신 종가를 불러오는 중…</p></div>`;
+  if(!kospi.data&&!mktValid(US_SNAPSHOT.sp500))return '';
+  const fmtN=v=>v.toLocaleString('ko-KR',{maximumFractionDigits:2}),held=c=>c?state.holdings.filter(h=>h.cls===c).reduce((a,h)=>a+(Number(h.weight)||0),0):0;
+  const avail=MKT.filter(([k])=>mktData(k));if(!avail.some(([k])=>k===mktSel))mktSel=avail[0][0];
+  const tiles=avail.map(([k,name,c])=>{const {k:X}=mktData(k),L=X.latest,P=kPts(X.monthly,L),up=L.changePct>=0,w=held(c);
+   return `<button class="mkt${k===mktSel?' on':''}" data-mkt="${k}" aria-pressed="${k===mktSel}"><span class="mkt-name">${name}</span><strong class="mkt-close num">${fmtN(L.close)}</strong><span class="num small ${up?'up':'down'}" style="font-weight:700">${up?'▲':'▼'} ${up?'+':''}${L.changePct.toFixed(2)}%</span>${mktSpark(P)}<span class="mkt-mine small">${c?(w>0?`내 구성 ${w}%`:'내 구성에 없음'):'담는 지수 아님'}</span></button>`}).join('');
+  const [selK,selName,selC]=MKT.find(m=>m[0]===mktSel),SD=mktData(selK),d={kospi:SD.k},live=SD.live,anyLive=avail.some(([k])=>mktData(k).live);
+  const L=d.kospi.latest,P=kPts(d.kospi.monthly,L),up=L.changePct>=0,first=P[0],lastP=P[P.length-1],chg=(L.close/first.c-1)*100,D=kospiDD(P),p=profile();
   const yrs=Math.max(1,Math.round((P.length-1)/12)),n0=x=>Math.round(x).toLocaleString('ko-KR');
-  const kw=state.holdings.filter(h=>h.cls==='kospi200').reduce((a,h)=>a+(Number(h.weight)||0),0);
-  const tie=D.dd<0?(p?`${p.name}이 한 해에 견딜 하락으로 잡은 ${p.worstYear}%${D.dd<p.worstYear?'보다 깊어요. 코스피에만 넣었다면 기준을 넘는 하락을 겪은 셈이에요.':' 안쪽이에요.'}${kw>0?` 내 구성에는 코스피 200이 ${kw}% 들어 있어요.`:''}`:'<button class="link" data-go="quiz">진단</button>을 하면 이 하락이 내 성향 기준 안쪽인지 알려드려요.'):'';
+  const kw=held(selC);
+  const tie=D.dd<0?(p?`${p.name}이 한 해에 견딜 하락으로 잡은 ${p.worstYear}%${D.dd<p.worstYear?`보다 깊어요. ${selName}에만 넣었다면 기준을 넘는 하락을 겪은 셈이에요.`:' 안쪽이에요.'}${kw>0?` 내 구성에 ${cls(selC).name} ${kw}%가 들어 있어요.`:''}${selC?'':' 다우존스 30은 이 앱에서 담는 지수가 아니에요. 찾기의 \'미국 배당성장\'(배당다우존스)과는 다른 지수예요.'}`:'<button class="link" data-go="quiz">진단</button>을 하면 이 하락이 내 성향 기준 안쪽인지 알려드려요.'):'';
   return `<div class="card kospi" id="kospi-card">
-  <div class="dhead"><h3 class="dh">코스피 · ${kDate(L.date)} 종가</h3><span class="badge ${live?'ok':'neutral'}">${live?'최신 자료':'저장된 자료'}</span></div>
+  <div class="dhead"><h3 class="dh">주요 지수 · 옆으로 넘겨 보세요</h3><span class="badge ${anyLive?'ok':'neutral'}">${anyLive?'최신 자료':'저장된 자료'}</span></div>
+  <div class="mkt-rail" role="group" aria-label="지수 고르기 · 옆으로 넘겨 보세요">${tiles}</div><div class="mkt-dots" aria-hidden="true">${avail.map(([k])=>`<i class="${k===mktSel?'on':''}"></i>`).join('')}</div>
+  <div class="mkt-detail"><h4 class="mkt-dh">${selName} · ${kDate(L.date)} 종가</h4>
   <div class="row between" style="align-items:baseline"><strong class="kospi-close num">${L.close.toLocaleString('ko-KR',{maximumFractionDigits:2})}</strong><span class="num small ${up?'up':'down'}" style="font-weight:700">${up?'▲':'▼'} ${Math.abs(L.change).toLocaleString('ko-KR',{maximumFractionDigits:2})} (${up?'+':''}${L.changePct.toFixed(2)}%)</span></div>
-  ${kospiChart(P)}
+  ${kospiChart(P).replace('aria-label="코스피 월말','aria-label="'+selName+' 월말')}
   <div class="row between small muted num"><span>${kMonth(first.m)}</span><span>${kMonth(lastP.m)}</span></div>
   <div class="kstats"><div class="stat"><div class="l">${yrs}년 중 가장 깊었던 하락</div><div class="v num ${D.dd<0&&p&&D.dd<p.worstYear?'lv-care':''}">${D.dd<0?pct(D.dd,1):'없음'}</div><div class="s num">${D.dd<0?`${kMonth(D.from.m)} → ${kMonth(D.to.m)}`:'월말 기준'}</div></div><div class="stat"><div class="l">${yrs}년 전과 비교</div><div class="v num">${chg>0?'+':''}${pct(chg,0)}</div><div class="s num">${n0(first.c)} → ${n0(L.close)}</div></div></div>
   ${tie?`<p class="small" style="margin:12px 0 0">${tie}</p>`:''}
-  ${live?'':`<p class="small muted" style="margin:8px 0 0">인터넷에 연결되지 않아 이 파일에 넣어 둔 ${kDate(L.date)} 자료를 보여줘요.</p>`}
+  ${live?'':`<p class="small muted" style="margin:8px 0 0">${kospi.from==='live'?'최신 자료에 아직 이 지수가 없어서':'인터넷에 연결되지 않아'} 이 파일에 넣어 둔 ${kDate(L.date)} 자료를 보여줘요.</p>`}</div>
   <p class="small" style="margin:12px 0 0"><button class="link" data-drawer="kospi">이 숫자는 어디서 오나요?</button></p>
  </div>`;
 }
@@ -769,7 +826,7 @@ function dgOf(id){const g=cls(id).group;return ['theme','lev','income'].includes
 function dShares(list){const t=list.reduce((a,[,w])=>a+(Number(w)||0),0)||1,o={};list.forEach(([id,w])=>{const k=dgOf(id);o[k]=(o[k]||0)+(Number(w)||0)/t*100});return o}
 const dStack=(sh,dim,label)=>{const on=DG.filter(([k])=>sh[k]>0);return `<div class="dstack${dim?' dim':''}" role="img" aria-label="${label}: ${on.map(([k,n])=>`${n} ${Math.round(sh[k])}%`).join(', ')}">${on.map(([k,n])=>`<i class="g-${k}" style="width:${r1(sh[k])}%" title="${n} ${Math.round(sh[k])}%"></i>`).join('')}</div>`};
 const dDay=d=>`${d.slice(0,4)}년 ${+d.slice(5,7)}월 ${+d.slice(8,10)}일`;
-function dash(p,ck,tot){
+function dash(p,ck,tot,mode){
  const H=state.holdings.filter(h=>Number(h.weight)>0),has=H.length>0,base=Object.entries(p.defaults),bs=dShares(base),mine=has?dShares(H.map(h=>[h.cls,h.weight])):null;
  const sorted=[...H].sort((a,b)=>b.weight-a.weight),at=state.profile&&state.profile.at?String(state.profile.at).slice(0,10):'';
  const legend=sets=>`<div class="dlegend">${DG.filter(([k])=>sets.some(s=>s&&s[k]>0)).map(([k,n])=>`<span><i class="g-${k}"></i>${n}</span>`).join('')}</div>`;
@@ -811,18 +868,19 @@ function dash(p,ck,tot){
  const nextCard=`<div class="card"><div class="dhead"><h3 class="dh">다음 점검</h3>${due?'<span class="badge care">다시 볼 때</span>':''}</div>${nc?`<div class="dbig num">${nc.slice(0,4)}년 ${+nc.slice(5,7)}월</div><p class="muted small" style="margin:4px 0 0">마지막 점검 ${dDay(state.checkedAt)} · 1년에 한 번, 또는 비중이 5%p 이상 벌어지면 다시 봐요</p>`:`<div class="dbig">기록 없음</div><p class="muted small" style="margin:4px 0 0">점검 '전체 보기' 맨 아래의 '점검함으로 기록'을 누르면 1년 뒤 다시 볼 달을 알려드려요.</p>`}
   <div class="drows"><div class="drow"><span class="muted">담은 지수</span><b class="num">${state.holdings.length}개</b></div><div class="drow"><span class="muted">매달 넣을 돈</span><b class="num">${amtFmt(state.monthly)}</b></div></div></div>`;
  const splitCard=buyCard();
- const kc=kospiCard(),tg=(h,k)=>h.replace('<div class="card','<div data-t="'+k+'" class="card'),tabs=[['mix','내 구성'],['check','점검']];if(kc)tabs.push(['kospi','코스피']);if(!tabs.some(x=>x[0]===uxHomeTab))uxHomeTab='mix';
- return `<h2 class="sr">이번 달 한눈에</h2>${uxSeg('home',tabs,uxHomeTab,'홈에서 볼 묶음','home-seg')}<div class="dash-grid has-tabs" data-tab="${uxHomeTab}">${tg(emCard(),'mix')}${tg(splitCard,'mix')}${tg(checkCard,'check')}${tg(mixCard,'mix')}${tg(pastCard,'check')}${tg(profileCard,'check')}${tg(nextCard,'check')}${kc}</div>`;
+ if(mode==='check')return `<div class="dash-grid">${pastCard}${profileCard}${nextCard}</div>`;
+ const kc=kospiCard();
+ return `<h2 class="sr">이번 달 한눈에</h2><div class="dash-grid">${emCard()}${splitCard}${mixCard}</div>${kc?`<h2 class="mkt-h">시장</h2>${kc}`:''}`;
 }
 
 function home(){const p=profile();
  if(!p)return `<div class="brand">투자 나침반</div><h1>내 성향을 알면<br>고를 ETF가 보여요</h1><p class="muted">개별 주식은 고르지 않아요. 6문항으로 성향을 알고, 성향에 맞는 지수를 담고, 매달 넣을 돈을 어디에 얼마씩 넣을지 계산해요.</p>
   <div class="hero" style="margin-top:16px"><strong>나는 어떤 투자자일까</strong><p class="muted small">6문항 · 1분</p><button class="primary" data-go="quiz" style="margin-top:8px;width:100%">진단 시작</button></div>
-  <p class="small muted" style="margin-top:16px">진단 없이 둘러보기: <button class="link" data-go="search">지수·ETF 찾기</button></p>${(k=>k?`<details class="sib cats"><summary>코스피 최근 3년 흐름 보기</summary>${k}</details>`:'')(kospiCard())}${disclaimer}`;
+  <p class="small muted" style="margin-top:16px">진단 없이 둘러보기: <button class="link" data-go="search">지수·ETF 찾기</button></p>${(k=>k?`<details class="sib cats"><summary>주요 지수 최근 3년 흐름 보기</summary>${k}</details>`:'')(kospiCard())}${disclaimer}`;
  const n=state.holdings.length,ck=checks(),warn=ck.filter(c=>c.lv==='far'||c.lv==='care').length,tot=holdingsTotal(),first=ck.find(c=>c.lv==='far')||ck.find(c=>c.lv==='care');
  const emFirst=emShow()&&!(emTarget(em())>0);
- const next=emFirst?{t:'비상금 목표부터 정하기',s:emAns()===0?'비상금이 거의 없다고 답했어요. 먼저 모아 두면 급할 때 투자한 돈을 팔지 않아도 돼요':'비상금이 1~3개월치라고 답했어요. 목표를 정하면 몇 달 남았는지 보여 드려요',go:'emergency',lv:'care'}:!n?{t:'내 성향에 맞는 지수부터 담아보기',s:'기본 구성을 불러오거나 직접 찾아서 담아요',go:'portfolio'}:!state.monthlySet?{t:'한 달에 모을 돈 정하기',s:'비상금과 투자로 나눠서 계산해 드려요',go:'portfolio',lv:'care'}:!(Number(state.monthly)>0)?{t:'이번 달은 비상금부터 모아요',s:`한 달 저축 ${amtFmt(state.saveTotal||0)}이 모두 비상금 몫이에요`,go:'emergency'}:tot!==100?{t:'비중 합계를 100%로 맞추기',s:tot?`지금 ${tot}%`:'내 구성에서 비중이나 보유 금액을 넣어요',go:'portfolio',lv:'care'}:warn?{t:`점검에서 확인할 것 ${warn}건`,s:first.t,go:'portfolio',lv:first.lv}:!validDay(state.checkedAt)?{t:'점검한 날짜 기록하기',s:'1년에 한 번 다시 보려고 남겨 둬요',go:'portfolio'}:nextCheck()<=today().slice(0,7)?{t:'1년이 지났어요. 구성 다시 점검하기',s:checkLine(),go:'portfolio',lv:'care'}:buyThis().length&&(st=>st.kind==='filling'&&st.e.monthly>0&&st.e.addedYm!==thisYm())(emStatus())?{t:`${ymLabel(thisYm())} 비상금 ${amtFmt(em().monthly)} 넣기`,s:'통장에 넣었으면 비상금 화면에서 \'이번 달 넣었어요\'를 눌러 기록해요',go:'emergency',lv:'care'}:!buyThis().length?{t:`${ymLabel(thisYm())} 살 목록 확인하고 넣기`,s:`${amtFmt(curMonthly())}을 어디에 얼마씩 넣을지 계산해 뒀어요${(st=>st.kind==='filling'&&st.e.monthly>0&&st.e.addedYm!==thisYm())(emStatus())?' · 비상금도 같이 기록해요':''}`,dr:'buy'}:{t:'이번 달 할 일을 마쳤어요',s:(st=>st.kind==='filling'?`이번 달 기록까지 마쳤어요. 비상금은 ${st.pct}%${st.months?` · 약 ${st.months}개월 남았어요`:''}`:'구성이 성향과 맞고, 이번 달 넣은 금액도 기록했어요')(emStatus()),go:'portfolio',lv:'ok'};
- return `<div class="row between"><span class="brand">투자 나침반</span><button class="link small" data-go="result">진단 결과 보기</button></div><h1>${p.name}</h1>${compass(p)}
+ const next=emFirst?{t:'비상금 목표부터 정하기',s:emAns()===0?'비상금이 거의 없다고 답했어요. 먼저 모아 두면 급할 때 투자한 돈을 팔지 않아도 돼요':'비상금이 1~3개월치라고 답했어요. 목표를 정하면 몇 달 남았는지 보여 드려요',go:'emergency',lv:'care'}:!n?{t:'내 성향에 맞는 지수부터 담아보기',s:'기본 구성을 불러오거나 직접 찾아서 담아요',go:'portfolio'}:!state.monthlySet?{t:'한 달에 모을 돈 정하기',s:'비상금과 투자로 나눠서 계산해 드려요',go:'portfolio',lv:'care'}:!(Number(state.monthly)>0)?{t:'이번 달은 비상금부터 모아요',s:`한 달 저축 ${amtFmt(state.saveTotal||0)}이 모두 비상금 몫이에요`,go:'emergency'}:tot!==100?{t:'비중 합계를 100%로 맞추기',s:tot?`지금 ${tot}%`:'내 구성에서 비중이나 보유 금액을 넣어요',go:'portfolio',lv:'care'}:warn?{t:`점검에서 확인할 것 ${warn}건`,s:first.t,go:'check',lv:first.lv}:!validDay(state.checkedAt)?{t:'점검한 날짜 기록하기',s:'1년에 한 번 다시 보려고 남겨 둬요',go:'check'}:nextCheck()<=today().slice(0,7)?{t:'1년이 지났어요. 구성 다시 점검하기',s:checkLine(),go:'check',lv:'care'}:buyThis().length&&(st=>st.kind==='filling'&&st.e.monthly>0&&st.e.addedYm!==thisYm())(emStatus())?{t:`${ymLabel(thisYm())} 비상금 ${amtFmt(em().monthly)} 넣기`,s:'통장에 넣었으면 비상금 화면에서 \'이번 달 넣었어요\'를 눌러 기록해요',go:'emergency',lv:'care'}:!buyThis().length?{t:`${ymLabel(thisYm())} 살 목록 확인하고 넣기`,s:`${amtFmt(curMonthly())}을 어디에 얼마씩 넣을지 계산해 뒀어요${(st=>st.kind==='filling'&&st.e.monthly>0&&st.e.addedYm!==thisYm())(emStatus())?' · 비상금도 같이 기록해요':''}`,dr:'buy'}:{t:'이번 달 할 일을 마쳤어요',s:(st=>st.kind==='filling'?`이번 달 기록까지 마쳤어요. 비상금은 ${st.pct}%${st.months?` · 약 ${st.months}개월 남았어요`:''}`:'구성이 성향과 맞고, 이번 달 넣은 금액도 기록했어요')(emStatus()),go:'portfolio',lv:'ok'};
+ return `<div class="row between hometop"><span class="brand">투자 나침반</span><span class="row nowrap" style="gap:16px;align-items:center"><button class="topsearch" data-go="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14z M20 20l-3.5-3.5"/></svg><span>찾기</span></button><button class="link small" data-go="result">진단 결과 보기</button></span></div><h1>${p.name}</h1>${compass(p)}
  <button class="hero next ${next.lv||''}" ${next.dr?`data-drawer="${next.dr}"`:`data-go="${next.go}"`} style="margin-top:8px"><span class="t"><span class="eyebrow">다음 할 일</span><strong>${esc(next.t)}</strong><span class="muted small">${esc(next.s)}</span></span>${ARROW}</button>${dash(p,ck,tot)}${disclaimer}`}
 
 function quiz(){const i=quizAns.length;if(i>=QUIZ.length){state.profile={type:classify(quizAns),answers:[...quizAns],at:new Date().toISOString()};save();quizAns=[];go('result');return ''}
@@ -904,8 +962,22 @@ function product(code){const e=krIndex().find(x=>x.code===code);if(!e)return sea
  ${traits.length?`<h2>이름에서 읽을 수 있는 것</h2><ul class="list card">${traits.map(([t,s])=>`<li style="padding:12px 4px"><strong>${t}</strong><br><span class="small muted">${s}</span></li>`).join('')}</ul>`:''}
  <h2>담기 전에 직접 확인할 것</h2><div class="card"><ol class="plain"><li>어떤 지수를 따라가는지 (기초지수)</li><li>총보수가 같은 지수의 다른 상품보다 높지 않은지</li><li>상위 구성 종목과 한 회사 비중</li><li>순자산이 너무 작지 않은지</li></ol><p class="small muted">증권사 앱의 종목 정보나 운용사 페이지에서 볼 수 있어요. 이 목록에는 이름과 종목코드만 있어요 (${KRX_SRC} ${KRX_ASOF} 기준).</p></div>${disclaimer}`}
 
+
+// 점검 탭: 확인할 것 전체 목록 + 과거로 보면 + 기준 숫자 + 다음 점검
+function checkPage(){const p=profile();
+ if(!p)return `<h1>점검</h1><div class="card"><p class="muted" style="margin:0">진단을 하면 내 구성이 성향 기준과 맞는지 점검해 드려요.</p><button class="primary" data-go="quiz" style="width:100%;margin-top:12px">진단 시작</button></div>${disclaimer}`;
+ if(!state.holdings.length)return `<h1>점검</h1><p class="muted small">${p.name} 기준으로 내 구성을 살펴봐요.</p><div class="card"><p class="muted" style="margin:0">아직 담은 지수가 없어요. 지수를 담으면 성향 기준과 맞는지 점검해 드려요.</p><button class="primary" data-go="portfolio" style="width:100%;margin-top:12px">내 구성으로</button></div>${disclaimer}`;
+ const ck=checks(),tot=holdingsTotal();
+ return `<h1>점검</h1><p class="muted small">${p.name} 기준(주식 ${p.equity}% · 테마 ${p.max[4]}% 이내 · 레버리지 없음)으로 내 구성을 살펴봐요.</p>${checksBlock(ck).replace('<h2>점검</h2>','<h2>확인할 것</h2>')}${dash(p,ck,tot,'check')}${disclaimer}`}
+// 관심종목 탭: ☆로 모아 둔 지수. 추천 목록이 아니다
+const watchList=()=>Array.isArray(state.watch)?state.watch.filter(id=>cls(id)&&!cls(id).custom):[];
+function watchPage(){const L=watchList().map(id=>cls(id));
+ return `<h1>관심종목</h1><p class="muted small">찾기에서 별을 눌러 둔 지수가 여기 모여요. 추천 목록이 아니에요.</p>
+ ${L.length?`<ul class="list card">${L.map(idxRow).join('')}</ul>`:`<div class="card"><p class="muted" style="margin:0">아직 모아 둔 지수가 없어요. 지수를 열고 오른쪽 위 별을 누르면 여기 모여요.</p><button class="primary" data-go="search" style="width:100%;margin-top:12px">지수 찾기</button></div>`}${disclaimer}`}
+const idxRow=c=>{const st=seriesStats(c.series);return `<li><button class="item" data-go="etf/${c.id}"><span class="t"><strong>${esc(c.name)} <span class="muted small" style="font-weight:500">· ${GROUP_LABEL[c.group]}</span></strong><span class="s">${esc(c.desc)}</span><span class="s" style="margin-top:4px">${badge(c)} ${st?`<span class="badge neutral num">${st.worst<0?`최악 ${pct(st.worst,0)}`:`가장 낮았던 해 +${pct(st.worst,0)}`} · ${st.n}년 중 마이너스 ${st.neg}번</span>`:''}</span></span>${spark(c.series)}${ARROW}</button></li>`};
+const starBtn=id=>{const on=watchList().includes(id);return `<button class="star${on?' on':''}" data-act="watch" data-id="${id}" aria-pressed="${on}" aria-label="관심종목에 ${on?'담겨 있어요. 누르면 빼요':'담기'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.6l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></button>`};
 const SEARCH_GROUPS=[['all','전체'],['equity','주식'],['bond','채권'],['cash','현금성'],['gold','금'],['lev','레버리지']];
-function searchBody(){const p=profile();const q=searchQ.trim().toLowerCase();const gName=(SEARCH_GROUPS.find(g=>g[0]===searchGroup)||[,''])[1],qHit=c=>!q||(c.name+' '+c.alias+' '+c.etfs.map(e=>e[0]).join(' ')).toLowerCase().includes(q);const list=PF_CLASSES.filter(c=>(searchGroup==='all'||c.group===searchGroup||(searchGroup==='equity'&&(c.group==='theme'||c.group==='income')))&&(!q||(c.name+' '+c.alias+' '+c.etfs.map(e=>e[0]).join(' ')).toLowerCase().includes(q)));return `<ul class="list card">${list.length?list.map(c=>{const st=seriesStats(c.series);return `<li><button class="item" data-go="etf/${c.id}"><span class="t"><strong>${esc(c.name)} <span class="muted small" style="font-weight:500">· ${GROUP_LABEL[c.group]}</span></strong><span class="s">${esc(c.desc)}</span><span class="s" style="margin-top:4px">${badge(c)} ${st?`<span class="badge neutral num">${st.worst<0?`최악 ${pct(st.worst,0)}`:`가장 낮았던 해 +${pct(st.worst,0)}`} · ${st.n}년 중 마이너스 ${st.neg}번</span>`:''}</span></span>${spark(c.series)}${ARROW}</button></li>`}).join(''):(n=>searchGroup!=='all'&&n?`<li><p class="muted" style="padding:16px 4px 8px">'${gName}'에는 이 검색어에 맞는 지수가 없어요. 전체에서는 ${n}개 있어요.</p><p style="padding:0 4px 16px"><button class="sm" data-group="all">전체에서 보기</button></p></li>`:'<li><p class="muted" style="padding:16px 4px">이 검색어에 맞는 지수 범주는 없어요. 연도별 수익률과 담긴 회사는 13개 범주만 다뤄요.</p></li>')(PF_CLASSES.filter(qHit).length)}</ul>
+function searchBody(){const p=profile();const q=searchQ.trim().toLowerCase();const gName=(SEARCH_GROUPS.find(g=>g[0]===searchGroup)||[,''])[1],qHit=c=>!q||(c.name+' '+c.alias+' '+c.etfs.map(e=>e[0]).join(' ')).toLowerCase().includes(q);const list=PF_CLASSES.filter(c=>(searchGroup==='all'||c.group===searchGroup||(searchGroup==='equity'&&(c.group==='theme'||c.group==='income')))&&(!q||(c.name+' '+c.alias+' '+c.etfs.map(e=>e[0]).join(' ')).toLowerCase().includes(q)));return `<ul class="list card">${list.length?list.map(idxRow).join(''):(n=>searchGroup!=='all'&&n?`<li><p class="muted" style="padding:16px 4px 8px">'${gName}'에는 이 검색어에 맞는 지수가 없어요. 전체에서는 ${n}개 있어요.</p><p style="padding:0 4px 16px"><button class="sm" data-group="all">전체에서 보기</button></p></li>`:'<li><p class="muted" style="padding:16px 4px">이 검색어에 맞는 지수 범주는 없어요. 연도별 수익률과 담긴 회사는 13개 범주만 다뤄요.</p></li>')(PF_CLASSES.filter(qHit).length)}</ul>
  ${krResults(q)}`}
 function search(){const p=profile();
  const groups=SEARCH_GROUPS;
@@ -929,7 +1001,7 @@ function detail(id){const c=cls(id);if(!c)return search();if(c.custom)return pro
  const holds=HOLD[id];const kr=c.etfs.filter(e=>e[1]==='kr').sort((a,b)=>a[2]-b[2]),us=c.etfs.filter(e=>e[1]==='us').sort((a,b)=>a[2]-b[2]);
  const both=kr.length>0&&us.length>0;if(uxProdFor!==id){uxProdFor=id;uxProdTab=held&&us.some(e=>e[0]===held.etf)?'us':'kr'}
  const etfRow=e=>`<tr><td>${esc(e[0])}${e[3]?' <span class="badge neutral">환헤지</span>':''}${e[4]?' <span class="badge care">확인 필요</span>':''}</td><td class="r num">${e[2].toLocaleString('ko-KR',{maximumFractionDigits:4})}%</td></tr>`;
- return `${topbar(GROUP_LABEL[c.group],'search')}<h1>${esc(c.name)}</h1><p class="muted">${esc(c.desc)}</p>${fitBanner}
+ return `${topbar(GROUP_LABEL[c.group],'search')}<div class="row between nowrap" style="align-items:center;gap:12px"><h1 style="margin:0">${esc(c.name)}</h1>${starBtn(c.id)}</div><p class="muted">${esc(c.desc)}</p>${fitBanner}
  <h2>연도별 수익률 <span class="muted small" style="font-weight:500">· ${SERIES_YEARS[0]}~${SERIES_YEARS.at(-1)} 지수 기준</span></h2>
  ${s?`<div class="card">${lineChart(s)}${coachChart(s,st)}<div id="yearbox" aria-live="polite">${yearBox()}</div>
  <div class="stats" style="margin-top:12px"><div class="stat"><div class="l">${st.worst<0?'가장 나빴던 해':'가장 낮았던 해'}</div><div class="v num${st.worst<0?' down':''}">${st.worstYear} ${st.worst<0?'':'+'}${pct(st.worst,0)}</div></div>${Math.round(st.mdd)!==Math.round(st.worst)?`<div class="stat"><div class="l">연말 기준 최대 하락${tip('가장 높았던 연말 금액에서 그 뒤 가장 낮았던 연말 금액까지 떨어진 폭이에요. 한 해가 아니라 여러 해에 걸친 하락도 들어가요. 연중에는 이보다 깊었어요.','연말 기준 최대 하락')}</div><div class="v num down">${pct(st.mdd,0)}</div></div>`:''}<div class="stat"><div class="l">마이너스였던 해</div><div class="v num">${st.n}년 중 ${st.neg}번</div></div><div class="stat"><div class="l">연평균(복리)${tip(st.n+'년 동안 해마다 같은 비율로 올랐다고 쳤을 때의 한 해 수익률이에요. 실제로 매년 이만큼 오른 건 아니에요.','연평균(복리)')}</div><div class="v num">${pct(st.cagr,1)}</div></div></div>
@@ -989,7 +1061,7 @@ function portfolio(){const p=profile(),H=state.holdings,tot=holdingsTotal(),ck=c
  ${weightRows()}
  ${pfEdit()?`<div class="row" style="margin-top:8px"><button class="sm grow" data-go="search">+ 지수·ETF 더 담기</button>${p?`<button class="sm grow" data-act="load-defaults">${p.name} 기본 구성으로</button>`:''}${tot===100?'<button class="sm" data-act="pf-edit">다 고쳤어요</button>':''}</div>`:'<div class="row" style="margin-top:8px"><button class="sm grow" data-act="pf-edit">비중·금액 고치기</button></div>'}</div>
  ${state.monthlySet&&!monthlyEditing?'':'<button class="primary" data-drawer="buy" style="width:100%;margin-top:4px">이번 달 살 목록 보기</button>'}
- ${checksBlock(ck)}
+ ${ck.length?`<p class="small" style="margin:16px 0 0"><button class="link" data-go="check">점검 보기 · ${ckSum(ck).text}</button></p>`:''}
  <details class="sib cats" style="margin-top:24px"><summary>상품 이름에 붙은 말 · (H), 합성, 액티브</summary><div class="card" style="margin-top:8px"><dl class="terms small" style="margin:0"><dt>(H)</dt><dd>환헤지. 환율이 바뀌어도 원화 금액이 덜 흔들리게 맞춰 둔 상품이에요. 대신 헤지 비용이 들어요.</dd><dt>합성</dt><dd>주식·채권을 직접 사지 않고, 증권사와 계약(스와프)으로 지수 수익을 받아요. 계약 상대가 약속을 못 지킬 위험이 조금 더 있어요.</dd><dt>액티브</dt><dd>지수를 그대로 따라가지 않고 운용사가 일부를 골라 담아요. 지수와 수익이 조금 다를 수 있어요.</dd><dt>선물</dt><dd>현물 대신 정해진 날 사고팔기로 한 계약(선물)을 담아요. 금 선물처럼 현물과 수익이 조금 다를 수 있어요.</dd></dl></div></details><details class="sib cats" style="margin-top:12px"><summary>과거 ${SERIES_YEARS.length}년으로 보면 · 이 구성으로 매달 넣었다면</summary>${compareCard(p).replace(/^<h2>[^<]*<\/h2>/,'')}</details>`
  :`<div class="card"><p class="muted">아직 담은 지수가 없어요.</p><div class="row">${p?`<button class="primary grow" data-act="load-defaults">${p.name} 기본 구성 불러오기</button>`:''}<button class="grow" data-go="search">직접 찾기</button></div>${p?`<p class="small muted">기본 구성: ${Object.entries(p.defaults).map(([k,v])=>`${cls(k).name} ${v}%`).join(' · ')}. 출발점일 뿐이고 바꿔도 돼요.</p>`:''}</div>`}
  <p class="small muted" style="margin-top:16px"><button class="link" data-go="more">백업 · 지우기</button></p>${disclaimer}`}
@@ -1136,18 +1208,18 @@ function compass(p){const H=state.holdings.filter(h=>Number(h.weight)>0),act=H.l
  const marks=Object.values(PROFILES).map(q=>{const [x,y]=pt(q.equity,R+24);return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" class="${q.equity===eq?'on':''}">${q.name.replace('형','')} ${q.equity}</text>`}).join('');
  const me=mine==null?'':(()=>{const [x,y]=pt(Math.max(0,Math.min(100,mine)),R);return `<circle class="me" cx="${x}" cy="${y}" r="6.5"/>`})();
  const swing=!dialSwung;dialSwung=true;
- return `<div class="dial${swing?' swing':''}"><svg viewBox="0 0 300 176" role="img" aria-label="${esc(p.name)} 주식 비중 기준 ${eq}%${mine!=null?`, ${mineL} ${mine}%`:''}">
+ return `<div class="dial${swing?' swing':''}" data-eq="${eq}"><svg viewBox="0 0 300 176" role="img" aria-label="${esc(p.name)} 주식 비중 기준 ${eq}%${mine!=null?`, ${mineL} ${mine}%`:''}">
   <path class="band" d="M${bx1} ${by1} A${R+9} ${R+9} 0 0 1 ${bx2} ${by2}"/><path class="arc" d="M${ax1} ${ay1} A${R} ${R} 0 0 1 ${ax2} ${ay2}"/>${tk}${marks}
   <text x="${ax1}" y="${cy+18}" text-anchor="middle">0%</text><text x="${ax2}" y="${cy+18}" text-anchor="middle">100%</text>
   ${me}<g class="dial-needle" style="--deg:${((eq-50)*1.8).toFixed(1)}deg"><polygon points="${cx-6},${cy} ${cx},${cy-R+18} ${cx+6},${cy}"/></g><circle class="hub" cx="${cx}" cy="${cy}" r="8"/></svg>
-  <div class="dial-read"><span><b>${eq}%</b>${esc(p.name)} 주식 기준</span>${mine!=null?`<span><i aria-hidden="true"></i>${mineL} ${mine}%</span>`:'<span class="muted">아직 담은 지수가 없어요</span>'}</div>${act!=null&&curMonthly()>0&&amtTotal()<curMonthly()*DRIFT_GRACE?`<p class="small muted dial-note">첫 몇 달은 1주 단위로 사서 실제 보유가 계획과 덜 맞아요. 보유가 쌓이면 가까워져요.</p>`:''}</div>`}
+  <p class="dial-live small" aria-live="polite">바늘을 끌어 다른 성향의 기준을 볼 수 있어요</p><div class="dial-read"><span><b>${eq}%</b>${esc(p.name)} 주식 기준</span>${mine!=null?`<span><i aria-hidden="true"></i>${mineL} ${mine}%</span>`:'<span class="muted">아직 담은 지수가 없어요</span>'}</div>${act!=null&&curMonthly()>0&&amtTotal()<curMonthly()*DRIFT_GRACE?`<p class="small muted dial-note">첫 몇 달은 1주 단위로 사서 실제 보유가 계획과 덜 맞아요. 보유가 쌓이면 가까워져요.</p>`:''}</div>`}
 
 function render(){tipClose();(state.holdings||[]).forEach(h=>{if(RENAMED[h.etf])h.etf=RENAMED[h.etf]});state.holdings=(state.holdings||[]).filter(h=>h&&cls(h.cls));autoSync();firstCheck();syncMonthly();const {name,arg}=route();const app=document.getElementById('app');
- const html=name==='quiz'?quiz():name==='result'?result():name==='search'?search():name==='etf'?detail(arg):name==='kr'?product(arg):name==='portfolio'?portfolio():name==='more'?more():name==='emergency'?emergency():home();
+ const html=name==='quiz'?quiz():name==='result'?result():name==='search'?search():name==='etf'?detail(arg):name==='kr'?product(arg):name==='portfolio'?portfolio():name==='more'?more():name==='emergency'?emergency():name==='watch'?watchPage():name==='check'?checkPage():home();
  if(html==='')return;app.innerHTML='<div class="view" id="view">'+html+'</div>';{const ab=app.querySelector('.addbar');if(ab)app.appendChild(ab)}document.body.dataset.screen=name;const navd=location.hash!==lastRoute,trk=uxKind(name,navd);app.classList.toggle('enter',navd);lastRoute=location.hash;
- const tab=name==='etf'||name==='kr'||name==='search'?'search':name==='portfolio'?'portfolio':name==='home'?'home':null;
- const ic={home:'M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z',search:'M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14z M20 20l-3.5-3.5',portfolio:'M4 19h16 M7 16V9 M12 16V5 M17 16v-6'};
- document.getElementById('nav').hidden=name==='quiz';document.getElementById('nav').innerHTML=[['home','홈'],['search','찾기'],['portfolio','내 구성']].map(([k,l])=>`<button data-go="${k}" class="${tab===k?'on':''}" ${tab===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ic[k]}"/></svg><span>${l}</span>${k==='portfolio'?navBadge():''}</button>`).join('');
+ const tab=['home','watch','portfolio','check'].includes(name)?name:null;
+ const ic={home:'M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z',watch:'M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.6l-5.1 2.7 1-5.7-4.1-4 5.7-.8z',portfolio:'M4 19h16 M7 16V9 M12 16V5 M17 16v-6',check:'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z M8.5 12.2l2.4 2.4 4.6-4.8'};
+ document.getElementById('nav').hidden=name==='quiz';document.getElementById('nav').innerHTML=[['home','홈'],['watch','관심종목'],['portfolio','내 구성'],['check','점검']].map(([k,l])=>`<button data-go="${k}" class="${tab===k?'on':''}" ${tab===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ic[k]}"/></svg><span>${l}</span>${k==='check'?navBadge():''}</button>`).join('');
  if(name!=='etf')detailYear=null;if(name!=='emergency'){emDraft=null;emOpen=false}if(name!=='portfolio'){monthlyEditing=false;pfEditing=false}window.scrollTo({top:0});uxAfter(name,navd,trk);requestAnimationFrame(glideSync);
  const q=document.getElementById('q');if(q){q.addEventListener('input',e=>{searchQ=e.target.value;const r=document.getElementById('results');if(r)r.innerHTML=searchBody()})}
  document.getElementById('monthly')?.addEventListener('change',e=>{const raw=digits(e.target.value),v=Number(raw);if(raw!==''&&v>=10000&&v<=1e9){state.monthly=Math.round(v);state.monthlySet=true;save();render()}else fieldErr(e.target,'1만원에서 10억원 사이로 넣어 주세요. 계산은 '+amtFmt(state.monthly)+' 그대로예요.')});
@@ -1158,6 +1230,8 @@ function render(){tipClose();(state.holdings||[]).forEach(h=>{if(RENAMED[h.etf])
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.go!=null){go(b.dataset.go);return}
  if(b.dataset.ans!=null){if(quizLock)return;quizLock=true;b.classList.add('on');b.setAttribute('aria-pressed','true');{const bar=document.querySelector('.progress i');if(bar)bar.style.width=(quizAns.length+1)/QUIZ.length*100+'%'}setTimeout(()=>{quizLock=false;quizAns.push(+b.dataset.ans);render()},200);return}
+ if(b.dataset.mkt){mktSel=b.dataset.mkt;const el=document.getElementById('kospi-card');if(el){const sl=(el.querySelector('.mkt-rail')||{}).scrollLeft||0;el.outerHTML=kospiCard();const r=document.querySelector('#kospi-card .mkt-rail');if(r)r.scrollLeft=sl;const nb=document.querySelector(`[data-mkt="${mktSel}"]`);if(nb)nb.focus({preventScroll:true})}return}
+ if(b.dataset.act==='watch'){const id=b.dataset.id,W=watchList(),on=W.includes(id);state.watch=on?W.filter(x=>x!==id):[...W,id];save();b.outerHTML=starBtn(id);toast(on?'관심종목에서 뺐어요':'관심종목에 담았어요');return}
  if(b.dataset.act==='quiz-back'){quizAns.pop();render();return}
  if(b.dataset.group){searchGroup=b.dataset.group;render();return}
  if(b.dataset.year){const y=+b.dataset.year;detailYear=detailYear===y?null:y;const box=document.getElementById('yearbox'),wrap=b.closest('.bars');if(box&&wrap&&yearBoxFn){wrap.classList.toggle('has-on',detailYear!=null);wrap.querySelectorAll('.bar').forEach(x=>{const on=+x.dataset.year===detailYear;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))});box.innerHTML=yearBoxFn()}else render();return}
@@ -1184,7 +1258,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
    확대 전환: 목록·카드 → 상세는 누른 자리에서 커지고, 뒤로 갈 때는 살짝 작았다가 제자리로
    드로어: 홈 점검 전체 보기 · 코스피 출처 · 지수 상세 담기 (폰은 아래에서, 넓은 화면은 오른쪽에서) */
 let uxHomeTab='mix',uxProdTab='kr',uxProdFor=null,uxPrev=null,uxTap=null,uxQuizDir=1,uxModeJust=false,uxDrawer=null,uxCloseT=0;
-const uxFrom={},UX_DEPTH={home:0,search:0,portfolio:0,quiz:1,result:1,etf:1,kr:1,more:1,emergency:1};
+const uxFrom={},UX_DEPTH={home:0,search:0,portfolio:0,watch:0,check:0,quiz:1,result:1,etf:1,kr:1,more:1,emergency:1};
 const UX_KOSPI_HOW=`<ol class="small muted kospi-how">
     <li><b>출처</b>: 금융위원회가 공공데이터포털로 공개하는 한국거래소 지수 시세(전 영업일 종가)예요. 코스피 전체 지수라서 찾기의 코스피 200과는 조금 달라요.</li>
     <li><b>자동 갱신</b>: GitHub가 평일 오후 2시·7시에 스스로 받아 와 파일로 저장하고, 이 앱은 그 파일을 읽어요. 인증키는 앱에 들어 있지 않아요.</li>
@@ -1207,7 +1281,7 @@ function uxAfter(name,navd,kind){if(navd)uxClose(true);else uxRefresh();
  uxTap=null}
 function uxChecksSheet(){const p=profile(),ck=checks();if(!ck.length)return null;const ord={far:0,care:1,ok:2,note:3},L=[...ck].sort((a,b)=>(ord[a.lv]??3)-(ord[b.lv]??3));
  const cs=ckSum(ck);return{title:`점검${p?` · ${p.name} 기준`:''}`,html:`<p class="small num" style="margin:0 0 4px;font-weight:600">${cs.text}</p><p class="small muted" style="margin:0 0 4px">경고·주의부터 모았어요. 내 구성 화면의 점검과 같은 내용이에요.</p>${L.map(c=>`<div class="check ${c.lv}"><span class="ic" aria-hidden="true">${LV_ICON[c.lv]||'i'}</span><div><strong><span class="sr">${LV_WORD[c.lv]||'참고'}: </span>${esc(c.t)}</strong><span>${esc(c.s)}</span></div></div>`).join('')}${checkRow()}<button data-go="portfolio" style="width:100%;margin-top:12px">내 구성에서 고치기</button>`}}
-function uxKospiSheet(){return{title:'코스피 숫자는 어디서 오나요',html:UX_KOSPI_HOW}}
+function uxKospiSheet(){return{title:'시장 숫자는 어디서 오나요',html:UX_KOSPI_HOW.replace('</ol>',`<li><b>미국 지수</b>: S&P 500 · 나스닥 100 · 다우존스 30은 세인트루이스 연준(FRED)이 공개하는 일별 종가예요. 지수 자체의 저작권은 S&P Dow Jones Indices와 Nasdaq에 있고, 여기서는 교육용으로만 보여 줘요.</li><li><b>미국 지수 날짜</b>: 미국 시장은 한국 시간으로 밤에 닫혀서, 코스피와 기준 날짜가 하루 다를 수 있어요.</li></ol>`)}}
 function uxAddSheet(id){const c=cls(id);if(!c||c.custom)return null;const p=profile(),f=fit(c),held=state.holdings.find(h=>h.cls===id),defW=held&&Number(held.weight)>0?Number(held.weight):(p&&p.defaults[id]!=null?p.defaults[id]:10);
  const L=[...c.etfs.filter(e=>e[1]==='kr').sort((a,b)=>a[2]-b[2]),...c.etfs.filter(e=>e[1]==='us').sort((a,b)=>a[2]-b[2])],others=holdingsTotal()-(held?Number(held.weight)||0:0);
  const cap=f&&f.lv==='care'&&p.max[f.tier]!=null?p.max[f.tier]:null,lim=cap!=null&&cap>0?cap:100,wDef=Math.min(defW,lim);

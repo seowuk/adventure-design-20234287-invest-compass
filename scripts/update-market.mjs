@@ -1,4 +1,4 @@
-// 코스피 데이터 자동 갱신 (GitHub Actions에서 하루 한 번 실행)
+// 코스피·미국 지수 데이터 자동 갱신 (GitHub Actions에서 실행)
 //
 // 공공데이터포털 "금융위원회_지수시세정보"에서 최근 3년+ 코스피 일별 종가를 받아
 //   - 어제(가장 최근 영업일) 종가와 전일 대비
@@ -124,8 +124,53 @@ function build(rows) {
   }
 }
 
+// 미국 지수 3개 (S&P 500, 나스닥 100, 다우존스 30): 세인트루이스 연준 FRED의 공개 CSV. 키가 필요 없다.
+// 받기에 실패한 지수는 기존 파일의 값을 그대로 둔다 (코스피 저장은 계속한다).
+const FRED = { sp500: 'SP500', ndx: 'NASDAQ100', dji: 'DJIA' }
+async function fred(id) {
+  const start = new Date()
+  start.setFullYear(start.getFullYear() - 3)
+  start.setDate(start.getDate() - 45)
+  const url = `https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}&cosd=${start.toISOString().slice(0, 10)}`
+  const res = await fetch(url, { signal: AbortSignal.timeout(30_000) })
+  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+  const days = (await res.text()).trim().split(/\r?\n/).slice(1)
+    .map((line) => line.split(','))
+    .map(([date, v]) => ({ date, close: num(v) }))
+    .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d.date) && Number.isFinite(d.close) && d.close > 0)
+  if (days.length < 200) throw new Error(`일별 데이터가 너무 적어요 (${days.length}일)`)
+  const byMonth = new Map()
+  for (const d of days) byMonth.set(d.date.slice(0, 7), d.close)
+  const last = days[days.length - 1]
+  const prev = days[days.length - 2]
+  const change = last.close - prev.close
+  return {
+    latest: { date: last.date, close: last.close, change: +change.toFixed(2), changePct: +((change / prev.close) * 100).toFixed(2) },
+    monthly: [...byMonth.entries()].map(([month, close]) => ({ month, close })).slice(-37),
+  }
+}
+async function loadUs() {
+  let old = {}
+  try {
+    old = JSON.parse(await readFile(OUT, 'utf8')).us ?? {}
+  } catch {}
+  const us = { ...old }
+  if (MOCK) return us
+  for (const [key, id] of Object.entries(FRED)) {
+    try {
+      us[key] = await fred(id)
+      console.log(`미국 ${key}: ${us[key].latest.date} ${us[key].latest.close}`)
+    } catch (e) {
+      console.log(`미국 ${key} 받기 실패 (기존 값 유지): ${e.message}`)
+    }
+  }
+  return us
+}
+
 const rows = await loadAll()
 const data = build(rows)
+data.us = await loadUs()
+data.usSource = 'FRED (세인트루이스 연준) · S&P Dow Jones Indices, Nasdaq'
 await mkdir(new URL('../public/data/', import.meta.url), { recursive: true })
 await writeFile(OUT, JSON.stringify(data, null, 2) + '\n')
 console.log(`저장: ${data.kospi.latest.date} 코스피 ${data.kospi.latest.close} (${data.kospi.monthly.length}개월)`)
