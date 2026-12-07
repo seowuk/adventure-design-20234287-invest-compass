@@ -43,7 +43,7 @@ typography:
   title-large:
     fontFamily: "IBM Plex Sans KR, -apple-system, sans-serif"
     fontSize: "20px"
-    fontWeight: 800
+    fontWeight: 700
     letterSpacing: "-0.02em"
   title:
     fontFamily: "IBM Plex Sans KR, -apple-system, sans-serif"
@@ -61,8 +61,9 @@ typography:
     lineHeight: 1.6
   body-small:
     fontFamily: "IBM Plex Sans KR, -apple-system, sans-serif"
-    fontSize: "13.5px"
+    fontSize: "14px"
     fontWeight: 400
+    lineHeight: 1.55
   label:
     fontFamily: "IBM Plex Sans KR, -apple-system, sans-serif"
     fontSize: "12.5px"
@@ -210,12 +211,12 @@ components:
 - **Display** (700, 26px, 1.25): 화면 제목. 성향 이름(신중형·균형형·적극형), "어디에 둘까" 같은 화면 제목.
 - **Figure** (700, 30px, 1.1): 나침반 다이얼 아래 기준 숫자(예: 50%).
 - **Figure Card** (700, 26px, 1.25): 카드 안의 단독 큰 숫자(가장 나빴던 해, 비상금 잔액, 다음 점검 달).
-- **Title Large** (800, 20px): 카드 안 숫자 칸의 값, "다음 할 일" 제목, 점검 개수, 확인 창 제목.
+- **Title Large** (700, 20px): 카드 안 숫자 칸의 값, "다음 할 일" 제목, 점검 개수, 확인 창 제목.
 - **Title** (700, 16px): 화면 안의 구역 제목.
 - **Subtitle** (700, 15px): 카드 제목.
 - **Body** (400, 15px, 1.6): 본문과 설명. 한 열 최대 560px 안에서 줄이 길어지지 않는다.
-- **Body Small** (400, 13.5px): 보조 설명, 기준일, 출처.
-- **Label** (700, 12.5px): 카드 머리 이름표, 배지, 탭 이름.
+- **Body Small** (400, 14px, 줄 간격 1.55): 보조 설명, 기준일, 출처.
+- **Label** (700, 12.5px): 배지, 탭 이름. 카드 머리는 이름표가 아니라 제목(Subtitle, 15px 700, 본문색)이에요.
 
 ### Named Rules
 **연필선 숫자 규칙.** 금액과 비율은 Plex의 표 숫자(`tabular-nums`)로 써서 자릿수가 줄을 맞춘다. 세리프 Hahmlet은 제목과 혼자 서 있는 큰 숫자에만 쓴다.
@@ -252,7 +253,7 @@ components:
 ### Buttons
 차분하고 정확하게. 누를 수 있다는 것만 분명히 보이고 스스로 빛나지 않는다.
 - **Shape:** 부드럽게 둥근 모서리 (10px), 최소 높이 44px.
-- **Primary:** 해도 종이색 바탕에 남청 글자(800). 화면마다 한두 개만.
+- **Primary:** 해도 종이색 바탕에 남청 글자(700). 화면마다 한두 개만.
 - **Default:** 아주 옅은 판(흰색 7%)에 연필선 테두리. 누르면 살짝 밝아지고(11%) 1% 작아진다.
 - **Small / Ghost / Link:** 작은 버튼은 높이 36px. 고스트는 바탕 없이 테두리만. 링크는 밑줄(3px 띄움)과 600 굵기의 글자 버튼이며, 지우기 같은 위험한 링크는 산호색.
 - **Focus:** 모든 조작 요소는 종이색 2px 윤곽선을 2px 띄워 그린다.
@@ -267,7 +268,7 @@ components:
 - **Background:** 해도 판. 카드 안의 숫자 칸은 떠오른 해도 판(10px 모서리).
 - **Shadow Strategy:** 없음 (Elevation & Depth 참고).
 - **Border:** 연필선 1px.
-- **Internal Padding:** 16px. 카드 머리는 회색 이름표(12.5px, 700)와 오른쪽 배지나 글자 링크.
+- **Internal Padding:** 16px. 카드 머리는 제목(15px, 700, 본문색)과 오른쪽 배지나 글자 링크.
 - **Banner:** 상태 배너는 10px 모서리에 그 상태 색의 옅은 바탕(8%)과 같은 색 테두리(45%).
 
 ### Inputs / Fields

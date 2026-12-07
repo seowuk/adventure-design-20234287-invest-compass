@@ -1,0 +1,514 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T00:00:00+09:00",
+  "title": "Design System: 투자 나침반 · 저금통 장부",
+  "extensions": {
+    "colorMeta": {
+      "passbook-mint": {
+        "role": "neutral",
+        "displayName": "통장 민트",
+        "canonical": "oklch(94.6% 0.013 159.9)",
+        "tonalRamp": [
+          "#090C0A",
+          "#1F2622",
+          "#3A423D",
+          "#57605B",
+          "#77807A",
+          "#98A19B",
+          "#BDC7C1",
+          "#EBF0ED"
+        ]
+      },
+      "ledger-card": {
+        "role": "neutral",
+        "displayName": "장부 칸",
+        "canonical": "oklch(97.5% 0.006 153.8)",
+        "tonalRamp": [
+          "#0A0B0B",
+          "#222523",
+          "#3D413E",
+          "#5B5F5C",
+          "#7B7E7C",
+          "#9C9F9D",
+          "#C1C5C2",
+          "#EDEFED"
+        ]
+      },
+      "control-white": {
+        "role": "neutral",
+        "displayName": "흰 조작판",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#242424",
+          "#404040",
+          "#5D5D5D",
+          "#7D7D7D",
+          "#9E9E9E",
+          "#C4C4C4",
+          "#EEEEEE"
+        ]
+      },
+      "press-mint": {
+        "role": "neutral",
+        "displayName": "누름 민트",
+        "canonical": "oklch(96.0% 0.010 155.1)",
+        "tonalRamp": [
+          "#0A0C0A",
+          "#202522",
+          "#3C413D",
+          "#595F5B",
+          "#797F7B",
+          "#9AA09C",
+          "#BFC6C1",
+          "#ECEFED"
+        ]
+      },
+      "ink-navy": {
+        "role": "primary",
+        "displayName": "잉크 남색",
+        "canonical": "oklch(29.2% 0.061 267.1)",
+        "tonalRamp": [
+          "#070B16",
+          "#172241",
+          "#323F5E",
+          "#515D7B",
+          "#717D99",
+          "#949EB7",
+          "#BBC4DA",
+          "#EBEEF7"
+        ]
+      },
+      "ink-navy-hover": {
+        "role": "primary",
+        "displayName": "밝은 잉크",
+        "canonical": "oklch(36.1% 0.078 267.1)",
+        "tonalRamp": [
+          "#060A18",
+          "#152146",
+          "#2D3D68",
+          "#4C5C85",
+          "#6D7DA3",
+          "#8F9EC1",
+          "#B7C4E3",
+          "#E9EEFB"
+        ]
+      },
+      "muted-slate": {
+        "role": "neutral",
+        "displayName": "흐린 회청",
+        "canonical": "oklch(49.4% 0.042 262.6)",
+        "tonalRamp": [
+          "#080B11",
+          "#1B2434",
+          "#354054",
+          "#515E75",
+          "#717E95",
+          "#939FB4",
+          "#BAC5D8",
+          "#EAEFF7"
+        ]
+      },
+      "ledger-hairline": {
+        "role": "neutral",
+        "displayName": "칸선"
+      },
+      "field-edge": {
+        "role": "neutral",
+        "displayName": "입력칸 테두리"
+      },
+      "cover-text-soft": {
+        "role": "neutral",
+        "displayName": "표지 위 흐린 글자",
+        "canonical": "oklch(91.8% 0.015 158.2)",
+        "tonalRamp": [
+          "#090C0A",
+          "#1E2621",
+          "#39423D",
+          "#57605A",
+          "#76807A",
+          "#97A19B",
+          "#BCC7C0",
+          "#EAF0EC"
+        ]
+      },
+      "stamp-red": {
+        "role": "secondary",
+        "displayName": "도장 빨강",
+        "canonical": "oklch(55.5% 0.184 28.5)",
+        "tonalRamp": [
+          "#1E0101",
+          "#540000",
+          "#7D0002",
+          "#A9231C",
+          "#D2463B",
+          "#F17263",
+          "#FF9F90",
+          "#FFE0D8"
+        ]
+      },
+      "state-ok": {
+        "role": "status",
+        "displayName": "맞음 초록",
+        "canonical": "oklch(51.6% 0.108 157.9)",
+        "tonalRamp": [
+          "#001006",
+          "#002F13",
+          "#004E2C",
+          "#156F46",
+          "#418F66",
+          "#6CB089",
+          "#99D4B1",
+          "#DDF6E6"
+        ]
+      },
+      "state-care": {
+        "role": "status",
+        "displayName": "주의 갈색",
+        "canonical": "oklch(50.8% 0.108 73.3)",
+        "tonalRamp": [
+          "#140800",
+          "#3B1B00",
+          "#5D3600",
+          "#815200",
+          "#A17332",
+          "#C0965E",
+          "#E3BD8C",
+          "#FCECD7"
+        ]
+      },
+      "state-far": {
+        "role": "status",
+        "displayName": "경고 벽돌",
+        "canonical": "oklch(52.1% 0.158 29.2)",
+        "tonalRamp": [
+          "#1C0201",
+          "#500000",
+          "#78120C",
+          "#A23025",
+          "#C65447",
+          "#E57C6D",
+          "#FFA799",
+          "#FFE3DC"
+        ]
+      },
+      "market-up": {
+        "role": "data",
+        "displayName": "오름 빨강",
+        "canonical": "oklch(57.2% 0.197 15.9)",
+        "tonalRamp": [
+          "#1F0004",
+          "#55000A",
+          "#7F0021",
+          "#AB1539",
+          "#D73955",
+          "#F76979",
+          "#FF98A2",
+          "#FFDEE0"
+        ]
+      },
+      "market-down": {
+        "role": "data",
+        "displayName": "내림 파랑",
+        "canonical": "oklch(51.5% 0.164 260.9)",
+        "tonalRamp": [
+          "#010922",
+          "#001B5F",
+          "#0A3989",
+          "#2358B5",
+          "#467AD7",
+          "#6C9DF3",
+          "#98C5FF",
+          "#DCF0FF"
+        ]
+      },
+      "asset-equity": {
+        "role": "data",
+        "displayName": "주식",
+        "canonical": "oklch(51.5% 0.164 260.9)",
+        "tonalRamp": [
+          "#010922",
+          "#001B5F",
+          "#0A3989",
+          "#2358B5",
+          "#467AD7",
+          "#6C9DF3",
+          "#98C5FF",
+          "#DCF0FF"
+        ]
+      },
+      "asset-bond": {
+        "role": "data",
+        "displayName": "채권",
+        "canonical": "oklch(58.4% 0.076 188.4)",
+        "tonalRamp": [
+          "#010E0D",
+          "#002C29",
+          "#084A46",
+          "#256A65",
+          "#408C86",
+          "#6BACA6",
+          "#98D1CB",
+          "#DCF4F2"
+        ]
+      },
+      "asset-cash": {
+        "role": "data",
+        "displayName": "현금성",
+        "canonical": "oklch(77.4% 0.030 254.7)",
+        "tonalRamp": [
+          "#090B0E",
+          "#1F252C",
+          "#39404A",
+          "#555E6A",
+          "#737E8C",
+          "#93A0B0",
+          "#B8C5D7",
+          "#E9EFF7"
+        ]
+      },
+      "asset-gold": {
+        "role": "data",
+        "displayName": "금",
+        "canonical": "oklch(66.3% 0.108 77.4)",
+        "tonalRamp": [
+          "#120901",
+          "#361E00",
+          "#573900",
+          "#7A5616",
+          "#9F752E",
+          "#C3964E",
+          "#E6BD7E",
+          "#FEECD1"
+        ]
+      },
+      "asset-etc": {
+        "role": "data",
+        "displayName": "기타",
+        "canonical": "oklch(86.8% 0.018 248.0)",
+        "tonalRamp": [
+          "#080C0F",
+          "#1D252C",
+          "#394149",
+          "#565F67",
+          "#757E87",
+          "#96A0A9",
+          "#BCC5CF",
+          "#EAEFF4"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "화면 제목, 성향 이름"
+      },
+      "figure-card": {
+        "displayName": "Figure Card",
+        "purpose": "카드 안 단독 큰 숫자, 다이얼 기준 숫자"
+      },
+      "title-large": {
+        "displayName": "Title Large",
+        "purpose": "숫자 칸 값, 다음 할 일 제목"
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "구역 제목, 목록 이름"
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "카드 제목, 표지 띠 제목"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "본문"
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "보조 설명, 기준일, 출처"
+      },
+      "ledger": {
+        "displayName": "Ledger",
+        "purpose": "장부 표"
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "배지, 표 머리, 탭 이름"
+      },
+      "stamp": {
+        "displayName": "Stamp",
+        "purpose": "기록 도장 글자"
+      },
+      "numeric": {
+        "displayName": "Numeric",
+        "purpose": "모든 금액·비율의 표 숫자"
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet",
+        "value": "0 -8px 28px rgba(30,42,74,.18)",
+        "purpose": "아래에서 올라오는 시트"
+      },
+      {
+        "name": "value-bubble",
+        "value": "0 2px 8px rgba(30,42,74,.12)",
+        "purpose": "막대 그래프 위 흰 값 말풍선"
+      },
+      {
+        "name": "selected-edge",
+        "value": "inset 0 0 0 1.5px #1E2A4A",
+        "purpose": "선택된 세그먼트 칸, 선택된 시장 카드 (그림자가 아닌 안쪽 테두리)"
+      },
+      {
+        "name": "stamp-ring",
+        "value": "inset 0 0 0 3px #F4F8F5, inset 0 0 0 4px #C8372D",
+        "purpose": "도장의 이중 고리"
+      }
+    ],
+    "motion": [
+      {
+        "name": "press",
+        "value": "background .12s, transform .12s (scale .99)",
+        "purpose": "버튼 누름"
+      },
+      {
+        "name": "stamp-press",
+        "value": ".42s cubic-bezier(.2,.9,.25,1); scale 1.6 -> .94 -> 1 at rotate(-12deg)",
+        "purpose": "기록하는 순간 도장 한 번. 동작 줄이기면 없음"
+      },
+      {
+        "name": "segment-glide",
+        "value": "transform .28s cubic-bezier(.3,.8,.3,1)",
+        "purpose": "세그먼트 선택 칸 이동. 동작 줄이기면 없음"
+      },
+      {
+        "name": "sheet-up",
+        "value": ".3s cubic-bezier(.2,.8,.2,1)",
+        "purpose": "시트 열기"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone-column",
+        "value": "560px (every width uses this one column; no wide layout)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "화면마다 한두 개의 주 행동. 잉크 남색 바탕.",
+      "html": "<button class=\"ds-btn-primary\">넣었어요</button>",
+      "css": ".ds-btn-primary{font-family:\"IBM Plex Sans KR\",-apple-system,sans-serif;font-size:15px;font-weight:700;min-height:44px;padding:12px 16px;border:1px solid transparent;border-radius:10px;background:#1E2A4A;color:#F4F8F5;cursor:pointer;transition:background .12s,transform .12s}.ds-btn-primary:hover{background:#2B3B66}.ds-btn-primary:active{transform:scale(.99)}.ds-btn-primary:focus-visible{outline:2px solid #1E2A4A;outline-offset:2px}"
+    },
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "일반 버튼. 흰 조작판에 칸선.",
+      "html": "<button class=\"ds-btn\">기록 보기</button>",
+      "css": ".ds-btn{font-family:\"IBM Plex Sans KR\",-apple-system,sans-serif;font-size:15px;min-height:44px;padding:12px 16px;border:1px solid rgba(30,42,74,.16);border-radius:10px;background:#FFFFFF;color:#1E2A4A;cursor:pointer;transition:background .12s,transform .12s}.ds-btn:hover{background:#EDF4EF}.ds-btn:active{transform:scale(.99)}.ds-btn:focus-visible{outline:2px solid #1E2A4A;outline-offset:2px}.ds-btn:disabled{opacity:.45;cursor:not-allowed}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "필터와 선택지. 선택되면 잉크 남색.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"false\">3개월치</button><button class=\"ds-chip on\" aria-pressed=\"true\">4개월치</button></div>",
+      "css": ".ds-chips{display:flex;gap:8px}.ds-chip{font-family:\"IBM Plex Sans KR\",-apple-system,sans-serif;font-size:13.5px;min-height:44px;padding:8px 16px;border:1px solid rgba(30,42,74,.16);border-radius:999px;background:#FFFFFF;color:#1E2A4A;cursor:pointer}.ds-chip:active{background:#EDF4EF}.ds-chip.on{background:#1E2A4A;color:#F4F8F5;border-color:transparent;font-weight:700}.ds-chip:focus-visible{outline:2px solid #1E2A4A;outline-offset:2px}"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "금액 입력. 흰 칸, 이름표는 위에.",
+      "html": "<label class=\"ds-field\"><span>한 달 넣을 돈(원)</span><input class=\"ds-input\" inputmode=\"numeric\" value=\"150,000\"></label>",
+      "css": ".ds-field{display:block;font-family:\"IBM Plex Sans KR\",-apple-system,sans-serif;}.ds-field span{display:block;margin-bottom:4px;font-size:13.5px;color:#55627A}.ds-input{font:inherit;font-size:16px;width:100%;box-sizing:border-box;min-height:48px;padding:12px 16px;border:1px solid rgba(30,42,74,.28);border-radius:10px;background:#FFFFFF;color:#1E2A4A;caret-color:#1E2A4A}.ds-input:focus-visible{outline:2px solid #1E2A4A;outline-offset:2px}"
+    },
+    {
+      "name": "Tab Bar",
+      "kind": "nav",
+      "refersTo": "tabbar",
+      "description": "통장 표지 같은 잉크 남색 하단 탭.",
+      "html": "<nav class=\"ds-tabs\"><button class=\"on\" aria-current=\"page\">홈</button><button>관심 지수</button><button>내 구성</button><button>점검</button></nav>",
+      "css": ".ds-tabs{display:flex;height:64px;background:#1E2A4A}.ds-tabs button{flex:1;border:0;background:none;font-family:\"IBM Plex Sans KR\",-apple-system,sans-serif;font-size:12.5px;color:rgba(230,240,234,.72);cursor:pointer}.ds-tabs button.on{color:#FFFFFF;font-weight:700}.ds-tabs button:focus-visible{outline:2px solid #F4F8F5;outline-offset:-2px}"
+    },
+    {
+      "name": "Passbook Card",
+      "kind": "custom",
+      "refersTo": "passbook-band",
+      "description": "살 목록 장부 카드(화면의 유일한 상자): 잉크 남색 표지 띠(제목 왼쪽, 금액 오른쪽), 기록 도장(기록 전에는 점선 빈 칸), 장부 표(기록 전에는 이번 달 \"기록 전\" 줄).",
+      "html": "<div class=\"ds-pbook\"><div class=\"ds-band\"><span>12월 살 목록</span><span class=\"ds-amt\">15.1만원</span></div><div class=\"ds-done\"><span>12월에 <b>15.1만원</b>을 넣었다고 기록했어요.</span><span class=\"ds-stamp\" role=\"img\" aria-label=\"넣음 12월 7일\">넣음<br>12.07</span></div><table class=\"ds-log\"><thead><tr><th scope=\"col\">달</th><th scope=\"col\">넣은 돈</th><th scope=\"col\">모두 넣은 돈</th></tr></thead><tbody><tr><td>26.12</td><td>151,270원</td><td>452,570원</td></tr><tr><td>26.11</td><td>152,400원</td><td>301,300원</td></tr><tr><td>26.10</td><td>148,900원</td><td>148,900원</td></tr></tbody></table></div>",
+      "css": ".ds-pbook{font-family:\"IBM Plex Sans KR\",-apple-system,sans-serif;background:#F4F8F5;border:1px solid rgba(30,42,74,.28);border-radius:10px;padding:0 16px 16px;overflow:hidden;color:#1E2A4A;font-size:15px}.ds-band{margin:0 -16px 12px;padding:12px 16px;min-height:52px;box-sizing:border-box;background:#1E2A4A;color:#F4F8F5;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:12px}.ds-amt{font-size:17px;font-variant-numeric:tabular-nums}.ds-done{display:flex;align-items:center;justify-content:space-between;gap:12px}.ds-stamp{display:inline-grid;place-items:center;width:58px;height:58px;flex:none;border:2px solid #C8372D;border-radius:50%;box-shadow:inset 0 0 0 3px #F4F8F5,inset 0 0 0 4px #C8372D;color:#C8372D;font-size:11.5px;font-weight:700;line-height:1.2;text-align:center;transform:rotate(-12deg);animation:ds-press .42s cubic-bezier(.2,.9,.25,1) both}@keyframes ds-press{0%{opacity:0;transform:rotate(-12deg) scale(1.6)}60%{opacity:1;transform:rotate(-12deg) scale(.94)}100%{opacity:1;transform:rotate(-12deg) scale(1)}}@media(prefers-reduced-motion:reduce){.ds-stamp{animation:none}}.ds-log{width:100%;border-collapse:collapse;margin-top:12px;font-size:13.5px;font-variant-numeric:tabular-nums}.ds-log thead{border-bottom:2px solid #1E2A4A}.ds-log th{font-size:12.5px;font-weight:600;color:#55627A;text-align:right;padding:6px 0}.ds-log td{text-align:right;padding:8px 0;border-bottom:1px solid rgba(30,42,74,.16)}.ds-log th:first-child,.ds-log td:first-child{text-align:left}.ds-log td:last-child{font-weight:600}"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "상태는 색과 글자를 함께.",
+      "html": "<span class=\"ds-st ok\">맞음</span> <span class=\"ds-st care\">주의</span> <span class=\"ds-st far\">경고</span>",
+      "css": ".ds-st{display:inline-flex;padding:4px 8px;border:1px solid;border-radius:999px;font-family:\"IBM Plex Sans KR\",-apple-system,sans-serif;font-size:12.5px;font-weight:600}.ds-st.ok{color:#1F7A4F;border-color:rgba(31,122,79,.5)}.ds-st.care{color:#8A5A00;border-color:rgba(138,90,0,.5)}.ds-st.far{color:#B23A2E;border-color:rgba(178,58,46,.5)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "저금통 장부",
+    "overview": "이 화면의 주인공은 시세가 아니라 내가 매달 넣은 돈이다. 은행 통장을 정리하듯, 기록할 때마다 한 줄이 쌓이고 빨간 도장이 하나 찍힌다. 바탕은 통장 속지 같은 옅은 민트, 카드는 한 단계 밝은 장부 칸, 글자와 주 버튼과 하단 탭은 통장 표지의 잉크 남색이다. 증권 앱의 어두운 시세판을 일부러 피하고, 밝고 차분한 기록장으로 둔다.\n\n판은 그림자 없이 1px 칸선과 톤 차이로 나눈다. 꾸밈은 세 가지만 있다. 살 목록 카드 머리의 남색 표지 띠, 날짜와 금액이 쌓이는 장부 표, 그리고 기록할 때 한 번 찍히는 \"넣음 MM.DD\" 도장이다. 나머지 버튼, 입력칸, 칩은 표준 모양 그대로 둔다. 밀도는 휴대폰 한 손 사용에 맞춘 한 열이다.",
+    "keyCharacteristics": [
+      "민트 바탕, 장부 칸 카드, 흰 조작 요소, 잉크 남색 글자",
+      "도장 빨강은 기록 도장 하나에만",
+      "서체는 IBM Plex Sans KR 한 가족, 모든 금액은 표 숫자",
+      "그림자 거의 없음. 1px 칸선과 14px 카드",
+      "상태(맞음·주의·경고, 오름·내림)는 색과 함께 아이콘이나 글자로 말한다"
+    ],
+    "rules": [
+      {
+        "name": "도장 하나 규칙 (The One Stamp Rule)",
+        "body": "도장 빨강은 기록 도장 밖에 나오지 않는다. 버튼, 배지, 경고, 강조 글자에 빌려 쓰지 않는다. 경고는 경고 벽돌, 오름은 오름 빨강을 쓴다. 기록을 마친 배너도 초록 상태색 대신 장부 칸 바탕과 칸선으로 두어, 그 자리의 확인 색은 도장 하나만 남긴다.",
+        "section": "colors"
+      },
+      {
+        "name": "색만으로 말하지 않기 규칙",
+        "body": "맞음·주의·경고와 오름·내림은 반드시 아이콘이나 글자(배지 문구, 부호 ▲▼, 화면 낭독용 글자)를 함께 단다.",
+        "section": "colors"
+      },
+      {
+        "name": "시세와 상태를 섞지 않기 규칙",
+        "body": "오름·내림 색은 시세 변동에만, 맞음·주의·경고 색은 기준과 비교한 판단에만 쓴다.",
+        "section": "colors"
+      },
+      {
+        "name": "장부 숫자 규칙",
+        "body": "금액과 비율은 모두 표 숫자(`tabular-nums`)로 쓰고, 표와 카드의 금액 칸은 오른쪽 정렬해 자릿수를 맞춘다.",
+        "section": "typography"
+      },
+      {
+        "name": "간격 벌리지 않기",
+        "body": "작은 이름표에 글자 간격을 벌리지 않는다. 한글은 간격 0.",
+        "section": "typography"
+      },
+      {
+        "name": "평평한 장부 규칙",
+        "body": "판은 그림자 없이 톤과 칸선으로 나눈다. 빗면(베벨), 젖빛 유리, 배경 흐림, 빛번짐은 쓰지 않는다. 목록 줄과 칩을 누를 때도 그림자 없이 누름 민트로만 답한다. 선택된 세그먼트 칸과 선택된 시장 카드는 흰 바탕에 잉크 1.5px 안쪽 테두리로 표시한다.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** 새 화면도 통장 민트 바탕, 장부 칸 카드(14px), 칸선 1px, 흰 조작 요소로 시작한다.",
+      "**Do** 금액은 표 숫자로 쓰고 오른쪽 정렬하며, 수치마다 출처와 기준일을 흐린 작은 글자로 붙인다.",
+      "**Do** 기록 결과는 장부 표 한 줄과 도장 하나로 보여 준다. 도장 움직임은 기록하는 순간 한 번만, 동작 줄이기면 정지 상태로.",
+      "**Do** 상태 색에는 항상 아이콘이나 글자를 함께 단다.",
+      "**Do** 버튼, 입력칸, 칩, 세그먼트는 표준 모양 그대로 둔다."
+    ],
+    "donts": [
+      "**Don't** 도장 빨강을 도장 밖(버튼, 배지, 경고, 강조 글자, 시세)에 쓰지 않는다.",
+      "**Don't** 빗면(베벨), 젖빛 유리, 배경 흐림, 빛번짐을 쓰지 않는다.",
+      "**Don't** 줄 친 공책 종이, 종이 질감, 구멍 뚫린 여백 같은 통장 흉내를 바탕이나 조작 요소에 입히지 않는다. 장부다움은 표지 띠, 장부 표, 도장 셋에서만 나온다.",
+      "**Don't** 서체를 더하지 않는다. 세리프 제목 서체(Hahmlet)는 이 화면에서 뺐다.",
+      "**Don't** 상자 한쪽 면에만 색 막대를 붙이지 않는다.",
+      "**Don't** 새 화면 제목 위에 작은 이름표(아이브로)를 얹지 않는다."
+    ]
+  }
+}
