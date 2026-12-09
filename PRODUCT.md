@@ -32,7 +32,7 @@ web
 
 ## Capabilities and Constraints
 
-- 휴대폰 우선 웹. HTML 파일 하나(v8.3, `index.html`)로 동작한다. Vite는 개발·빌드용.
+- 휴대폰 우선 웹. HTML 파일 하나(v9 저금통 장부, `index.html`)로 동작한다. Vite는 개발·빌드용.
 - 서버·로그인 없음. 진단 결과, 구성, 보유 금액, 비상금 설정은 이 기기 브라우저(localStorage, 키 `invest-compass:v7`)에만 저장하고, JSON 백업 파일로 내보내고 불러온다.
 - 배포: GitHub Pages / Netlify.
 - 코스피 시세와 예적금 금리는 GitHub Actions가 공공데이터포털·금융감독원 API로 받아 저장소에 만든 파일(`public/data/market.json`, `rates.json`)을 앱이 읽는다. 실시간 시세가 아니다. 인증키는 앱에 넣지 않는다.

@@ -1,13 +1,13 @@
 ---
 version: 1
-slug: "index-passbook-html"
-primary_target: "index-passbook.html"
+slug: "index-html"
+primary_target: "index.html"
 related_targets: []
 ---
 
-# Surface brief: index-passbook.html (저금통 장부)
+# Surface brief: index.html (저금통 장부)
 
-Scope: whole app (home, 살 목록 시트, 내 구성, 점검, 찾기·상품, 비상금, 진단·결과, 관심 지수). Mode: Operate. Phone-only, 375px single column. index.html (night voyage) stays untouched for comparison.
+Scope: whole app (home, 살 목록 시트, 내 구성, 점검, 찾기·상품, 비상금, 진단·결과, 관심 지수). Mode: Operate. Phone-only, 375px single column. The old night-voyage design is archived as index-night.html.
 
 Audience/job: 20대 투자 초보가 매달 정한 돈을 1주 단위로 나눠 넣고 기록한다. Constraints: functions, copy, numbers unchanged; no investment advice; standard controls.
 
