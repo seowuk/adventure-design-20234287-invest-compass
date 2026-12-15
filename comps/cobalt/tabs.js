@@ -1,0 +1,3 @@
+// 시안 공용: 하단 탭
+(()=>{const cur=document.body.dataset.page;const T=[['home','홈','M4 10.5 12 4l8 6.5V20h-5v-6h-6v6H4z'],['watch','관심 지수','M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.6l-5.1 2.7 1-5.7-4.1-4 5.7-.8z'],['portfolio','내 구성','M5 20V11M10 20V5M15 20v-7M20 20v-4'],['check','점검','M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0zM8.5 12.3l2.4 2.4 4.6-5']];
+const el=document.createElement('div');el.className='tabbar';el.innerHTML='<nav aria-label="주요 메뉴">'+T.map(([k,l,d])=>`<a href="${k}.html"${k===cur?' aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>${l}</a>`).join('')+'</nav>';document.body.appendChild(el)})();

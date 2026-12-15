@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cobalt 시안 — 관심 지수</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cobalt.css">
+</head>
+<body data-page="watch">
+<div class="app">
+  <header>
+    <div class="top"><span class="brand">투자 나침반</span>
+      <button class="search" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>지수 찾기</button></div>
+    <div class="head"><p>별을 눌러 모아 둔 지수 3개</p><h1>관심 지수</h1><p class="lead">담기 전에 둘러보는 목록이에요. 추천 목록이 아니에요.</p></div>
+  </header>
+
+  <section style="padding-top:24px" aria-label="모아 둔 지수">
+    <ul class="lines watch">
+      <li><div class="line"><button class="star" type="button" aria-pressed="true" aria-label="S&amp;P 500 관심 지수에서 빼기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.6l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></button><span><b>S&amp;P 500</b><span class="tag">주식</span><span class="s" style="display:block">미국 대표 기업 500곳. 가장 흔한 “넓은 지수”</span><span class="s" style="display:block;margin-top:4px">내 구성 30%, 20년 중 마이너스 3번</span></span><span class="r num"><span class="down">-37%</span><small>2008년</small><small>가장 나빴던 해</small></span></div></li>
+      <li><div class="line"><button class="star" type="button" aria-pressed="true" aria-label="나스닥 100 관심 지수에서 빼기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.6l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></button><span><b>나스닥 100</b><span class="tag">주식</span><span class="s" style="display:block">미국 기술 대형주 100곳. 오르내림이 S&amp;P 500보다 큼</span><span class="s" style="display:block;margin-top:4px">내 구성에 없음, 20년 중 마이너스 2번</span></span><span class="r num"><span class="down">-41.6%</span><small>2008년</small><small>가장 나빴던 해</small></span></div></li>
+      <li><div class="line"><button class="star" type="button" aria-pressed="true" aria-label="금 관심 지수에서 빼기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.6l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></button><span><b>금</b><span class="tag">금</span><span class="s" style="display:block">이자·배당 없음. 주식과 다르게 움직이는 편</span><span class="s" style="display:block;margin-top:4px">내 구성 10%, 20년 중 마이너스 6번</span></span><span class="r num"><span class="down">-28%</span><small>2013년</small><small>가장 나빴던 해</small></span></div></li>
+    </ul>
+    <p class="note">연도별 수익률은 지수 기준 근사치예요. 같은 지수를 따르는 ETF는 수익률이 거의 같아요.</p>
+  </section>
+  <footer class="disc"><p>교육 목적이며 투자 자문이 아니에요. 특정 상품을 추천하지 않고, 수익률은 과거 지수 기준이라 미래 수익이 아니에요.</p></footer>
+</div>
+<script src="tabs.js"></script>
+</body>
+</html>

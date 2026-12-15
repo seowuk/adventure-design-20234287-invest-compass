@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cobalt 시안 — 내 구성</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cobalt.css">
+</head>
+<body data-page="portfolio">
+<div class="app">
+  <header>
+    <div class="top"><span class="brand">투자 나침반</span></div>
+    <div class="head"><p>균형형 기준: 주식 50%, 테마 10% 이내, 레버리지 없음</p><h1>내 구성</h1></div>
+  </header>
+
+  <article class="glass" aria-labelledby="mix-h">
+    <div class="ghead"><h2 id="mix-h">주식 50%, 기준과 같아요</h2><span class="state done"><i aria-hidden="true"></i><span>맞음</span></span></div>
+    <div class="mix" role="img" aria-label="주식 50%, 채권 20%, 현금성 20%, 금 10%"><i class="g1" style="width:50%"></i><i class="g2" style="width:20%"></i><i class="g3" style="width:20%"></i><i class="g4" style="width:10%"></i></div>
+    <div class="legend num"><span style="--c:var(--accent)">주식 50%</span><span style="--c:var(--glyph-3)">채권 20%</span><span style="--c:var(--glyph-2)">현금성 20%</span><span style="--c:var(--rule-2)">금 10%</span></div>
+    <div class="actions"><a class="btn" href="home.html">이번 달 살 목록 보기</a></div>
+  </article>
+
+  <section aria-labelledby="hold-h">
+    <div class="sec-h"><h2 id="hold-h">담은 지수 6개</h2><button class="link" type="button">비중·금액 고치기</button></div>
+    <ul class="seg" aria-label="보기"><li><a href="#" aria-current="true">계획 비중</a></li><li><a href="#">보유 금액</a></li></ul>
+    <ul class="lines num">
+      <li class="hold"><div class="line"><b>S&amp;P 500</b><span class="pct r num">30%</span><span class="s">KODEX 미국S&amp;P500, 보수 0.0099%</span><span></span><span class="plan num">계획 금액 15만원 <em>→</em> 이번 달 6주 13.1만원</span></div></li>
+      <li class="hold"><div class="line"><b>미국 장기 국채</b><span class="pct r num">20%</span><span class="s">ACE 미국30년국채액티브(H), 보수 0.05%</span><span></span><span class="plan num">계획 금액 10만원 <em>→</em> 이번 달 14주 10만원</span></div></li>
+      <li class="hold"><div class="line"><b>국내 단기채·금리형</b><span class="pct r num">20%</span><span class="s">TIGER 단기채권액티브, 보수 0.07%</span><span></span><span class="plan num">계획 금액 10만원 <em>→</em> 이번 달 2주 11.5만원</span></div></li>
+      <li class="hold"><div class="line"><b>MSCI World</b><span class="pct r num">10%</span><span class="s">KODEX MSCI선진국, 보수 0.3%</span><span></span><span class="plan num">계획 금액 5만원 <em>→</em> 이번 달 1주 3.5만원</span></div></li>
+      <li class="hold"><div class="line"><b>코스피 200</b><span class="pct r num">10%</span><span class="s">RISE 200, 보수 0.017%</span><span></span><span class="plan num">계획 금액 5만원 <em>→</em> 이번 달 1주 7.4만원</span></div></li>
+      <li class="hold"><div class="line"><b>금</b><span class="pct r num">10%</span><span class="s">ACE KRX금현물, 보수 0.5%</span><span></span><span class="plan num">계획 금액 5만원 <em>→</em> 이번 달 2주 4.3만원</span></div></li>
+    </ul>
+    <div class="sum num"><span><span class="ok-dot" aria-hidden="true"></span>합계 <strong>100%</strong>, 맞췄어요</span><span>매달 투자 <strong>50만원</strong> 기준</span></div>
+  </section>
+
+  <section aria-labelledby="more-h">
+    <div class="sec-h"><h2 id="more-h">더 알아보기</h2></div>
+    <ul class="lines">
+      <li><div class="line"><b>상품 이름에 붙은 말</b><span class="s r">(H), 합성, 액티브</span></div></li>
+      <li><div class="line"><b>이 구성으로 20년 매달 넣었다면</b><span class="s r">과거 지수 기준</span></div></li>
+      <li><div class="line"><b>점검 보기</b><span class="s r num">맞음 3건, 참고 5건</span></div></li>
+    </ul>
+  </section>
+  <footer class="disc"><p>교육 목적이며 투자 자문이 아니에요. 특정 상품을 추천하지 않고, 수익률은 과거 지수 기준이라 미래 수익이 아니에요.</p></footer>
+</div>
+<script src="tabs.js"></script>
+</body>
+</html>

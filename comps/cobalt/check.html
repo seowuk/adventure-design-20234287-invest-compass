@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cobalt 시안 — 점검</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cobalt.css">
+</head>
+<body data-page="check">
+<div class="app">
+  <header>
+    <div class="top"><span class="brand">투자 나침반</span></div>
+    <div class="head"><p>균형형 기준(주식 50%, 테마 10% 이내, 레버리지 없음)</p><h1>점검</h1></div>
+  </header>
+
+  <section style="padding-top:24px" aria-label="점검 결과">
+    <div class="verdict"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.3 12.3 2.5 2.5 4.9-5.2"/></svg><span><strong>확인할 것은 없어요</strong><small>내 구성이 균형형 기준 안에 있어요.</small></span></div>
+    <dl class="tally num" style="margin-top:16px">
+      <div><dt>맞음</dt><dd>3<small>건</small></dd></div>
+      <div><dt>참고</dt><dd>5<small>건</small></dd></div>
+    </dl>
+    <button class="link" type="button" style="margin-top:4px">점검 항목 모두 보기</button>
+  </section>
+
+  <section aria-labelledby="past-h">
+    <div class="sec-h"><h2 id="past-h">과거로 보면</h2><span class="state done"><i aria-hidden="true"></i><span>기준 안쪽</span></span></div>
+    <p class="note" style="margin:0">이 구성의 가장 나빴던 해</p>
+    <div class="fig num">-15.5%<small>2022년</small></div>
+    <p class="note num" style="margin:0">1,000만원이 845만원, 20년 중 마이너스 4번</p>
+    <div class="well" style="margin-top:18px">
+      <div class="card">
+        <div class="gauge" role="img" aria-label="균형형 기준 -25%, 내 구성 -15.5%">
+          <i class="zone" style="left:50%"></i><i class="lim" style="left:50%"></i><i class="me" style="left:69%"></i>
+          <em class="t" style="left:50%">균형형 기준 -25%</em><em class="b" style="left:69%">내 구성 -15.5%</em>
+        </div>
+        <div class="ends num" aria-hidden="true"><span>-50%</span><span>0%</span></div>
+      </div>
+      <p class="cap">옅은 파랑 구간(0% ~ -25%)이 균형형 기준 안쪽이에요. 연말 기준이라 연중에는 더 깊었고, 과거가 앞으로를 보장하지 않아요.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="std-h">
+    <div class="sec-h"><h2 id="std-h">균형형 기준 숫자</h2><button class="link" type="button">다시 진단</button></div>
+    <p class="note" style="margin:0 0 12px">오르내림을 어느 정도 받아들이고 절반을 주식에.</p>
+    <ul class="lines num">
+      <li><div class="line"><b>주식 비중 기준</b><span class="r">50%</span></div></li>
+      <li><div class="line"><b>나스닥 100 상한</b><span class="r">30%</span></div></li>
+      <li><div class="line"><b>테마 상한</b><span class="r">10%</span></div></li>
+      <li><div class="line"><b>한 해 견딜 하락</b><span class="r">-25%까지</span></div></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <div class="sec-h"><h2 id="next-h">다음 점검</h2></div>
+    <dl class="tally num" style="margin-top:0">
+      <div><dt>다음 점검</dt><dd>27.12</dd></div>
+      <div><dt>구성을 맞춘 날</dt><dd>26.12.14</dd></div>
+    </dl>
+    <p class="note">1년에 한 번, 또는 비중이 5%p 이상 벌어지면 다시 봐요. 처음 몇 달은 1주 단위라 예외예요.</p>
+  </section>
+  <footer class="disc"><p>교육 목적이며 투자 자문이 아니에요. 특정 상품을 추천하지 않고, 수익률은 과거 지수 기준이라 미래 수익이 아니에요.</p></footer>
+</div>
+<script src="tabs.js"></script>
+</body>
+</html>
