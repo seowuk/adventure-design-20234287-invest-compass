@@ -16,6 +16,7 @@ colors:
   cobalt-edge: "oklch(39% 0.16 260)"
   cobalt-wash: "oklch(95% 0.028 256)"
   key-edge: "oklch(80% 0.016 254)"
+  stamp-red: "oklch(53% 0.2 27)"
   state-ok: "oklch(48% 0.12 155)"
   state-care: "oklch(50% 0.11 68)"
   state-far: "oklch(51% 0.18 27)"
@@ -42,6 +43,19 @@ typography:
     fontSize: "15px"
     fontWeight: 400
     lineHeight: 1.6
+  small:
+    fontFamily: "IBM Plex Sans, IBM Plex Sans KR, sans-serif"
+    fontSize: "14px"
+    fontWeight: 400
+    lineHeight: 1.55
+  figure:
+    fontFamily: "IBM Plex Sans, IBM Plex Sans KR, sans-serif"
+    fontSize: "20px"
+    fontWeight: 700
+  dial-figure:
+    fontFamily: "IBM Plex Sans, IBM Plex Sans KR, sans-serif"
+    fontSize: "30px"
+    fontWeight: 700
   label:
     fontFamily: "IBM Plex Sans, IBM Plex Sans KR, sans-serif"
     fontSize: "12.5px"
@@ -61,6 +75,7 @@ rounded:
 ## Colors
 - **코발트는 하나의 뜻:** 지금 할 일(주 버튼), 선택된 것(칩, 탭), 링크, 주식 비중. 그 밖에 장식으로 쓰지 않아요.
 - **따뜻한 색은 상태에만:** 초록(맞음), 황토(먼저 확인), 빨강(기준 밖)만 경고에 쓰고 바탕이나 장식에는 쓰지 않아요.
+- **예외 하나, 기록 도장:** "넣음 MM.DD" 도장은 도장 빨강(stamp-red)이에요. 사용자가 직접 정한 예외로, 도장 말고는 쓰지 않아요.
 - **시장 색은 한국 관례:** 오름 빨강, 내림 파랑. 내림 파랑은 코발트보다 약간 어둡고 보라 쪽이라 버튼과 섞이지 않아요.
 - 바탕(97.4%)과 패널(99.4%)은 밝기 차이가 작아서 패널은 헤어라인 테두리로 구분해요.
 
@@ -94,8 +109,14 @@ rounded:
 ### 살 목록 표지 띠
 - 남색 띠 대신 코발트 워시 위 점 격자, 잉크 글씨. 배지는 패널색 면.
 
+### 다음 할 일
+- 홈에서 키캡은 다음 할 일 하나에만 줘요. 비상금 목표가 없으면 "비상금 목표 정하기"가 키캡이고, 살 목록의 "넣었으면 기록하기"는 보조 버튼으로 내려가요.
+- 주의·기준 밖 상태는 황토·빨강 선과 함께 "먼저 확인"·"기준 밖" 글자 배지로도 알려요.
+
 ### Navigation
 - 하단 탭 4개(홈, 관심 지수, 내 구성, 점검). 현재 탭은 코발트 글씨와 위쪽 2px 코발트 막대.
+- 찾기·상품 상세·비상금처럼 탭 밖 화면에서는 마지막으로 있던 탭이 켜진 채로 남아요(aria-current는 탭 화면에서만).
+- 안내 말풍선은 패널 면에 왼쪽 3px 코발트 선. 코발트로 채운 면은 키캡과 선택된 칩뿐이에요.
 
 ## Do's and Don'ts
 ### Do

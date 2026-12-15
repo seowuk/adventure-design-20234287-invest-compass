@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:oklch(97.4% 0.006 252);--surface:oklch(99.4% 0.003 250);--surface-2:oklch(100% 0 0);--line:oklch(21% 0.028 262 / .13);--text:oklch(21% 0.028 262);--muted:oklch(47% 0.02 258);--accent:oklch(52% 0.19 258);--on-accent:oklch(98.6% 0.005 250);--brass:oklch(52% 0.19 258);--stamp:oklch(43% 0.2 262);--ok:oklch(48% 0.12 155);--care:oklch(50% 0.11 68);--far:oklch(51% 0.18 27);--far-press:oklch(45% 0.17 27);--up:oklch(55% 0.2 20);--down:oklch(50% 0.17 262);--info:oklch(52% 0.19 258);--r-card:12px;--r-ctl:8px;--r-pill:999px;--r-bar:2px;--tab-h:64px;color-scheme:light}
+:root{--bg:oklch(97.4% 0.006 252);--surface:oklch(99.4% 0.003 250);--surface-2:oklch(100% 0 0);--line:oklch(21% 0.028 262 / .13);--text:oklch(21% 0.028 262);--muted:oklch(47% 0.02 258);--accent:oklch(52% 0.19 258);--on-accent:oklch(98.6% 0.005 250);--brass:oklch(52% 0.19 258);--stamp:oklch(53% 0.2 27);--ok:oklch(48% 0.12 155);--care:oklch(50% 0.11 68);--far:oklch(51% 0.18 27);--far-press:oklch(45% 0.17 27);--up:oklch(55% 0.2 20);--down:oklch(50% 0.17 262);--info:oklch(52% 0.19 258);--r-card:12px;--r-ctl:8px;--r-pill:999px;--r-bar:2px;--tab-h:64px;color-scheme:light}
 *{box-sizing:border-box}html,body{margin:0}
 body{font-family:"IBM Plex Sans KR",-apple-system,system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
 body[data-screen="home"]::before,body[data-screen="quiz"]::before,body[data-screen="result"]::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg)}
@@ -24,8 +24,8 @@ p{margin:8px 0}.muted{color:var(--muted)}.small{font-size:14px;line-height:1.55}
 .list.card{padding:4px 12px}
 button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:oklch(21% 0.028 262 / .07);border-radius:var(--r-ctl);padding:12px 16px;min-height:44px;transition:background .12s,transform .12s}
 @media(hover:hover){button:hover{background:oklch(21% 0.028 262 / .11)}}button:active{transform:scale(.99)}
-button.primary{background:var(--accent);color:var(--on-accent);border-color:transparent;font-weight:700}button.primary:hover{background:oklch(46% 0.2 262)}
-button.ghost{background:transparent}button.sm{padding:8px 12px;min-height:44px;font-size:13.5px}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:transparent;font-weight:700}button.primary:hover{background:oklch(48% 0.2 260)}
+button.ghost{background:transparent}button.sm{padding:8px 12px;min-height:44px;font-size:14px}
 button.link{position:relative;border:0;background:none;padding:0;min-height:0;color:var(--text);font-weight:600;text-decoration:underline;text-underline-offset:3px;border-radius:var(--r-bar)}
 button.link.danger{color:var(--far)}
 button.link.name{font-size:16px;font-weight:700;text-decoration:none;text-align:left}
@@ -392,7 +392,7 @@ h1{font-weight:700;letter-spacing:-.015em}
 .chip .chip-sub{font-size:12.5px;font-weight:500;opacity:.85}.chip .chip-sub.zero{color:var(--care)}.chip.on .chip-sub.zero{color:inherit}
 /* 구성 막대: 홈 비교 카드와 같은 자산 색 */
 .total .seg.g-equity,.total .seg.g-equity:hover{background:linear-gradient(180deg,oklch(50% 0.17 262 / .95),oklch(50% 0.17 262 / .55))}
-.total .seg.g-bond,.total .seg.g-bond:hover{background:linear-gradient(180deg,oklch(68% 0.09 256 / .9),oklch(68% 0.09 256 / .5))}
+.total .seg.g-bond,.total .seg.g-bond:hover{background:linear-gradient(180deg,oklch(70% 0.085 256 / .9),oklch(68% 0.09 256 / .5))}
 .total .seg.g-cash,.total .seg.g-cash:hover{background:linear-gradient(180deg,oklch(21% 0.028 262 / .62),oklch(21% 0.028 262 / .32))}
 .total .seg.g-gold,.total .seg.g-gold:hover{background:linear-gradient(180deg,oklch(62% 0.1 78 / .92),oklch(62% 0.1 78 / .5))}
 .total .seg.g-etc,.total .seg.g-etc:hover{background:oklch(21% 0.028 262 / .28)}
@@ -466,7 +466,7 @@ button.link,button.link:hover{background:none}
 input,select{background:#FFFFFF;border-color:oklch(21% 0.028 262 / .28)}
 .homesearch{background:#FFFFFF;border-color:oklch(21% 0.028 262 / .22)}
 .homesearch:hover{background:#FFFFFF}
-.tabbar{background:var(--accent);border-top:0;color:oklch(93% 0.01 250)}
+.tabbar{background:var(--accent);border-top:0;color:var(--muted)}
 .tabbar button,.tabbar button:hover{background:none;color:oklch(93% 0.01 250 / .72)}
 .tabbar button[aria-current="page"],.tabbar button.on{color:#FFFFFF}
 .bar i,.bar.neg i,.hbar i,.total .seg,.total .seg+.seg,.total{box-shadow:none}
@@ -486,7 +486,7 @@ input,select{background:#FFFFFF;border-color:oklch(21% 0.028 262 / .28)}
 .segctl::before{-webkit-backdrop-filter:none;backdrop-filter:none}
 .mkt.on,.mkt.on:hover{background:#FFFFFF;box-shadow:inset 0 0 0 1.5px var(--text)}
 
-.stamp{display:inline-grid;place-items:center;width:58px;height:58px;border:2px solid var(--stamp);border-radius:50%;color:var(--stamp);font-size:11.5px;font-weight:700;line-height:1.2;text-align:center;transform:rotate(-12deg);flex:none}
+.stamp{display:inline-grid;place-items:center;width:58px;height:58px;border:2px solid var(--stamp);border-radius:50%;color:var(--stamp);font-size:12.5px;font-weight:700;line-height:1.2;text-align:center;transform:rotate(-12deg);flex:none}
 .stamp.press{animation:stampPress .42s cubic-bezier(.2,.9,.25,1) both}
 @keyframes stampPress{0%{opacity:0;transform:rotate(-12deg) scale(1.6)}60%{opacity:1;transform:rotate(-12deg) scale(.94)}100%{opacity:1;transform:rotate(-12deg) scale(1)}}
 @media(prefers-reduced-motion:reduce){.stamp.press{animation:none}}
@@ -535,7 +535,7 @@ h2+.card,h2+div>.card:first-child{margin-top:8px}
 
 /* 제목: 가운뎃점 대신 칸. 금액은 오른쪽, 날짜는 옅게 */
 .card.pbook>.pb-band .pb-title{flex:1;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.pb-amt{font-size:17px;font-weight:700;letter-spacing:-.02em}
+.pb-amt{font-size:16px;font-weight:700;letter-spacing:-.02em}
 .mkt-dd{margin-left:8px;font-weight:400}
 .sum-n{margin-left:auto;padding-left:12px;font-weight:400;color:var(--muted)}
 .autoline{background:none;border-radius:0;border-top:1px solid var(--line);padding:12px 0 0}
@@ -556,7 +556,7 @@ h2+.card,h2+div>.card:first-child{margin-top:8px}
 .idx-g{margin-left:8px;font-size:12.5px;font-weight:500;color:var(--muted)}
 .item.idx{align-items:flex-start}
 .idx-w{flex:none;display:flex;flex-direction:column;align-items:flex-end;text-align:right;min-width:84px;padding-top:2px}
-.idx-w b{font-size:17px;font-weight:700;letter-spacing:-.02em}
+.idx-w b{font-size:16px;font-weight:700;letter-spacing:-.02em}
 .idx-w small{font-size:12px;color:var(--muted);line-height:1.4}
 .item .badge,.wrow .badge{border:0;padding:0;border-radius:0;background:none}
 .wfee{flex:none;margin-left:12px;text-align:right}
@@ -617,6 +617,20 @@ button.link.danger{color:var(--far)}
 .tabbar button.on::before{top:-1px;background:var(--accent);border-radius:0}
 .tipbox{background:var(--text)}
 ::selection{background:oklch(52% 0.19 258 / .18)}
+/* 다음 할 일이 비상금일 때: 이 화면의 키캡은 여기 하나 */
+.hero.next.emhero{display:block}
+.hero.next .t>.badge{display:inline-flex;margin-bottom:6px}
+.emhero .primary{width:100%;margin-top:12px}
+/* 안내 말풍선: 코발트 면 대신 패널 + 코발트 선 */
+.coach{background:var(--surface-2);color:var(--text);border:1px solid var(--rule-2);border-left:3px solid var(--accent);box-shadow:0 6px 16px oklch(21% 0.028 262 / .1)}
+.coach::before{background:var(--surface-2);border-left:1px solid var(--rule-2);border-top:1px solid var(--rule-2)}
+.coach button{background:var(--key-face);color:var(--text);border:1px solid var(--rule-2)}
+/* 막대: 알약 끝 대신 2px, 종목 막대는 잉크 회색 */
+.hbar,.hbar i,.dstack,.rng,.rng .span,.dgauge,.sheet-grip{border-radius:2px}
+.dgauge .zone{border-radius:0 2px 2px 0}
+table .hbar i{background:var(--muted)}
+/* 기록 도장: 빨강 (사용자 지정, 상태색 밖의 유일한 따뜻한 색) */
+.stamp{color:var(--stamp);border-color:var(--stamp)}
 </style></head>
 <body><div id="app"></div><nav class="tabbar" id="nav" aria-label="주요 메뉴"></nav><div class="sr" id="sr-say" aria-live="polite"></div><div class="drawer" id="drawer" hidden><button class="drawer-bg" type="button" data-act="drawer-close" aria-label="닫기" tabindex="-1"></button><section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabindex="-1"><div class="sheet-grip" aria-hidden="true"></div><div class="sheet-head"><h2 id="drawer-title"></h2><button class="sheet-x" type="button" data-act="drawer-close" aria-label="닫기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="sheet-body" id="drawer-body"></div><div class="sheet-foot" id="drawer-foot"></div></section></div>
 <script>
@@ -1124,7 +1138,7 @@ function home(){const p=profile();
  const emFirst=emShow()&&!(emTarget(em())>0);
  const next=emFirst?{t:'비상금 목표부터 정하기',s:emAns()===0?'비상금이 거의 없다고 답했어요. 먼저 모아 두면 급할 때 투자한 돈을 팔지 않아도 돼요':'비상금이 1~3개월치라고 답했어요. 목표를 정하면 몇 달 남았는지 보여 드려요',go:'emergency',lv:'care'}:!n?{t:'내 성향에 맞는 지수부터 담아보기',s:'기본 구성을 불러오거나 직접 찾아서 담아요',go:'portfolio'}:!state.monthlySet?{t:'한 달에 모을 돈 정하기',s:'비상금과 투자로 나눠서 계산해 드려요',go:'portfolio',lv:'care'}:!(Number(state.monthly)>0)?{t:'이번 달은 비상금부터 모아요',s:`한 달 저축 ${amtFmt(state.saveTotal||0)}이 모두 비상금으로 가요`,go:'emergency'}:tot!==100?{t:'비중 합계를 100%로 맞추기',s:tot?`지금 ${tot}%`:'내 구성에서 비중이나 보유 금액을 넣어요',go:'portfolio',lv:'care'}:warn?{t:`점검에서 확인할 것 ${warn}건`,s:first.t,go:'check',lv:first.lv}:!validDay(state.checkedAt)&&!validDay(state.builtAt)?{t:'점검한 날짜 기록하기',s:'1년에 한 번 다시 보려고 남겨 둬요',go:'check'}:nextCheck()<=today().slice(0,7)?{t:'1년이 지났어요. 구성 다시 점검하기',s:checkLine(),go:'check',lv:'care'}:buyThis().length&&(st=>st.kind==='filling'&&st.e.monthly>0&&st.e.addedYm!==thisYm())(emStatus())?{t:`${ymLabel(thisYm())} 비상금 ${amtFmt(em().monthly)} 넣기`,s:'통장에 넣었으면 비상금 화면에서 \'이번 달 넣었어요\'를 눌러 기록해요',go:'emergency',lv:'care'}:!buyThis().length?{t:`${ymLabel(thisYm())} 살 목록 확인하고 넣기`,s:`${amtFmt(curMonthly())}을 어디에 얼마씩 넣을지 계산해 뒀어요${(st=>st.kind==='filling'&&st.e.monthly>0&&st.e.addedYm!==thisYm())(emStatus())?', 비상금도 같이 기록해요':''}`,dr:'buy'}:{t:'이번 달 할 일을 마쳤어요',s:(st=>{const nm=+thisYm().slice(5)%12+1;return `${nm}월 살 목록은 ${nm}월 1일에 열려요${st.kind==='filling'?`, 비상금 ${st.pct}%${st.months?`, 약 ${st.months}개월 남음`:''}`:''}`})(emStatus()),go:'portfolio',lv:'ok'};
  return `<button class="homesearch" data-go="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14z M20 20l-3.5-3.5"/></svg><span>지수·ETF 찾기</span></button><div class="row between nowrap mytype"><h1><span class="mytype-l">나의 성향</span> ${p.name}</h1><button class="link small" data-go="result">진단 결과 보기</button></div>${compass(p)}
- ${next.dr==='buy'?'':`<button class="hero next ${next.lv||''}" ${next.dr?`data-drawer="${next.dr}"`:`data-go="${next.go}"`} style="margin-top:8px"><span class="t"><span class="sr">다음 할 일: </span><strong>${esc(next.t)}</strong><span class="muted small">${esc(next.s)}</span></span>${next.lv==='ok'?'':ARROW}</button>`}${dash(p,ck,tot)}${disclaimer}`}
+ ${next.dr==='buy'?'':emFirst?`<div class="hero next care emhero" style="margin-top:8px"><span class="t"><span class="sr">다음 할 일: </span><span class="badge care">먼저 확인</span><strong>${esc(next.t)}</strong><span class="muted small">${esc(next.s)}</span></span><button class="primary" data-go="emergency">비상금 목표 정하기</button></div>`:`<button class="hero next ${next.lv||''}" ${next.dr?`data-drawer="${next.dr}"`:`data-go="${next.go}"`} style="margin-top:8px"><span class="t"><span class="sr">다음 할 일: </span>${next.lv==='care'||next.lv==='far'?`<span class="badge ${next.lv}">${next.lv==='far'?'기준 밖':'먼저 확인'}</span>`:''}<strong>${esc(next.t)}</strong><span class="muted small">${esc(next.s)}</span></span>${next.lv==='ok'?'':ARROW}</button>`}${dash(p,ck,tot)}${disclaimer}`}
 
 function quiz(){const i=quizAns.length;if(i>=QUIZ.length){state.profile={type:classify(quizAns),answers:[...quizAns],at:new Date().toISOString()};save();quizAns=[];go('result');return ''}
  const q=QUIZ[i];return `${topbar(`진단 ${i+1} / ${QUIZ.length}`)}<div class="progress" aria-hidden="true"><i style="width:${i/QUIZ.length*100}%"></i></div><h1 style="margin-top:16px">${esc(q.q)}</h1>${q.a.map(([t,v])=>`<button class="quiz-opt" data-ans="${v}">${esc(t)}</button>`).join('')}${i>0?'<p style="margin-top:16px"><button class="link" data-act="quiz-back">이전 문항</button></p>':''}`}
@@ -1262,14 +1276,15 @@ function detail(id){const c=cls(id);if(!c)return search();if(c.custom)return pro
  <h2>${c.group==='income'?'이 범주의 상품':'이 지수를 따르는 상품'}</h2><div class="card"><p class="small muted" style="margin-top:0">${c.group==='income'?'보수 순. 특정 상품을 추천하지 않아요. 기초자산과 옵션 전략이 상품마다 달라 수익률도 서로 달라요.':'보수 순. 특정 상품을 추천하지 않아요. 같은 지수면 수익률 차이는 거의 보수 차이예요.'}</p>
  ${both?uxSeg('prod',[['kr','국내 상장 '+kr.length],['us','미국 상장 '+us.length]],uxProdTab,'상장 시장','mt'):''}${kr.length?`<div data-panel="kr"${both&&uxProdTab!=='kr'?' hidden':''}>${both?'':'<h3>국내 상장</h3>'}<table><tbody>${kr.map(etfRow).join('')}</tbody></table><p class="small muted">${c.fx?'일반 계좌 배당소득세 15.4%. ISA·연금저축에 담을 수 있어요.':'국내 주식형은 매매차익 비과세, 분배금 15.4%.'}</p></div>`:''}
  ${us.length?`<div data-panel="us"${both&&uxProdTab!=='us'?' hidden':''}>${both?'':'<h3>미국 상장</h3>'}<table><tbody>${us.map(etfRow).join('')}</tbody></table><p class="small muted">환전 필요. 매매차익 연 250만원 초과분 양도세 22%, ISA·연금계좌 불가. 보수는 더 낮은 편. (2025년 기준, 확인 필요)</p></div>`:''}</div>
- ${krSiblings(id)}${disclaimer}<div class="addbar"><div class="addbar-in"><div class="row"><span class="grow small num">${held?`내 구성에 <strong>${Number(held.weight)||0}%</strong>, ${esc(etfInfo(held).name)}`:f&&f.lv==='far'?`<span class="far-text">${p.name} 진단과 맞지 않아요</span>`:'<span class="muted">상품과 비중을 골라 담아요</span>'}</span><button class="primary" data-drawer="add:${id}">${held?'바꾸기':'내 구성에 담기'}</button></div></div></div>`}
+ ${krSiblings(id)}${disclaimer}<div class="addbar"><div class="addbar-in"><div class="row"><span class="grow small num">${held?`내 구성에 <strong>${Number(held.weight)||0}%</strong>, ${esc(etfInfo(held).name)}`:f&&f.lv==='far'?`<span class="far-text">${p.name} 진단과 맞지 않아요</span>`:'<span class="muted">상품과 비중을 골라 담아요</span>'}</span><button class="primary" data-drawer="add:${id}">${held?'상품 바꾸기':'내 구성에 담기'}</button></div></div></div>`}
 
 // 내 구성의 점검: 경고·주의는 펼쳐 두고, 맞음·참고와 점검일 기록은 한 줄로 접는다
 const checkItem=c=>`<div class="check ${c.lv}"><span class="ic" aria-hidden="true">${LV_ICON[c.lv]||'i'}</span><div><strong><span class="sr">${LV_WORD[c.lv]||'참고'}: </span>${esc(c.t)}</strong><span>${esc(c.s)}</span></div></div>`;
-function checksBlock(ck){const hot=ck.filter(c=>c.lv==='far'||c.lv==='care'),rest=ck.filter(c=>c.lv!=='far'&&c.lv!=='care'),ok=rest.filter(c=>c.lv==='ok').length,note=rest.length-ok;
+function emCheck(){const st=emStatus();if(st.kind==='need')return{lv:'care',t:'비상금 먼저 확인',s:(emAns()===0?'진단에서 비상금이 거의 없다고 답했어요.':'진단에서 비상금이 1~3개월치라고 답했어요.')+' 목표를 정하면 몇 달 남았는지 보여 드려요.',em:1};if(st.kind==='filling')return{lv:'care',t:`비상금 목표의 ${st.pct}%`,s:`${manwon(st.left)} 남았어요.${st.months?` 매달 ${amtFmt(st.e.monthly)}씩이면 약 ${st.months}개월.`:''}`,em:1};return null}
+function checksBlock(ck){const ec=emCheck();const hot=[...(ec?[ec]:[]),...ck.filter(c=>c.lv==='far'||c.lv==='care')],rest=ck.filter(c=>c.lv!=='far'&&c.lv!=='care'),ok=rest.filter(c=>c.lv==='ok').length,note=rest.length-ok;
  const sum=[ok?`맞음 ${ok}건`:'',note?`참고 ${note}건`:''].filter(Boolean).join(', ')||'점검일';
  const gap=(()=>{const a=actEq(),p=profile();if(a==null||!p)return'';const H=state.holdings.filter(h=>Number(h.weight)>0),pe=Math.round(dShares(H.map(h=>[h.cls,h.weight])).equity||0),d=Math.round(a)-pe;const early=amtTotal()<curMonthly()*DRIFT_GRACE;return Math.abs(d)>=5?`<p class="small${early?' muted':''}" style="margin:0 0 8px">${early?'참고: ':''}실제 보유 주식은 ${Math.round(a)}%로 계획(${pe}%)과 ${Math.abs(d)}%p 달라요. ${early?'처음 몇 달은 1주 단위로 사서 5%p 기준을 넘을 수 있어요. 다음 달 목록이 모자란 쪽부터 채워요.':'새로 넣는 돈을 모자란 쪽에 먼저 넣어 맞춰요.'}</p>`:''})();
- return `<h2>점검</h2><div class="card">${gap}${hot.length?hot.map(checkItem).join(''):`<p class="small" style="margin:0">확인할 것은 없어요.${rest.length-ok?' 참고할 점은 아래에 있어요.':''}</p>`}
+ return `<h2>점검</h2><div class="card">${gap}${hot.length?hot.map(c=>checkItem(c)+(c.em?'<p style="margin:4px 0 12px 32px"><button class="link small" data-go="emergency">비상금 목표·둘 곳 정하기</button></p>':'')).join(''):`<p class="small" style="margin:0">확인할 것은 없어요.${rest.length-ok?' 참고할 점은 아래에 있어요.':''}</p>`}
  <details class="sib cats" style="margin-top:12px"><summary>${sum} 보기</summary>${rest.map(checkItem).join('')}${checkRow()}</details></div>`}
 // 한 달 저축(비상금 + 투자)을 한 번 묻고, 비상금을 모으는 중이면 그 몫을 뺀 나머지를 투자금으로 쓴다
 // state.saveTotal: 한 달 저축 전체(원). state.monthly는 여기서 계산된 투자금(다른 화면은 이 값을 읽는다)
@@ -1427,7 +1442,7 @@ function emergency(){if(!emDraft)emDraft=em();const d=emDraft,a=emAns(),inv=Math
 
 // 홈 카드: 비상금이 부족할 때만
 function emCard(){if(!emShow())return '';const e=em(),t=emTarget(e),pl=EM_PLACES.find(p=>p.key===e.place);
- if(!(t>0))return `<div class="card"><div class="dhead"><h3 class="dh">비상금</h3><span class="badge care">먼저 확인</span></div>
+ if(!(t>0))return '';if(0)return `<div class="card"><div class="dhead"><h3 class="dh">비상금</h3><span class="badge care">먼저 확인</span></div>
   <p class="small" style="margin:0">${emAns()===0?'진단에서 비상금이 거의 없다고 답했어요.':'진단에서 비상금이 1~3개월치라고 답했어요.'} 수입이 끊기면 떨어진 가격에 팔아야 할 수 있어요.</p>
   <button data-go="emergency" style="width:100%;margin-top:12px">비상금 목표·둘 곳 정하기</button></div>`;
  const stT=Math.round(Number(state.saveTotal)||0),over=stT>0&&e.monthly>stT,eff=over?stT:e.monthly,left=Math.max(0,t-e.balance),n=eff>0?Math.ceil(left/eff):null,w=Math.max(2,Math.min(100,e.balance/t*100));
@@ -1493,9 +1508,9 @@ function compass(p){const H=state.holdings.filter(h=>Number(h.weight)>0),act=H.l
 function render(){tipClose();(state.holdings||[]).forEach(h=>{if(RENAMED[h.etf])h.etf=RENAMED[h.etf]});state.holdings=(state.holdings||[]).filter(h=>h&&cls(h.cls));autoSync();firstCheck();syncMonthly();const {name,arg}=route();const app=document.getElementById('app');
  const html=name==='quiz'?quiz():name==='result'?result():name==='search'?search():name==='etf'?detail(arg):name==='kr'?product(arg):name==='portfolio'?portfolio():name==='more'?more():name==='emergency'?emergency():name==='watch'?watchPage():name==='check'?checkPage():home();
  if(html==='')return;app.innerHTML='<div class="view" id="view">'+html+'</div>';{const ab=app.querySelector('.addbar');if(ab)app.appendChild(ab)}document.body.dataset.screen=name;const navd=location.hash!==lastRoute,trk=uxKind(name,navd);app.classList.toggle('enter',navd);lastRoute=location.hash;
- const tab=['home','watch','portfolio','check'].includes(name)?name:null;
+ const tab=['home','watch','portfolio','check'].includes(name)?(window.lastTab=name):(window.lastTab||'home');
  const ic={home:'M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z',watch:'M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.6l-5.1 2.7 1-5.7-4.1-4 5.7-.8z',portfolio:'M4 19h16 M7 16V9 M12 16V5 M17 16v-6',check:'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z M8.5 12.2l2.4 2.4 4.6-4.8'};
- document.getElementById('nav').hidden=name==='quiz';document.getElementById('nav').innerHTML=[['home','홈'],['watch','관심 지수'],['portfolio','내 구성'],['check','점검']].map(([k,l])=>`<button data-go="${k}" class="${tab===k?'on':''}" ${tab===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ic[k]}"/></svg><span>${l}</span>${k==='check'?navBadge():''}</button>`).join('');
+ document.getElementById('nav').hidden=name==='quiz';document.getElementById('nav').innerHTML=[['home','홈'],['watch','관심 지수'],['portfolio','내 구성'],['check','점검']].map(([k,l])=>`<button data-go="${k}" class="${tab===k?'on':''}" ${name===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ic[k]}"/></svg><span>${l}</span>${k==='check'?navBadge():''}</button>`).join('');
  if(name!=='etf')detailYear=null;if(name!=='emergency'){emDraft=null;emOpen=false}if(name!=='portfolio'){monthlyEditing=false;pfEditing=false}window.scrollTo({top:0});uxAfter(name,navd,trk);requestAnimationFrame(()=>{glideSync();mktAlign()});setTimeout(mktAlign,300);
  const q=document.getElementById('q');if(q){q.addEventListener('input',e=>{searchQ=e.target.value;const r=document.getElementById('results');if(r)r.innerHTML=searchBody()})}
  document.getElementById('monthly')?.addEventListener('change',e=>{const raw=digits(e.target.value),v=Number(raw);if(raw!==''&&v>=10000&&v<=1e9){state.monthly=Math.round(v);state.monthlySet=true;save();render()}else fieldErr(e.target,'1만원에서 10억원 사이로 넣어 주세요. 계산은 '+amtFmt(state.monthly)+' 그대로예요.')});
@@ -1704,7 +1719,7 @@ function buyCard(){const m=ymLabel(thisYm()),done=buyThis(),P=buyPlan();if(!P&&!
   return `<div class="card span2 pbook">${head('',sum,true)}<div class="pb-done"><span><p class="small" style="margin:0">${m}에 <strong class="num">${won(sum)}</strong>을 넣었다고 기록했어요.</p><p class="small muted" style="margin:4px 0 0">보유 금액에 더해 뒀어요. 다음 달 목록은 그 금액을 기준으로 다시 계산해요.</p></span>${stampOf(last.at)}</div>${book.length?`<table class="pb-log num"><thead><tr><th scope="col">달</th><th scope="col">넣은 돈</th><th scope="col">모두 넣은 돈</th></tr></thead><tbody>${book.map(({r,run})=>`<tr><td>${esc(r.ym.slice(2,4))}.${esc(r.ym.slice(5,7))}</td><td>${won(Number(r.total))}</td><td>${won(run)}</td></tr>`).join('')}</tbody></table>`:''}<button data-drawer="buy" style="width:100%;margin-top:12px">기록 보기</button></div>`}
  const FF=buyFill(P),show=FF.slice(0,6),more=FF.slice(6),fc=FF.reduce((a,r)=>a+r.cost,0),fl=P.M-fc;
  const ym=thisYm(),past=ledgerRows(buyLog(),2);
- return `<div class="card span2 pbook">${head('',fc>0?fc:P.M)}<div class="pb-done"><p class="small muted num" style="margin:0">${fc>0&&fl>0?`투자할 돈 ${amtFmt(P.M)} 중 ${amtFmt(fc)}어치를 1주 단위로 사요. 남은 ${amtFmt(fl)}은 통장에 두었다가 다음 달에 더할 수 있어요. `:''}넣고 기록하면 여기에 도장이 찍혀요.</p>${stampEmpty(ym)}</div><div>${show.map(r=>{const c=cls(r.h.cls);return `<div class="drow buyrow"><span class="grow"><span>${esc(c.name)}</span>${c.custom?'':`<span class="small muted">${esc(etfInfo(r.h).name)}</span>`}</span><span class="buyrow-r">${r.n==null?`<b class="num">${won(r.buy)}</b>`:r.n>0?`<b class="num">${r.n}주</b><span class="won num">${won(r.cost)}</span>`:'<b class="num care-text">0주</b><span class="won care-text">1주보다 적음</span>'}</span></div>`}).join('')}${more.length?`<div class="drow"><span class="muted">외 ${more.length}개</span><b class="num">${won(more.reduce((a,r)=>a+(r.n==null?r.buy:r.cost),0))}</b></div>`:''}</div><button class="primary" data-drawer="buy" style="width:100%;margin-top:12px">넣었으면 기록하기</button>
+ return `<div class="card span2 pbook">${head('',fc>0?fc:P.M)}<div class="pb-done"><p class="small muted num" style="margin:0">${fc>0&&fl>0?`투자할 돈 ${amtFmt(P.M)} 중 ${amtFmt(fc)}어치를 1주 단위로 사요. 남은 ${amtFmt(fl)}은 통장에 두었다가 다음 달에 더할 수 있어요. `:''}넣고 기록하면 여기에 도장이 찍혀요.</p>${stampEmpty(ym)}</div><div>${show.map(r=>{const c=cls(r.h.cls);return `<div class="drow buyrow"><span class="grow"><span>${esc(c.name)}</span>${c.custom?'':`<span class="small muted">${esc(etfInfo(r.h).name)}</span>`}</span><span class="buyrow-r">${r.n==null?`<b class="num">${won(r.buy)}</b>`:r.n>0?`<b class="num">${r.n}주</b><span class="won num">${won(r.cost)}</span>`:'<b class="num care-text">0주</b><span class="won care-text">1주보다 적음</span>'}</span></div>`}).join('')}${more.length?`<div class="drow"><span class="muted">외 ${more.length}개</span><b class="num">${won(more.reduce((a,r)=>a+(r.n==null?r.buy:r.cost),0))}</b></div>`:''}</div><button class="${emShow()&&!(emTarget(em())>0)?'':'primary'}" data-drawer="buy" style="width:100%;margin-top:12px">넣었으면 기록하기</button>
   <table class="pb-log num"><thead><tr><th scope="col">달</th><th scope="col">넣은 돈</th><th scope="col">모두 넣은 돈</th></tr></thead><tbody><tr class="pb-now"><td>${esc(ym.slice(2,4))}.${esc(ym.slice(5,7))}</td><td>기록 전</td><td>—</td></tr>${past.map(({r,run})=>`<tr><td>${esc(r.ym.slice(2,4))}.${esc(r.ym.slice(5,7))}</td><td>${won(Number(r.total))}</td><td>${won(run)}</td></tr>`).join('')}</tbody></table>
   <p class="small muted" style="margin:8px 0 0">${buyModeLine(P,true)} 상품은 내 구성에 담아 둔 것 그대로예요.</p></div>`}
 function emLedgerCard(m){const st=Math.round(Number(state.saveTotal)||0);if(!state.holdings.length||!(st>0)||Number(state.monthly)>0||buyThis().length)return'';const ym=thisYm(),past=ledgerRows(buyLog(),3);
