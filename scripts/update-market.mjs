@@ -124,9 +124,9 @@ function build(rows) {
   }
 }
 
-// 미국 지수 3개 (S&P 500, 나스닥 100, 다우존스 30): 세인트루이스 연준 FRED의 공개 CSV. 키가 필요 없다.
+// 미국 지수 3개 (S&P 500, 나스닥 100, 다우존스 30)와 원/달러 환율(DEXKOUS): 세인트루이스 연준 FRED의 공개 CSV. 키가 필요 없다.
 // 받기에 실패한 지수는 기존 파일의 값을 그대로 둔다 (코스피 저장은 계속한다).
-const FRED = { sp500: 'SP500', ndx: 'NASDAQ100', dji: 'DJIA' }
+const FRED = { sp500: 'SP500', ndx: 'NASDAQ100', dji: 'DJIA', usdkrw: 'DEXKOUS' }
 async function fred(id) {
   const start = new Date()
   start.setFullYear(start.getFullYear() - 3)
@@ -170,7 +170,7 @@ async function loadUs() {
 const rows = await loadAll()
 const data = build(rows)
 data.us = await loadUs()
-data.usSource = 'FRED (세인트루이스 연준) · S&P Dow Jones Indices, Nasdaq'
+data.usSource = 'FRED (세인트루이스 연준) · S&P Dow Jones Indices, Nasdaq · 환율 DEXKOUS'
 await mkdir(new URL('../public/data/', import.meta.url), { recursive: true })
 await writeFile(OUT, JSON.stringify(data, null, 2) + '\n')
 console.log(`저장: ${data.kospi.latest.date} 코스피 ${data.kospi.latest.close} (${data.kospi.monthly.length}개월)`)
