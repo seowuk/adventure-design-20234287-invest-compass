@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-28T13:48:48.968Z",
+  "updatedAt": "2026-12-29T13:13:14.729Z",
   "source": "금융위원회_지수시세정보 (공공데이터포털, 한국거래소 전일 종가 기준)",
   "kospi": {
     "latest": {
-      "date": "2026-12-24",
-      "close": 5246.43,
-      "change": 22.99,
-      "changePct": 0.44
+      "date": "2026-12-28",
+      "close": 5139.09,
+      "change": -107.34,
+      "changePct": -2.05
     },
     "monthly": [
       {
@@ -155,17 +155,17 @@
       },
       {
         "month": "2026-12",
-        "close": 5246.43
+        "close": 5139.09
       }
     ]
   },
   "us": {
     "sp500": {
       "latest": {
-        "date": "2026-12-23",
-        "close": 7378.44,
-        "change": 60.37,
-        "changePct": 0.82
+        "date": "2026-12-24",
+        "close": 7430.93,
+        "change": 52.49,
+        "changePct": 0.71
       },
       "monthly": [
         {
@@ -314,16 +314,16 @@
         },
         {
           "month": "2026-12",
-          "close": 7378.44
+          "close": 7430.93
         }
       ]
     },
     "ndx": {
       "latest": {
-        "date": "2026-12-24",
-        "close": 28003.51,
-        "change": 138.47,
-        "changePct": 0.5
+        "date": "2026-12-28",
+        "close": 27924.63,
+        "change": -78.88,
+        "changePct": -0.28
       },
       "monthly": [
         {
@@ -472,16 +472,16 @@
         },
         {
           "month": "2026-12",
-          "close": 28003.51
+          "close": 27924.63
         }
       ]
     },
     "dji": {
       "latest": {
-        "date": "2026-12-24",
-        "close": 50539.15,
-        "change": 432.69,
-        "changePct": 0.86
+        "date": "2026-12-28",
+        "close": 50481.92,
+        "change": -57.23,
+        "changePct": -0.11
       },
       "monthly": [
         {
@@ -630,16 +630,16 @@
         },
         {
           "month": "2026-12",
-          "close": 50539.15
+          "close": 50481.92
         }
       ]
     },
     "usdkrw": {
       "latest": {
-        "date": "2026-12-18",
-        "close": 1341.06,
-        "change": -2.62,
-        "changePct": -0.19
+        "date": "2026-12-24",
+        "close": 1333.06,
+        "change": -6.14,
+        "changePct": -0.46
       },
       "monthly": [
         {
@@ -788,7 +788,7 @@
         },
         {
           "month": "2026-12",
-          "close": 1341.06
+          "close": 1333.06
         }
       ]
     }
